@@ -10,13 +10,13 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="application-name" content="Sea Dream Sardinia Meteo v1.1" />
   <title>Sea Dream Sardinia Meteo v1.1</title>
-  <meta name="description" content="Bollettino meteo-marino live e escursioni in gommone nel Golfo di Cagliari con Sea Dream Sardinia: vento, onde, correnti, marea, fase lunare e 29 punti costa da Teulada a Porto Corallo." />
+  <meta name="description" content="Bollettino meteo-marino live e escursioni in gommone nel Golfo di Cagliari con Sea Dream Sardinia: vento, onde, correnti, marea, fase lunare e 30 punti costa da Teulada a Porto Corallo." />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sea Dream Sardinia" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:title" content="Sea Dream Sardinia Meteo v1.1" />
-  <meta property="og:description" content="Escursioni in gommone, aperitivi al tramonto e Family Fishing Experience nel Golfo di Cagliari, con meteo-mare live su 29 punti della costa." />
+  <meta property="og:description" content="Escursioni in gommone, aperitivi al tramonto e Family Fishing Experience nel Golfo di Cagliari, con meteo-mare live su 30 punti della costa." />
   <meta property="og:url" content="https://seadreamsardinia.github.io/new-seadream-sardinia-meteo/" />
   <meta property="og:image" content="https://seadreamsardinia.github.io/new-seadream-sardinia-meteo/anteprima-seadream.png" />
   <meta property="og:image:width" content="1200" />
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://seadreamsardinia.github.io/new-seadream-sardinia-meteo/anteprima-seadream.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sea Dream Sardinia Meteo v1.1" />
-  <meta name="twitter:description" content="Escursioni in gommone, aperitivi al tramonto e Family Fishing Experience nel Golfo di Cagliari, con meteo-mare live su 29 punti della costa." />
+  <meta name="twitter:description" content="Escursioni in gommone, aperitivi al tramonto e Family Fishing Experience nel Golfo di Cagliari, con meteo-mare live su 30 punti della costa." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1450,7 +1450,7 @@
       <span class="live-pill" id="lastSyncBadge">● Dati Live</span>
     </div>
     <div id="txtZoneContextNote" class="spots-box" style="margin-top:0;margin-bottom:10px;background:rgba(0,200,235,0.09);border-color:rgba(0,200,235,0.32);">
-      <strong>Strumento meteo-marino gratuito (da Teulada a Porto Corallo):</strong> consulta vento, onde e correnti in 29 punti della costa. <em>Nota:</em> le attività commerciali di Sea Dream Sardinia si svolgono <strong>nel Golfo di Cagliari</strong>.
+      <strong>Strumento meteo-marino gratuito (da Teulada a Porto Corallo):</strong> consulta vento, onde e correnti in 30 punti della costa. <em>Nota:</em> le attività commerciali di Sea Dream Sardinia si svolgono <strong>nel Golfo di Cagliari</strong>.
     </div>
 
     <label id="txtLblArea" for="areaSelect">1. TRATTO DI COSTA PER RILEVAMENTO METEO</label>
@@ -1827,7 +1827,8 @@ const COASTAL_AREAS = [
       { id: 11, name: "11. Sant'Elia", lat: 39.185, lon: 9.145, exposed: [120, 250], desc: "Promontorio roccioso con cale ridossate dal Maestrale e falesie ideali per riprese foto/video e pesca didattica." },
       { id: 12, name: "12. Spiaggia di Calamosca", lat: 39.182, lon: 9.156, exposed: [140, 230], desc: "Insenatura riparata tra Capo Sant'Elia e la Sella del Diavolo; ottima con Maestrale." },
       { id: 13, name: "13. Spiaggia del Poetto", lat: 39.205, lon: 9.182, exposed: [90, 210], desc: "Ampio arenile centrale del Golfo degli Angeli; sensibile a Scirocco e Ostro." },
-      { id: 14, name: "14. Foxi", lat: 39.218, lon: 9.242, exposed: [110, 220], desc: "Tratto costiero di Quartu con fondali misti sabbia e posidonia." }
+      { id: 14, name: "14. Foxi", lat: 39.218, lon: 9.242, exposed: [110, 220], desc: "Tratto costiero di Quartu con fondali misti sabbia e posidonia." },
+      { id: 30, name: "14b. Centro Velico Città di Quartu", lat: 39.2173, lon: 9.2587, exposed: [110, 225], desc: "Centro velico e tratto costiero di Quartu tra Foxi e Marina di Capitana; ottimo riferimento per uscite in mare e controllo vento." }
     ]
   },
   {
@@ -1914,6 +1915,7 @@ const SPOT_DESC_EN = {
   12: "Sheltered cove between Capo Sant'Elia and the Devil's Saddle; great with Mistral winds.",
   13: "Wide central sandy beach of the Gulf of Angels; exposed to Sirocco and Southerly winds.",
   14: "Quartu coastal stretch with mixed sandy and Posidonia seagrass seabed.",
+  30: "Sailing center and coastal stretch of Quartu between Foxi and Marina di Capitana; great reference point for sea outings and wind checks.",
   15: "Equipped marina and coastal stretch sheltered from northern quadrant winds.",
   16: "Rocky cove with crystal-clear waters; well protected from Tramontana and Grecale winds.",
   17: "Pebble cove famous for its turquoise water colors; very sheltered during northern winds.",
@@ -1969,8 +1971,8 @@ function setLanguage(lang) {
   const zoneNoteEl = document.getElementById("txtZoneContextNote");
   if (zoneNoteEl) {
     zoneNoteEl.innerHTML = isEn
-      ? `<strong>Free marine weather tool (Teulada to Porto Corallo):</strong> check wind, waves, and currents across 29 coastal points. <em>Note:</em> Sea Dream Sardinia boat activities operate <strong>in the Gulf of Cagliari</strong>.`
-      : `<strong>Strumento meteo-marino gratuito (da Teulada a Porto Corallo):</strong> consulta vento, onde e correnti in 29 punti della costa. <em>Nota:</em> le attività commerciali di Sea Dream Sardinia si svolgono <strong>nel Golfo di Cagliari</strong>.`;
+      ? `<strong>Free marine weather tool (Teulada to Porto Corallo):</strong> check wind, waves, and currents across 30 coastal points. <em>Note:</em> Sea Dream Sardinia boat activities operate <strong>in the Gulf of Cagliari</strong>.`
+      : `<strong>Strumento meteo-marino gratuito (da Teulada a Porto Corallo):</strong> consulta vento, onde e correnti in 30 punti della costa. <em>Nota:</em> le attività commerciali di Sea Dream Sardinia si svolgono <strong>nel Golfo di Cagliari</strong>.`;
   }
   document.getElementById("txtLblArea").textContent = isEn ? "1. COASTAL STRETCH FOR WEATHER DATA" : "1. TRATTO DI COSTA PER RILEVAMENTO METEO";
   document.getElementById("txtLblSpot").textContent = isEn ? "2. WEATHER POINT / LOCATION (OR TAP A MAP PIN)" : "2. PUNTO METEO / LOCALITÀ (O TOCCA UN PIN SULLA MAPPA)";
@@ -1994,7 +1996,7 @@ function setLanguage(lang) {
   document.getElementById("txtKpiRainLbl").textContent = isEn ? "Clouds, Rain & Temp." : "Nuvole, Pioggia & Temp.";
   document.getElementById("txtKpiTideLbl").textContent = isEn ? "Astronomical Tide (South Sardinia)" : "Marea Astronomica (Sud Sardegna)";
 
-  document.getElementById("txtSecMap").textContent = isEn ? "🗺️ WEATHER &amp; NAUTICAL MAP (29 SPOTS) & RADAR" : "🗺️ MAPPA METEO &amp; NAUTICA (29 PUNTI) & RADAR";
+  document.getElementById("txtSecMap").textContent = isEn ? "🗺️ WEATHER &amp; NAUTICAL MAP (30 SPOTS) & RADAR" : "🗺️ MAPPA METEO &amp; NAUTICA (29 PUNTI) & RADAR";
   document.getElementById("btnSeaMark").textContent = isEn ? "⚓ Nautical Charts" : "⚓ Carte Nautiche";
   document.getElementById("btnRadar").textContent = isEn ? "🌧️ Live Rain Radar" : "🌧️ Radar Pioggia Live";
   updateDragButtonLabel();
@@ -2888,7 +2890,7 @@ function renderCurrentHour() {
   const spotDescText = isEn ? (SPOT_DESC_EN[currentSpot.id] || currentSpot.desc) : currentSpot.desc;
   document.getElementById("spotInfoBox").innerHTML = `${spotDescText}<br>${shelterHtml}`;
 
-  const isInGulfOperatingArea = (currentSpot.id >= 9 && currentSpot.id <= 21);
+  const isInGulfOperatingArea = ((currentSpot.id >= 9 && currentSpot.id <= 21) || currentSpot.id === 30);
   const cleanSpotNameIt = currentSpot.name.replace(/^\d+\.\s*/, "");
   const outsideNoticeEl = document.getElementById("outsideGulfNotice");
   if (outsideNoticeEl) {
