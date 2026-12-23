@@ -92,6 +92,32 @@
       color: #d6f7ff;
       letter-spacing: 0.4px;
     }
+    .curator-box { width: 100%; margin: 2px auto 0; text-align: left; }
+    .curator-toggle {
+      width: 100%; min-height: 42px; padding: 9px 13px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(0, 200, 235, 0.12); border: 1px solid rgba(0, 200, 235, 0.42);
+      color: #e0f7ff; font: inherit; font-size: 0.86rem; cursor: pointer;
+    }
+    .curator-toggle strong { font-weight: 850; }
+    .speed-kmh { font-size: 0.82em; font-weight: 600; opacity: 0.86; white-space: nowrap; }
+    .curator-label-main { display:block; }
+    .curator-label-sub { display:block; margin-top:2px; font-size:0.78rem; font-weight:600; opacity:0.78; }
+    .curator-chevron { flex-shrink: 0; font-size: 1rem; line-height: 1; transition: transform 0.2s ease; }
+    .curator-toggle[aria-expanded="true"] .curator-chevron { transform: rotate(180deg); }
+    .curator-panel {
+      margin-top: 7px; padding: 12px 13px; border-radius: 14px;
+      background: rgba(4, 20, 38, 0.55); border: 1px solid rgba(0, 200, 235, 0.34);
+      color: #e2edf8; font-size: 0.86rem; line-height: 1.55;
+    }
+    .curator-panel[hidden] { display: none; }
+    .curator-panel p { margin: 0 0 9px; }
+    .curator-panel p:last-child { margin-bottom: 0; }
+    .curator-panel ul { margin: 0 0 9px; padding-left: 19px; }
+    .curator-panel a { color: #7dd3fc; font-weight: 800; text-underline-offset: 2px; }
+    body.light-theme .curator-toggle { background: #ffffff; border-color: #bae6fd; color: #0c4a6e; }
+    body.light-theme .curator-panel { background: #ffffff; border-color: #bae6fd; color: #1e293b; }
+    body.light-theme .curator-panel a { color: #0369a1; }
     h1 { font-size: 1.42rem; font-weight: 800; color: #ffffff; letter-spacing: -0.3px; margin-bottom: 5px; }
     .subtitle { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 13px; line-height: 1.55; }
     .subtitle-link {
@@ -356,6 +382,13 @@
     }
     .verdict-title { font-size: 1.04rem; font-weight: 800; margin-bottom: 4px; }
     .verdict-desc { font-size: 0.86rem; color: #f0f7ff; }
+    .verdict-reasons {
+      display: none; margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.28); border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fef3c7; font-size: 0.84rem; line-height: 1.45; overflow-wrap: anywhere;
+    }
+    .verdict-reasons.is-danger { border-color: rgba(248, 113, 113, 0.6); color: #fee2e2; }
+    .verdict-reasons strong { font-weight: 850; }
     .book-cta-btn {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
       min-height: 40px; padding: 8px 14px; border-radius: 10px;
@@ -1014,6 +1047,7 @@
       color: #047857 !important;
     }
     body.light-theme .verdict-desc,
+    body.light-theme .verdict-reasons,
     body.light-theme .advice-box,
     body.light-theme .fish-selected-summary,
     body.light-theme .fish-sub-row,
@@ -1039,6 +1073,16 @@
     body.light-theme .verdict-title {
       filter: none !important;
       color: #0f172a !important;
+    }
+    body.light-theme .verdict-reasons {
+      background: #fffbeb !important;
+      border-color: #f59e0b !important;
+      color: #78350f !important;
+    }
+    body.light-theme .verdict-reasons.is-danger {
+      background: #fef2f2 !important;
+      border-color: #ef4444 !important;
+      color: #7f1d1d !important;
     }
     body.light-theme .shelter-badge {
       filter: none !important;
@@ -1438,6 +1482,99 @@
     .radar-future-notice { display:none; margin-top:8px; padding:9px 11px; border-radius:10px; background:rgba(245,158,11,0.18); border:1px solid rgba(251,191,36,0.55); color:#fde68a; font-size:.82rem; line-height:1.45; }
     body.light-theme .radar-future-notice { color:#92400e; background:#fef3c7; }
     .map-wind-arrow { display:inline-flex; align-items:center; justify-content:center; transition:transform .4s ease; }
+
+    /* === v1.4.0: mappa compatta, bussola e timeline radar/simulazione === */
+    .map-title-row { text-transform:none; letter-spacing:.2px; display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+    .map-title-points { font-size:.72rem; font-weight:800; color:var(--text-muted); white-space:nowrap; }
+    .map-controls { position:relative; z-index:1200; flex-wrap:nowrap; }
+    .map-controls .btn-layer { min-height:40px; padding:7px 12px; }
+    .map-options-menu {
+      position:absolute; top:calc(100% + 6px); right:0; z-index:1200; width:min(285px, calc(100vw - 48px));
+      display:none; padding:8px; border-radius:14px; border:1px solid #2e5b87;
+      background:rgba(5,19,34,.97); box-shadow:0 14px 34px rgba(0,0,0,.42);
+    }
+    .map-options-menu.open { display:block; }
+    body.light-theme .map-options-menu { background:#fff; border-color:#cbd5e1; }
+    .map-option-row {
+      width:100%; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:7px 8px; border:0; border-radius:10px; background:transparent; color:inherit;
+      font:inherit; font-size:.82rem; font-weight:750; text-align:left; cursor:pointer;
+    }
+    .map-option-row:hover { background:rgba(56,189,248,.13); }
+    .map-switch { position:relative; flex:0 0 auto; width:42px; height:24px; border-radius:999px; background:#64748b; transition:background .18s ease; }
+    .map-switch::after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .18s ease; }
+    .map-option-row[aria-checked="true"] .map-switch { background:#0284c7; }
+    .map-option-row[aria-checked="true"] .map-switch::after { transform:translateX(18px); }
+    #map { height:320px; overflow:hidden; }
+    #map:fullscreen { width:100%; height:100%; border-radius:0; }
+    #map.map-pseudo-fullscreen { position:fixed; inset:0; z-index:2000; width:100%; height:100dvh; border-radius:0; }
+    .map-wind-hud {
+      top:9px; left:9px; right:auto; z-index:1000; width:42%; max-width:168px; min-width:132px;
+      display:block; padding:7px 9px; border-radius:13px; pointer-events:auto; cursor:pointer;
+      font:inherit; text-align:left;
+    }
+    .map-wind-hud-main { display:flex; align-items:flex-start; gap:6px; }
+    .map-wind-hud .map-hud-dot { margin-top:4px; }
+    .map-wind-hud-text { min-width:0; line-height:1.22; }
+    .map-wind-hud-line1 { display:block; font-size:.78rem; font-weight:850; white-space:normal; }
+    .map-wind-hud-line2 { display:block; margin-top:2px; font-size:.68rem; font-weight:700; color:#bae6fd; }
+    .map-wind-hud-chevron { margin-left:auto; color:#7dd3fc; font-size:.9rem; line-height:1; }
+    .map-wind-hud-details { display:none; margin-top:7px; padding-top:7px; border-top:1px solid rgba(186,230,253,.35); font-size:.68rem; line-height:1.45; color:#e0f2fe; }
+    .map-wind-hud.expanded .map-wind-hud-details { display:block; }
+    .map-compass-btn {
+      position:absolute; top:9px; right:9px; z-index:1000; width:54px; height:54px; padding:0;
+      border-radius:50%; border:2px solid rgba(125,211,252,.75); background:rgba(255,255,255,.95);
+      color:#334155; box-shadow:0 3px 12px rgba(0,0,0,.32); cursor:pointer;
+    }
+    .map-compass-btn .compass-n { position:absolute; top:1px; left:50%; transform:translateX(-50%); color:#dc2626; font-size:.68rem; font-weight:950; }
+    .map-compass-btn .compass-s { position:absolute; bottom:1px; left:50%; transform:translateX(-50%); font-size:.55rem; font-weight:850; color:#64748b; }
+    .map-compass-btn .compass-e { position:absolute; right:3px; top:50%; transform:translateY(-50%); font-size:.55rem; font-weight:850; color:#64748b; }
+    .map-compass-btn .compass-o { position:absolute; left:3px; top:50%; transform:translateY(-50%); font-size:.55rem; font-weight:850; color:#64748b; }
+    .map-compass-north { position:absolute; left:50%; top:12px; transform:translateX(-50%); width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-bottom:15px solid #dc2626; }
+    .map-compass-phone { position:absolute; left:50%; top:50%; width:28px; height:28px; transform:translate(-50%,-50%) rotate(0deg); opacity:.28; transition:transform .16s linear, opacity .16s ease; }
+    .map-compass-phone::before { content:""; position:absolute; left:50%; top:0; transform:translateX(-50%); border-left:7px solid transparent; border-right:7px solid transparent; border-bottom:21px solid #0284c7; }
+    .map-compass-phone::after { content:""; position:absolute; left:50%; bottom:1px; width:7px; height:7px; border-radius:50%; background:#0284c7; transform:translateX(-50%); }
+    .map-compass-btn.sensor-active { border-color:#0284c7; }
+    .map-compass-btn.sensor-active .map-compass-phone { opacity:1; }
+    .map-tool-stack { position:absolute; top:71px; right:9px; z-index:1000; display:grid; gap:7px; }
+    .map-tool-btn {
+      width:40px; height:40px; padding:0; display:grid; place-items:center; border-radius:11px;
+      border:1px solid rgba(125,211,252,.65); background:rgba(255,255,255,.95); color:#075985;
+      font-size:1rem; font-weight:900; box-shadow:0 2px 10px rgba(0,0,0,.28); cursor:pointer;
+    }
+    .map-tool-btn.active { background:#0284c7; color:#fff; }
+    #btnCenterSpot { position:absolute; right:9px; bottom:34px; z-index:1000; display:none; }
+    #btnCenterSpot.visible { display:grid; }
+    .map-compass-status {
+      position:absolute; left:9px; top:112px; z-index:1000; display:none; max-width:58%;
+      padding:6px 8px; border-radius:999px; background:rgba(4,13,23,.9); color:#e0f2fe;
+      font-size:.66rem; font-weight:750; line-height:1.3;
+    }
+    .map-compass-status.visible { display:block; }
+    #map .leaflet-control-zoom { margin-left:9px; margin-bottom:34px; border:0; box-shadow:0 2px 10px rgba(0,0,0,.28); }
+    #map .leaflet-control-zoom a { width:36px; height:36px; line-height:36px; }
+    #map .leaflet-control-attribution { font-size:.58rem; }
+    .radar-kind-badge.simulation { background:#14532d; color:#bbf7d0; border:1px dashed #4ade80; }
+    .radar-kind-badge.now { background:#713f12; color:#fde68a; }
+    .radar-back-now { display:none; }
+    .radar-back-now.visible { display:inline-block; }
+    .radar-timeline-scale { display:flex; justify-content:space-between; gap:6px; margin-top:-4px; font-size:.66rem; font-weight:800; color:var(--text-muted); }
+    .radar-timeline-scale .now-mark { color:#f59e0b; }
+    .rain-legend { display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:7px; font-size:.68rem; font-weight:750; color:var(--text-muted); }
+    .rain-legend-bar { width:118px; height:9px; border-radius:999px; background:linear-gradient(90deg,#38bdf8,#4ade80,#facc15,#fb923c,#ef4444); border:1px solid rgba(148,163,184,.55); }
+    .rain-legend-note { flex-basis:100%; font-weight:650; }
+    .map-wind-hud:focus-visible,.map-compass-btn:focus-visible,.map-tool-btn:focus-visible,.map-option-row:focus-visible,.radar-control-btn:focus-visible,#radarSlider:focus-visible {
+      outline:3px solid #4ce6ff; outline-offset:2px;
+    }
+    @media (max-width:430px) {
+      #map { height:330px; }
+      .radar-controls-row { gap:6px; }
+      .radar-frame-label { flex:1 1 118px; font-size:.82rem; }
+      .radar-control-btn { padding:0 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .map-compass-phone,.map-switch,.map-switch::after { transition:none; }
+    }
   </style>
 </head>
 <body>
@@ -1478,6 +1615,26 @@
       </h1>
       <div class="brand-badge" style="margin-bottom:2px;padding:4px 13px;">
         <span id="txtBadgeRoute" class="brand-sub-route">Monitoraggio meteo-marino • Costa Sud-Orientale • Teulada – Porto Corallo</span>
+      </div>
+    </div>
+    <div class="curator-box">
+      <button type="button" id="btnCuratorToggle" class="curator-toggle" aria-expanded="false" aria-controls="curatorPanel" onclick="toggleCuratorBox()">
+        <span id="txtCuratorLabel"><span class="curator-label-main">Con la consulenza di <strong>Andrea Picciau</strong></span><span class="curator-label-sub">Titolare di Sea Dream Sardinia</span></span>
+        <span class="curator-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div id="curatorPanel" class="curator-panel" role="region" aria-labelledby="btnCuratorToggle" hidden>
+        <div id="txtCuratorContent">
+          <p><strong>Andrea Picciau</strong> accompagna personalmente gli ospiti nelle escursioni Sea Dream Sardinia nel Golfo di Cagliari, dagli itinerari verso la Sella del Diavolo all’aperitivo al tramonto e alla Family Fishing.</p>
+          <p>La sua esperienza diretta del mare contribuisce alla lettura delle condizioni e ai consigli operativi Sea Dream Sardinia presenti in questa app.</p>
+          <p>Prima di trasformare la passione per il mare nella sua attività, ha maturato un’esperienza manageriale in una multinazionale: organizzazione, attenzione alle persone e cura del dettaglio che oggi porta in ogni uscita.</p>
+          <p>La sua conoscenza del mare nasce anche da una lunga esperienza agonistica:</p>
+          <ul>
+            <li>agonista di pesca da terra;</li>
+            <li>agonista nazionale di pesca subacquea;</li>
+            <li>agonista di pesca dalla barca, nella traina leggera e pesante, nel vertical e nella pesca a calamaro e seppia da barca e da terra.</li>
+          </ul>
+          <p>Le sue recenti uscite e imprese di pesca si possono vedere sul canale <a href="https://www.youtube.com/@talkingsquidfishingteam" target="_blank" rel="noopener noreferrer">YouTube Talking Squid Fishing Team</a>.</p>
+        </div>
       </div>
     </div>
     <div id="txtHeroCommercialBox" class="spots-box" style="margin:6px auto 11px;text-align:center;background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.42);">
@@ -1529,7 +1686,7 @@
       <option id="optExcursion" value="excursion" selected>🚤 Escursione in Gommone (Servizio attivo nel Golfo di Cagliari)</option>
       <option id="optFamily" value="family_fishing">🎣 Family Fishing Experience (Servizio attivo nel Golfo di Cagliari)</option>
       <option id="optLuxury" value="luxury_services">🎬 Escursione Personalizzata / Servizi Luxury &amp; Produzioni</option>
-      <option id="optShore" value="shore_fishing">🏖️ Pesca da Terra (Solo consulta meteo • Servizio non fornito)</option>
+      <option id="optShore" value="shore_fishing">🏖️ Pesca da Terra (Solo informazioni meteo • Non è attività Sea Dream Sardinia)</option>
     </select>
 
     <div id="outsideGulfNotice" class="spots-box" style="display:none;margin-top:10px;background:rgba(245,158,11,0.16);border-color:rgba(245,158,11,0.65);color:#fde68a;"></div>
@@ -1545,7 +1702,7 @@
 
   <div class="card" id="verdictCard">
     <div class="section-title" style="flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-      <span style="display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;"><span id="txtSecBulletin">⚓ BOLLETTINO TECNICO &amp; CONSIGLI OPERATIVI</span><span id="bulletinStatusBadge" class="status-dot-badge is-neutral" role="status" aria-live="polite"><span class="status-dot-circle" aria-hidden="true"></span><span id="bulletinStatusLabel">In attesa</span></span></span>
+      <span style="display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;"><span id="txtSecBulletin">⚓ BOLLETTINO TECNICO &amp; CONSIGLI OPERATIVI SEA DREAM SARDINIA</span><span id="bulletinStatusBadge" class="status-dot-badge is-neutral" role="status" aria-live="polite"><span class="status-dot-circle" aria-hidden="true"></span><span id="bulletinStatusLabel">In attesa</span></span></span>
       <span class="live-pill" id="moonHeaderPill" style="background:rgba(148,179,209,0.16);border-color:rgba(148,179,209,0.42);color:#e2e8f0;" title="Fase lunare, direzione e visibilità in cielo">🌙 Luna --</span>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
@@ -1592,7 +1749,7 @@
       <span style="font-size:1.3rem;line-height:1.1;flex-shrink:0;">⚡</span>
       <div id="lightningAlertText">
         <strong>Allerta Temporale &amp; Fulmini</strong>
-        Rischio scariche elettriche: abbassare e riporre subito le canne in carbonio e rientrare in sicurezza.
+        Rischio scariche elettriche. <strong>Consiglio di sicurezza Sea Dream Sardinia:</strong> abbassare e riporre subito le canne in carbonio e rientrare in sicurezza.
       </div>
     </div>
 
@@ -1601,11 +1758,12 @@
     <div id="verdictBanner" class="verdict-banner">
       <div id="verdictTitle" class="verdict-title">Caricamento dati meteo-marini...</div>
       <div id="verdictDesc" class="verdict-desc">Connessione ai modelli ad alta risoluzione in corso.</div>
+      <div id="verdictReasons" class="verdict-reasons" role="status" aria-live="polite"></div>
       <div id="verdictCta"></div>
     </div>
 
     <div id="adviceBox" class="advice-box">
-      <strong>Indicazioni tecniche e operative consigliate:</strong>
+      <strong>Consiglio Sea Dream Sardinia — indicazioni tecniche e operative:</strong>
       Elaborazione condizioni orarie in corso...
     </div>
 
@@ -1619,7 +1777,7 @@
             </svg>
           </span>
         </div>
-        <div id="kpiWind" class="kpi-val">-- kt</div>
+        <div id="kpiWind" class="kpi-val">-- kt <span class="speed-kmh">(-- km/h)</span></div>
         <div id="kpiWindSub" class="kpi-sub">--</div>
       </div>
 
@@ -1645,7 +1803,7 @@
             </svg>
           </span>
         </div>
-        <div id="kpiCurrent" class="kpi-val">-- kt</div>
+        <div id="kpiCurrent" class="kpi-val">-- kt <span class="speed-kmh">(-- km/h)</span></div>
         <div id="kpiCurrentSub" class="kpi-sub">--</div>
       </div>
 
@@ -1674,38 +1832,60 @@
   </div>
 
   <div class="card">
-    <div class="section-title"><span id="txtSecMap">🗺️ MAPPA METEO &amp; NAUTICA (30 PUNTI) &amp; RADAR</span></div>
+    <div class="section-title map-title-row"><span id="txtSecMap">🗺️ Mappa &amp; Radar</span><span id="txtMapPoints" class="map-title-points">30 punti</span></div>
     <div class="map-controls">
-      <button type="button" class="btn-layer" id="btnSeaMark" onclick="toggleSeamark()">⚓ Carte Nautiche</button>
-      <button type="button" class="btn-layer active" id="btnRadar" onclick="toggleRadar()">🌧️ Radar Pioggia</button>
-      <button type="button" class="btn-layer active" id="btnAmpLayer" onclick="toggleAmpZone()">🛡️ AMP Villasimius</button>
-      <button type="button" class="btn-layer" id="btnMapTheme" onclick="toggleMapTheme()">🌙 Mappa: Scuro</button>
-      <button type="button" class="btn-layer" id="btnDragToggle" onclick="toggleMapDrag()">🔒 Mappa Bloccata</button>
+      <button type="button" class="btn-layer active" id="btnRadar" onclick="toggleRadar()" aria-pressed="true">🌧️ Radar</button>
+      <button type="button" class="btn-layer" id="btnMapOptions" onclick="toggleMapOptions(event)" aria-haspopup="true" aria-expanded="false" aria-controls="mapOptionsMenu">⚙️ Opzioni mappa</button>
+      <div id="mapOptionsMenu" class="map-options-menu" role="menu" aria-label="Opzioni mappa">
+        <button type="button" class="map-option-row" id="btnRadarOption" role="switch" aria-checked="true" onclick="toggleRadar()"><span id="txtOptRadar">Radar e simulazione</span><span class="map-switch" aria-hidden="true"></span></button>
+        <button type="button" class="map-option-row" id="btnSeaMark" role="switch" aria-checked="false" onclick="toggleSeamark()"><span id="txtOptSeaMark">Carte nautiche</span><span class="map-switch" aria-hidden="true"></span></button>
+        <button type="button" class="map-option-row" id="btnAmpLayer" role="switch" aria-checked="true" onclick="toggleAmpZone()"><span id="txtOptAmp">AMP Villasimius</span><span class="map-switch" aria-hidden="true"></span></button>
+        <button type="button" class="map-option-row" id="btnSpotLayer" role="switch" aria-checked="true" onclick="toggleSpotLayer()"><span id="txtOptSpots">30 punti meteo</span><span class="map-switch" aria-hidden="true"></span></button>
+        <button type="button" class="map-option-row" id="btnMapTheme" role="switch" aria-checked="false" onclick="toggleMapTheme()"><span id="txtOptMapTheme">Mappa chiara</span><span class="map-switch" aria-hidden="true"></span></button>
+      </div>
     </div>
     <div id="map">
-      <div id="mapWindHud" class="map-wind-hud" aria-live="polite">
-        <span id="mapConditionDot" class="map-hud-dot is-neutral" aria-hidden="true"></span>
-        <span class="map-wind-arrow" id="mapWindArrowWrap">
-          <svg width="13" height="13" viewBox="0 0 24 24">
-            <path id="mapWindArrowPath" d="M12 2L19 21L12 17L5 21L12 2Z" fill="#4ce6ff" />
-          </svg>
+      <button type="button" id="mapWindHud" class="map-wind-hud" aria-expanded="false" aria-controls="mapWindHudDetails" onclick="toggleMapWindHud()">
+        <span class="map-wind-hud-main">
+          <span id="mapConditionDot" class="map-hud-dot is-neutral" aria-hidden="true"></span>
+          <span class="map-wind-hud-text">
+            <span id="mapWindHudLine1" class="map-wind-hud-line1">Vento --</span>
+            <span id="mapWindHudLine2" class="map-wind-hud-line2">raff. --</span>
+          </span>
+          <span id="mapWindHudChevron" class="map-wind-hud-chevron" aria-hidden="true">⌄</span>
         </span>
-        <span id="mapWindHudText">Vento: --</span>
+        <span id="mapWindHudDetails" class="map-wind-hud-details">Onda -- • Scarroccio --</span>
+      </button>
+      <button type="button" id="btnMapCompass" class="map-compass-btn" onclick="toggleMapCompass()" aria-pressed="false" aria-label="Bussola: nord della cartina in alto. Tocca per attivare l'orientamento dello smartphone">
+        <span class="compass-n" aria-hidden="true">N</span><span class="compass-e" aria-hidden="true">E</span><span class="compass-s" aria-hidden="true">S</span><span class="compass-o" id="compassWestLabel" aria-hidden="true">O</span>
+        <span class="map-compass-north" aria-hidden="true"></span>
+        <span id="mapCompassPhone" class="map-compass-phone" aria-hidden="true"></span>
+      </button>
+      <div class="map-tool-stack">
+        <button type="button" class="map-tool-btn" id="btnDragToggle" onclick="toggleMapDrag()" aria-pressed="false" aria-label="Mappa bloccata: scorri pagina" title="Mappa bloccata">🔒</button>
+        <button type="button" class="map-tool-btn" id="btnMapFullscreen" onclick="toggleMapFullscreen()" aria-pressed="false" aria-label="Apri la mappa a schermo intero" title="Schermo intero">⛶</button>
       </div>
+      <button type="button" class="map-tool-btn" id="btnCenterSpot" onclick="centerSelectedSpot()" aria-label="Centra il punto meteo selezionato" title="Centra punto">◎</button>
+      <div id="mapCompassStatus" class="map-compass-status" role="status" aria-live="polite"></div>
       <div id="mapFallback" class="cdn-fallback map-fallback" role="status">Mappa non disponibile: la libreria cartografica non si è caricata. Il bollettino resta consultabile dai selettori.</div>
     </div>
     <div id="radarTimestamp" class="radar-timestamp" role="status" aria-live="polite">Radar pioggia: in attesa del frame più recente.</div>
-    <div id="radarControls" class="radar-controls" aria-label="Controlli animazione radar">
+    <div id="radarControls" class="radar-controls" aria-label="Controlli timeline radar e simulazione">
       <div class="radar-controls-row">
         <button type="button" id="radarPlayBtn" class="radar-control-btn" onclick="toggleRadarAnimation()" disabled>▶ Avvia</button>
-        <span id="radarFrameLabel" class="radar-frame-label">Caricamento frame radar…</span>
-        <span id="radarKindBadge" class="radar-kind-badge">osservato</span>
+        <span id="radarFrameLabel" class="radar-frame-label">Caricamento timeline…</span>
+        <span id="radarKindBadge" class="radar-kind-badge now">ADESSO</span>
+        <button type="button" id="radarBackNowBtn" class="radar-control-btn radar-back-now" onclick="backToTimelineNow()">Torna ad adesso</button>
         <button type="button" id="radarSpeedBtn" class="radar-control-btn" onclick="cycleRadarSpeed()">Velocità 1×</button>
       </div>
-      <input id="radarSlider" type="range" min="0" max="0" step="1" value="0" aria-label="Scegli il momento del radar" oninput="onRadarSliderInput(this.value)" disabled>
+      <input id="radarSlider" type="range" min="0" max="0" step="1" value="0" aria-label="Scegli il momento: radar osservato, adesso o simulazione statistica" oninput="onRadarSliderInput(this.value)" disabled>
+      <div class="radar-timeline-scale" aria-hidden="true"><span id="txtTimelinePast">−2 h osservato</span><span class="now-mark" id="txtTimelineNow">ADESSO</span><span id="txtTimelineFuture">+6 h simulazione</span></div>
+      <div class="rain-legend" id="rainLegend">
+        <span id="txtRainWeak">debole</span><span class="rain-legend-bar" aria-hidden="true"></span><span id="txtRainModerate">moderata</span><span id="txtRainStrong">forte</span>
+        <span class="rain-legend-note" id="txtRainLegendNote">Nella simulazione l'area si allarga e la probabilità diminuisce con l'orario.</span>
+      </div>
       <div id="radarFutureNotice" class="radar-future-notice" role="status"></div>
     </div>
-
     <div id="txtMapLegend" class="map-legend">
       <strong>Mappa Interattiva:</strong> Tocca qualsiasi <strong>boa luminosa</strong> sulla costa per aggiornare subito il bollettino di quella spiaggia • L'<strong>area tratteggiata</strong> indica il perimetro orientativo dell'<em>AMP Capo Carbonara</em> • Boe nautiche da <em>OpenSeaMap</em>.
     </div>
@@ -1725,7 +1905,7 @@
     <button type="button" class="fish-accordion-header" id="btnToggleFishCard" aria-expanded="true" onclick="toggleFishActivityCard()">
       <span style="display:flex;align-items:center;gap:7px;">
         <span style="font-size:1rem;">📊🐟</span>
-        <span id="txtFishTitle">ORARI MIGLIORI &amp; ATTIVITÀ PESCI</span>
+        <span id="txtFishTitle">ORARI MIGLIORI &amp; ATTIVITÀ PESCI • SEA DREAM SARDINIA</span>
       </span>
       <span class="fish-chevron" aria-hidden="true">▲</span>
     </button>
@@ -1831,11 +2011,11 @@
     <div style="font-weight:700;color:#ffffff;">
       <a href="https://www.seadreamsardinia.it" target="_blank" rel="noopener noreferrer" style="color:#4ce6ff;text-decoration:none;">Sea Dream Sardinia</a> • P.I. 04227640929
     </div>
-    <div style="margin-top:4px;color:#a6c6e3;">Meteo Reale Open-Meteo &amp; Cartografia OSM / OpenSeaMap • © 2026 Sea Dream Sardinia • v1.3.3 – Tutti i diritti riservati.</div>
+    <div style="margin-top:4px;color:#a6c6e3;">Meteo Reale Open-Meteo &amp; Cartografia OSM / OpenSeaMap • © 2026 Sea Dream Sardinia • v1.4.0 – Tutti i diritti riservati.</div>
   </div>
 
   <div id="txtLegalFooter" class="footer" style="line-height:1.55;">
-    <strong>Avvertenza Legale &amp; Sicurezza in Mare:</strong> I dati meteo-marini, le stime astronomiche di marea/luna, i consigli operativi e i riepiloghi normativi hanno carattere puramente informativo e orientativo e non sostituiscono i bollettini ufficiali né la valutazione diretta dello skipper o dell'utente. Prima di intraprendere la navigazione o qualsiasi attività di pesca, verificare sempre gli <strong>Avvisi ai Naviganti</strong>, le ordinanze della <strong>Capitaneria di Porto</strong>, le ordinanze balneari regionali/comunali e il disciplinare dell'<strong>AMP Capo Carbonara</strong>.
+    <strong>Avvertenza Legale &amp; Sicurezza in Mare:</strong> I dati meteo-marini, le stime astronomiche di marea/luna, i consigli operativi Sea Dream Sardinia e i riepiloghi normativi hanno carattere puramente informativo e orientativo e non sostituiscono i bollettini ufficiali né la valutazione diretta dello skipper o dell'utente. Prima di intraprendere la navigazione o qualsiasi attività di pesca, verificare sempre gli <strong>Avvisi ai Naviganti</strong>, le ordinanze della <strong>Capitaneria di Porto</strong>, le ordinanze balneari regionali/comunali e il disciplinare dell'<strong>AMP Capo Carbonara</strong>.
   </div>
 
   <div id="installModalBackdrop" class="install-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" onclick="if(event.target===this) closeInstallModal()">
@@ -1865,7 +2045,7 @@
         </div>
         <div class="compass-center-info">
           <div id="compassWindName" class="compass-wind-name">--</div>
-          <div id="compassWindSpeed" class="compass-wind-speed">-- kt</div>
+          <div id="compassWindSpeed" class="compass-wind-speed">-- kt <span class="speed-kmh">(-- km/h)</span></div>
           <div id="compassWindDir" style="font-size:0.72rem;opacity:0.85;margin-top:2px;">--°</div>
         </div>
       </div>
@@ -2073,6 +2253,350 @@ function updateForecastFreshnessBadge() {
   badge.style.borderColor = lastForecastSource === "cache" ? "rgba(245,158,11,0.58)" : "";
   badge.style.color = lastForecastSource === "cache" ? (currentTheme === "light" ? "#92400e" : "#fde68a") : (currentTheme === "light" ? "#047857" : "#86f7ca");
 }
+
+// === v1.4.0: timeline radar osservato + simulazione statistica ===
+let timelineItems = [];
+let timelineIdx = 0;
+let timelineNowIdx = 0;
+let simulationLayerGroup = null;
+let spotsVisible = true;
+let mapCompassActive = false;
+let mapCompassListenerAdded = false;
+let mapHudExpanded = false;
+
+function timelineAnchorEpoch() {
+  const past = radarFrames.filter(f => f.kind === "past");
+  if (past.length) return past[past.length - 1].time * 1000;
+  return Math.floor(Date.now() / 600000) * 600000;
+}
+function timelineItemKey(item) {
+  if (!item) return "";
+  return item.type + ":" + (item.type === "simulation" ? item.offsetMin : item.epoch);
+}
+function rebuildTimeline(preserveSelection) {
+  const previousKey = preserveSelection && timelineItems[timelineIdx] ? timelineItemKey(timelineItems[timelineIdx]) : "";
+  const anchor = timelineAnchorEpoch();
+  const items = [];
+  radarFrames.forEach((frame, radarIndex) => {
+    if (frame.kind === "past") items.push({ type: "observed", epoch: frame.time * 1000, radarIndex });
+  });
+  timelineNowIdx = items.length;
+  items.push({ type: "now", epoch: anchor, radarIndex: items.length ? items[items.length - 1].radarIndex : null });
+  let firstSimulationOffset = 30;
+  radarFrames.forEach((frame, radarIndex) => {
+    if (frame.kind === "nowcast") {
+      const epoch = frame.time * 1000;
+      items.push({ type: "nowcast", epoch, radarIndex });
+      firstSimulationOffset = Math.max(firstSimulationOffset, Math.ceil((epoch - anchor) / 1800000) * 30);
+    }
+  });
+  for (let offset = firstSimulationOffset; offset <= 360; offset += 30) {
+    items.push({ type: "simulation", epoch: anchor + offset * 60000, offsetMin: offset, radarIndex: null });
+  }
+  timelineItems = items;
+  const preservedIdx = previousKey ? timelineItems.findIndex(item => timelineItemKey(item) === previousKey) : -1;
+  timelineIdx = preservedIdx >= 0 ? preservedIdx : timelineNowIdx;
+  const slider = document.getElementById("radarSlider");
+  if (slider) {
+    slider.max = String(Math.max(0, timelineItems.length - 1));
+    slider.value = String(timelineIdx);
+  }
+  return timelineItems;
+}
+function simulationHourAtOffset(offsetMin) {
+  if (!hourlyData.length) return null;
+  const pos = Math.max(0, Math.min(hourlyData.length - 1, offsetMin / 60));
+  const lo = Math.floor(pos), hi = Math.min(hourlyData.length - 1, lo + 1), t = pos - lo;
+  const a = hourlyData[lo], b = hourlyData[hi];
+  const mix = (x, y) => (isFiniteNumber(x) && isFiniteNumber(y)) ? x + (y - x) * t : null;
+  const missing = h => !h || !h.quality || !Array.isArray(h.quality.estimated) ||
+    h.quality.estimated.includes("rainProbability") || h.quality.estimated.includes("rainMm");
+  return {
+    rainProb: mix(a.rainProb, b.rainProb),
+    rainMm: mix(a.rainMm, b.rainMm),
+    wind: mix(a.wind, b.wind),
+    wDir: a.wDir,
+    available: !missing(a) && !missing(b)
+  };
+}
+function computeRainSimulationFrame(offsetMin, spot) {
+  const h = simulationHourAtOffset(offsetMin);
+  if (!h || !h.available || !isFiniteNumber(h.rainProb) || !isFiniteNumber(h.rainMm) || !spot) {
+    return { available: false, intensity: 0, level: "unavailable", blobs: [] };
+  }
+  const probability = Math.max(0, Math.min(100, h.rainProb));
+  const rainMm = Math.max(0, h.rainMm);
+  const intensity = Math.max(0, Math.min(1, (probability / 100) * 0.68 + Math.min(rainMm / 4, 1) * 0.32));
+  if (probability < 15 && rainMm < 0.1) {
+    return { available: true, intensity, level: "none", probability, rainMm, blobs: [] };
+  }
+  const level = intensity >= 0.72 || rainMm >= 2.5 ? "strong" : (intensity >= 0.42 || rainMm >= 0.8 ? "moderate" : "weak");
+  const hours = offsetMin / 60;
+  const flowDeg = ((h.wDir || 0) + 180) % 360;
+  const flowRad = flowDeg * Math.PI / 180;
+  const steeringKmh = Math.min(28, Math.max(2, (h.wind || 0) * 1.852 * 0.55));
+  const alongKm = Math.max(-34, Math.min(46, (hours - 0.75) * steeringKmh));
+  const uncertainty = 1 + hours * 0.16;
+  const baseRadiusM = (6500 + intensity * 8500) * uncertainty;
+  const fade = Math.max(0.28, 1 - hours * 0.105);
+  const offsets = [
+    { along: 0, side: 0, scale: 1, alpha: 1 },
+    { along: -0.42, side: 0.48, scale: 0.72, alpha: 0.72 },
+    { along: 0.38, side: -0.44, scale: 0.66, alpha: 0.66 }
+  ];
+  const blobs = offsets.map(o => {
+    const along = alongKm + o.along * baseRadiusM / 1000;
+    const side = o.side * baseRadiusM / 1000;
+    const northKm = along * Math.cos(flowRad) - side * Math.sin(flowRad);
+    const eastKm = along * Math.sin(flowRad) + side * Math.cos(flowRad);
+    return {
+      lat: spot.lat + northKm / 111.32,
+      lon: spot.lon + eastKm / (111.32 * Math.cos(spot.lat * Math.PI / 180)),
+      radiusM: baseRadiusM * o.scale,
+      opacity: (0.16 + intensity * 0.34) * fade * o.alpha
+    };
+  });
+  return { available: true, intensity, level, probability, rainMm, blobs };
+}
+function simulationColor(level) {
+  return level === "strong" ? "#ef4444" : (level === "moderate" ? "#facc15" : "#38bdf8");
+}
+function renderSimulationFrame(item) {
+  if (!simulationLayerGroup || typeof L === "undefined") return null;
+  simulationLayerGroup.clearLayers();
+  if (!item || item.type !== "simulation" || !radarVisible) return null;
+  const sim = computeRainSimulationFrame(item.offsetMin, currentSpot);
+  const color = simulationColor(sim.level);
+  sim.blobs.forEach(blob => {
+    L.circle([blob.lat, blob.lon], {
+      radius: blob.radiusM,
+      color,
+      weight: 1.6,
+      dashArray: "7 6",
+      opacity: Math.min(0.9, blob.opacity + 0.28),
+      fillColor: color,
+      fillOpacity: blob.opacity,
+      interactive: false
+    }).addTo(simulationLayerGroup);
+  });
+  return sim;
+}
+function timelineBadgeText(item) {
+  const isEn = currentLang === "en";
+  if (!item) return isEn ? "NOW" : "ADESSO";
+  if (item.type === "observed") return isEn ? "observed" : "osservato";
+  if (item.type === "nowcast") return isEn ? "short forecast" : "previsione breve";
+  if (item.type === "simulation") return isEn ? "statistical simulation" : "simulazione statistica";
+  return isEn ? "NOW" : "ADESSO";
+}
+function showTimelineFrame(idx) {
+  if (!timelineItems.length) rebuildTimeline(false);
+  timelineIdx = Math.max(0, Math.min(timelineItems.length - 1, Number(idx) || 0));
+  const item = timelineItems[timelineIdx];
+  radarLayers.forEach((layer, j) => {
+    if (layer && typeof layer.setOpacity === "function") {
+      layer.setOpacity(radarVisible && item.radarIndex === j ? 0.62 : 0);
+    }
+  });
+  const sim = renderSimulationFrame(item);
+  if (item.radarIndex !== null && radarFrames[item.radarIndex]) {
+    radarFrameIdx = item.radarIndex;
+    radarFrameEpoch = radarFrames[item.radarIndex].time * 1000;
+  }
+  const slider = document.getElementById("radarSlider");
+  if (slider) slider.value = String(timelineIdx);
+  const label = document.getElementById("radarFrameLabel");
+  if (label) {
+    let suffix = "";
+    if (item.type === "simulation" && sim) {
+      if (!sim.available) suffix = currentLang === "en" ? " · rain data unavailable" : " · dati pioggia non disponibili";
+      else if (sim.level === "none") suffix = currentLang === "en" ? " · no significant rain simulated" : " · nessuna pioggia significativa simulata";
+      else suffix = currentLang === "en" ? ` · rain probability ${Math.round(sim.probability)}%` : ` · probabilità pioggia ${Math.round(sim.probability)}%`;
+    }
+    label.textContent = `${formatEpochRome(item.epoch, currentLang)}${suffix}`;
+  }
+  const badge = document.getElementById("radarKindBadge");
+  if (badge) {
+    badge.textContent = timelineBadgeText(item);
+    badge.className = "radar-kind-badge" + (item.type === "simulation" ? " simulation" : (item.type === "now" ? " now" : (item.type === "nowcast" ? " forecast" : "")));
+  }
+  const backBtn = document.getElementById("radarBackNowBtn");
+  if (backBtn) backBtn.classList.toggle("visible", timelineIdx !== timelineNowIdx);
+  updateRadarTimestampLabel(false);
+  return item;
+}
+function backToTimelineNow() {
+  stopRadarAnimation();
+  showTimelineFrame(timelineNowIdx);
+}
+function toggleMapOptions(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById("mapOptionsMenu");
+  const btn = document.getElementById("btnMapOptions");
+  if (!menu) return;
+  const open = !menu.classList.contains("open");
+  menu.classList.toggle("open", open);
+  if (btn) btn.setAttribute("aria-expanded", String(open));
+}
+function closeMapOptions() {
+  const menu = document.getElementById("mapOptionsMenu");
+  const btn = document.getElementById("btnMapOptions");
+  if (menu) menu.classList.remove("open");
+  if (btn) btn.setAttribute("aria-expanded", "false");
+}
+function syncMapOptionSwitches() {
+  const setSwitch = (id, checked) => {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute("aria-checked", String(!!checked));
+  };
+  setSwitch("btnRadarOption", radarVisible);
+  setSwitch("btnSeaMark", seamarkVisible);
+  setSwitch("btnAmpLayer", ampVisible);
+  setSwitch("btnSpotLayer", spotsVisible);
+  setSwitch("btnMapTheme", !mapDarkTheme);
+  const radarBtn = document.getElementById("btnRadar");
+  if (radarBtn) {
+    radarBtn.classList.toggle("active", radarVisible);
+    radarBtn.setAttribute("aria-pressed", String(radarVisible));
+  }
+}
+function toggleSpotLayer() {
+  spotsVisible = !spotsVisible;
+  Object.values(spotPinLayers).forEach(pin => {
+    if (!map || !pin) return;
+    if (spotsVisible && !map.hasLayer(pin)) pin.addTo(map);
+    if (!spotsVisible && map.hasLayer(pin)) map.removeLayer(pin);
+  });
+  syncMapOptionSwitches();
+}
+function toggleMapWindHud() {
+  mapHudExpanded = !mapHudExpanded;
+  const hud = document.getElementById("mapWindHud");
+  const chevron = document.getElementById("mapWindHudChevron");
+  if (hud) {
+    hud.classList.toggle("expanded", mapHudExpanded);
+    hud.setAttribute("aria-expanded", String(mapHudExpanded));
+  }
+  if (chevron) chevron.textContent = mapHudExpanded ? "⌃" : "⌄";
+}
+function updateCenterSpotButton() {
+  const btn = document.getElementById("btnCenterSpot");
+  if (!btn || !map || !currentSpot) return;
+  const visible = map.getBounds().pad(-0.08).contains([currentSpot.lat, currentSpot.lon]);
+  btn.classList.toggle("visible", !visible);
+}
+function centerSelectedSpot() {
+  if (!map || !currentSpot) return;
+  map.panTo([currentSpot.lat, currentSpot.lon], { animate: true });
+  setTimeout(updateCenterSpotButton, 450);
+}
+function toggleMapFullscreen() {
+  const mapEl = document.getElementById("map");
+  const btn = document.getElementById("btnMapFullscreen");
+  if (!mapEl) return;
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  } else if (mapEl.classList.contains("map-pseudo-fullscreen")) {
+    mapEl.classList.remove("map-pseudo-fullscreen");
+    if (btn) btn.setAttribute("aria-pressed", "false");
+    setTimeout(() => { if (map) map.invalidateSize(); updateCenterSpotButton(); }, 200);
+  } else if (mapEl.requestFullscreen) {
+    mapEl.requestFullscreen().catch(() => {
+      mapEl.classList.add("map-pseudo-fullscreen");
+      if (btn) btn.setAttribute("aria-pressed", "true");
+      setTimeout(() => { if (map) map.invalidateSize(); updateCenterSpotButton(); }, 200);
+    });
+  } else {
+    mapEl.classList.add("map-pseudo-fullscreen");
+    if (btn) btn.setAttribute("aria-pressed", "true");
+    setTimeout(() => { if (map) map.invalidateSize(); updateCenterSpotButton(); }, 200);
+  }
+}
+function showMapCompassStatus(text) {
+  const el = document.getElementById("mapCompassStatus");
+  if (!el) return;
+  el.textContent = text || "";
+  el.classList.toggle("visible", !!text);
+  if (text) setTimeout(() => { if (el.textContent === text) el.classList.remove("visible"); }, 4200);
+}
+function updateMapCompassHeading(headingDeg) {
+  const arrow = document.getElementById("mapCompassPhone");
+  const btn = document.getElementById("btnMapCompass");
+  if (arrow) arrow.style.transform = `translate(-50%,-50%) rotate(${headingDeg.toFixed(1)}deg)`;
+  if (btn) btn.setAttribute("aria-label", currentLang === "en"
+    ? `Compass active: phone heading ${Math.round(headingDeg)} degrees. Map north is up. Tap to turn off`
+    : `Bussola attiva: direzione telefono ${Math.round(headingDeg)} gradi. Nord della cartina in alto. Tocca per disattivare`);
+}
+function setMapCompassActive(active, message) {
+  mapCompassActive = !!active;
+  const btn = document.getElementById("btnMapCompass");
+  if (btn) {
+    btn.classList.toggle("sensor-active", mapCompassActive);
+    btn.setAttribute("aria-pressed", String(mapCompassActive));
+    if (!mapCompassActive) btn.setAttribute("aria-label", currentLang === "en"
+      ? "Compass: map north is up. Tap to activate phone orientation"
+      : "Bussola: nord della cartina in alto. Tocca per attivare l'orientamento dello smartphone");
+  }
+  if (message) showMapCompassStatus(message);
+}
+function addMapCompassListener() {
+  if (mapCompassListenerAdded) return;
+  if ("ondeviceorientationabsolute" in window) window.addEventListener("deviceorientationabsolute", handleDeviceOrientation, true);
+  else window.addEventListener("deviceorientation", handleDeviceOrientation, true);
+  mapCompassListenerAdded = true;
+}
+function toggleMapCompass() {
+  const isEn = currentLang === "en";
+  if (mapCompassActive) {
+    setMapCompassActive(false, isEn ? "Phone orientation off. Map north remains up." : "Orientamento telefono disattivato. Il nord della cartina resta in alto.");
+    return;
+  }
+  const activate = () => {
+    addMapCompassListener();
+    setMapCompassActive(true, isEn ? "Blue arrow: phone direction. Red N: map north." : "Freccia blu: direzione telefono. N rossa: nord cartina.");
+  };
+  if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+    DeviceOrientationEvent.requestPermission().then(res => {
+      if (res === "granted") activate();
+      else setMapCompassActive(false, isEn ? "Permission denied: showing fixed map north only." : "Permesso negato: mostro solo il nord fisso della cartina.");
+    }).catch(() => setMapCompassActive(false, isEn ? "Compass sensor unavailable: showing fixed map north." : "Sensore bussola non disponibile: mostro il nord fisso della cartina."));
+  } else if ("ondeviceorientationabsolute" in window || "ondeviceorientation" in window) {
+    activate();
+  } else {
+    setMapCompassActive(false, isEn ? "Compass sensor unavailable: showing fixed map north." : "Sensore bussola non disponibile: mostro il nord fisso della cartina.");
+  }
+}
+function updateMapV140Labels() {
+  const isEn = currentLang === "en";
+  const setText = (id, it, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : it; };
+  setText("txtSecMap", "🗺️ Mappa & Radar", "🗺️ Map & Radar");
+  setText("txtMapPoints", "30 punti", "30 spots");
+  setText("btnRadar", "🌧️ Radar", "🌧️ Radar");
+  setText("btnMapOptions", "⚙️ Opzioni mappa", "⚙️ Map options");
+  setText("txtOptRadar", "Radar e simulazione", "Radar and simulation");
+  setText("txtOptSeaMark", "Carte nautiche", "Nautical charts");
+  setText("txtOptAmp", "AMP Villasimius", "Villasimius MPA");
+  setText("txtOptSpots", "30 punti meteo", "30 weather spots");
+  setText("txtTimelinePast", "−2 h osservato", "−2 h observed");
+  setText("txtTimelineNow", "ADESSO", "NOW");
+  setText("txtTimelineFuture", "+6 h simulazione", "+6 h simulation");
+  setText("txtRainWeak", "debole", "weak");
+  setText("txtRainModerate", "moderata", "moderate");
+  setText("txtRainStrong", "forte", "strong");
+  setText("txtRainLegendNote", "Nella simulazione l'area si allarga e la probabilità diminuisce con l'orario.", "In the simulation the area widens and probability decreases with time.");
+  setText("radarBackNowBtn", "Torna ad adesso", "Back to now");
+  const west = document.getElementById("compassWestLabel");
+  if (west) west.textContent = isEn ? "W" : "O";
+  const controls = document.getElementById("radarControls");
+  if (controls) controls.setAttribute("aria-label", isEn ? "Radar and simulation timeline controls" : "Controlli timeline radar e simulazione");
+  const slider = document.getElementById("radarSlider");
+  if (slider) slider.setAttribute("aria-label", isEn ? "Choose time: observed radar, now, or statistical simulation" : "Scegli il momento: radar osservato, adesso o simulazione statistica");
+  syncMapOptionSwitches();
+  updateDragButtonLabel();
+  updateMapThemeButtonLabel();
+  if (timelineItems.length) showTimelineFrame(timelineIdx);
+}
+
 function isFutureSelection() {
   return selectedHourIdx > 0;
 }
@@ -2083,35 +2607,20 @@ function stopRadarAnimation() {
   if (btn) btn.textContent = currentLang === "en" ? "▶ Play" : "▶ Avvia";
 }
 function showRadarFrame(idx) {
-  if (!radarFrames.length) return;
-  radarFrameIdx = Math.max(0, Math.min(radarFrames.length - 1, idx));
-  radarLayers.forEach((layer, j) => {
-    if (!layer) return;
-    if (typeof layer.setOpacity === "function") layer.setOpacity(j === radarFrameIdx ? 0.62 : 0);
-  });
-  const frame = radarFrames[radarFrameIdx];
-  radarFrameEpoch = frame.time * 1000;
-  const slider = document.getElementById("radarSlider");
-  if (slider) slider.value = String(radarFrameIdx);
-  const label = document.getElementById("radarFrameLabel");
-  if (label) label.textContent = `${formatEpochRome(radarFrameEpoch, currentLang)} · frame ${radarFrameIdx + 1}/${radarFrames.length}`;
-  const badge = document.getElementById("radarKindBadge");
-  if (badge) {
-    badge.textContent = frame.kind === "nowcast"
-      ? (currentLang === "en" ? "short forecast" : "previsione breve")
-      : (currentLang === "en" ? "observed" : "osservato");
-    badge.classList.toggle("forecast", frame.kind === "nowcast");
-  }
-  updateRadarTimestampLabel(false);
+  const timelinePos = timelineItems.findIndex(item => item.radarIndex === idx && item.type !== "now");
+  showTimelineFrame(timelinePos >= 0 ? timelinePos : timelineNowIdx);
 }
 function radarAnimationStep() {
-  if (!radarPlaying || isFutureSelection() || !radarVisible) { stopRadarAnimation(); return; }
-  const next = radarFrameIdx + 1 >= radarFrames.length ? 0 : radarFrameIdx + 1;
-  showRadarFrame(next);
-  radarAnimationTimer = setTimeout(radarAnimationStep, (next === radarFrames.length - 1 ? 1600 : 700) / radarSpeed);
+  if (!radarPlaying || !radarVisible || timelineItems.length < 2) { stopRadarAnimation(); return; }
+  const current = timelineItems[timelineIdx];
+  const next = timelineIdx + 1 >= timelineItems.length ? 0 : timelineIdx + 1;
+  showTimelineFrame(next);
+  const delay = current && current.type === "now" ? 1500 :
+    (next === 0 ? 1600 : (timelineItems[next].type === "now" ? 950 : 700));
+  radarAnimationTimer = setTimeout(radarAnimationStep, delay / radarSpeed);
 }
 function playRadarAnimation() {
-  if (!radarFrames.length || isFutureSelection() || !radarVisible) return;
+  if (timelineItems.length < 2 || !radarVisible) return;
   radarPlaying = true;
   const btn = document.getElementById("radarPlayBtn");
   if (btn) btn.textContent = currentLang === "en" ? "⏸ Pause" : "⏸ Pausa";
@@ -2122,7 +2631,7 @@ function toggleRadarAnimation() {
 }
 function onRadarSliderInput(value) {
   stopRadarAnimation();
-  showRadarFrame(Number(value));
+  showTimelineFrame(Number(value));
 }
 function cycleRadarSpeed() {
   radarSpeed = radarSpeed === 1 ? 2 : (radarSpeed === 2 ? 0.5 : 1);
@@ -2130,40 +2639,45 @@ function cycleRadarSpeed() {
   if (btn) btn.textContent = `${currentLang === "en" ? "Speed" : "Velocità"} ${String(radarSpeed).replace(".", ",")}×`;
 }
 function backToNowForRadar() {
-  const nowBtn = document.querySelector(".btn-horizon");
-  selectOffset(0, nowBtn);
+  backToTimelineNow();
 }
 function updateRadarAvailability() {
-  const future = isFutureSelection();
+  rebuildTimeline(true);
   const playBtn = document.getElementById("radarPlayBtn");
   const slider = document.getElementById("radarSlider");
   const speedBtn = document.getElementById("radarSpeedBtn");
   const notice = document.getElementById("radarFutureNotice");
-  const radarBtn = document.getElementById("btnRadar");
   const isEn = currentLang === "en";
-  if (future) {
-    stopRadarAnimation();
-    if (map) radarLayers.forEach(layer => { if (layer && map.hasLayer(layer)) map.removeLayer(layer); });
-    if (playBtn) playBtn.disabled = true;
-    if (slider) slider.disabled = true;
-    if (speedBtn) speedBtn.disabled = true;
-    if (radarBtn) { radarBtn.disabled = true; radarBtn.classList.remove("active"); radarBtn.textContent = isEn ? "🌧️ Radar: current only" : "🌧️ Radar: solo attuale"; }
-    if (notice) {
-      notice.style.display = "block";
-      notice.innerHTML = isEn
-        ? `⏸️ <strong>Rain radar disabled for future conditions.</strong> You are viewing a forecast, while radar shows rain observed in the last two hours. The wind arrow remains updated for the selected hour. <button type="button" class="radar-control-btn" style="margin-left:6px;" onclick="backToNowForRadar()">Back to Now</button>`
-        : `⏸️ <strong>Radar pioggia disattivato per le condizioni future.</strong> Stai guardando una previsione, mentre il radar mostra la pioggia osservata nelle ultime due ore. La freccia del vento resta aggiornata all'ora selezionata. <button type="button" class="radar-control-btn" style="margin-left:6px;" onclick="backToNowForRadar()">Torna ad Adesso</button>`;
+  const enabled = radarVisible && timelineItems.length > 1;
+  if (!radarVisible) stopRadarAnimation();
+  if (playBtn) playBtn.disabled = !enabled;
+  if (slider) slider.disabled = !enabled;
+  if (speedBtn) speedBtn.disabled = !enabled;
+  if (map) {
+    radarLayers.forEach(layer => {
+      if (!layer) return;
+      if (radarVisible && !map.hasLayer(layer)) layer.addTo(map);
+      if (!radarVisible && map.hasLayer(layer)) map.removeLayer(layer);
+    });
+    if (simulationLayerGroup) {
+      if (radarVisible && !map.hasLayer(simulationLayerGroup)) simulationLayerGroup.addTo(map);
+      if (!radarVisible && map.hasLayer(simulationLayerGroup)) map.removeLayer(simulationLayerGroup);
     }
-  } else {
-    if (playBtn) playBtn.disabled = !radarFrames.length || !radarVisible;
-    if (slider) slider.disabled = !radarFrames.length || !radarVisible;
-    if (speedBtn) speedBtn.disabled = !radarFrames.length || !radarVisible;
-    if (radarBtn) { radarBtn.disabled = false; radarBtn.classList.toggle("active", radarVisible); radarBtn.textContent = isEn ? "🌧️ Rain Radar" : "🌧️ Radar Pioggia"; }
-    if (notice) notice.style.display = "none";
-    if (map && radarVisible) radarLayers.forEach(layer => { if (layer && !map.hasLayer(layer)) layer.addTo(map); });
-    if (radarFrames.length) showRadarFrame(radarFrameIdx);
   }
-  updateRadarTimestampLabel(false);
+  if (notice) {
+    if (isFutureSelection() && hourlyData[selectedHourIdx]) {
+      const selectedTime = parseRomeIso(hourlyData[selectedHourIdx].time).hhStr;
+      notice.style.display = "block";
+      notice.textContent = isEn
+        ? `Bulletin forecast: ${selectedTime}. The timeline stays anchored to now: past is observed radar, future is a labelled statistical simulation, not observed rain.`
+        : `Previsione bollettino: ore ${selectedTime}. La timeline resta ancorata ad adesso: il passato è radar osservato, il futuro è una simulazione statistica etichettata, non pioggia osservata.`;
+    } else {
+      notice.style.display = "none";
+      notice.textContent = "";
+    }
+  }
+  syncMapOptionSwitches();
+  showTimelineFrame(timelineIdx);
 }
 function updateRadarTimestampLabel(error) {
   if (typeof error === "boolean") radarLastError = error;
@@ -2171,20 +2685,25 @@ function updateRadarTimestampLabel(error) {
   const el = document.getElementById("radarTimestamp");
   if (!el) return;
   const isEn = currentLang === "en";
-  if (isFutureSelection()) {
+  const item = timelineItems[timelineIdx];
+  if (item && item.type === "simulation") {
     el.textContent = isEn
-      ? "🌧️ Rain radar hidden: it shows observed rain and is available only with Now selected."
-      : "🌧️ Radar pioggia nascosto: mostra pioggia osservata ed è disponibile solo con Adesso selezionato.";
+      ? "🌧️ Statistical rain simulation around the selected spot: indicative area, not radar and not used for the verdict."
+      : "🌧️ Simulazione statistica pioggia intorno al punto selezionato: area indicativa, non è radar e non modifica il verdetto.";
+  } else if (item && item.type === "nowcast") {
+    el.textContent = isEn
+      ? `🌧️ Short radar forecast: ${formatEpochRome(item.epoch, currentLang)}`
+      : `🌧️ Previsione radar breve: ${formatEpochRome(item.epoch, currentLang)}`;
   } else if (isFiniteNumber(radarFrameEpoch)) {
     const when = formatEpochRome(radarFrameEpoch, currentLang);
     const age = formatAge(radarFrameEpoch, currentLang);
     el.textContent = isEn
-      ? `🌧️ Rain radar frame: ${when} (${age})${error ? " • refresh failed, showing last frame" : ""}`
-      : `🌧️ Frame radar pioggia: ${when} (${age})${error ? " • aggiornamento non riuscito, mostro l'ultimo frame" : ""}`;
+      ? `🌧️ Observed rain radar frame: ${when} (${age})${error ? " • refresh failed, showing last frame" : ""}`
+      : `🌧️ Frame radar pioggia osservata: ${when} (${age})${error ? " • aggiornamento non riuscito, mostro l'ultimo frame" : ""}`;
   } else if (error) {
-    el.textContent = isEn ? "🌧️ Rain radar unavailable at the moment." : "🌧️ Radar pioggia non disponibile al momento.";
+    el.textContent = isEn ? "🌧️ Observed rain radar unavailable; statistical simulation remains available." : "🌧️ Radar pioggia osservata non disponibile; resta la simulazione statistica.";
   } else {
-    el.textContent = isEn ? "🌧️ Rain radar: waiting for the latest frame." : "🌧️ Radar pioggia: in attesa del frame più recente.";
+    el.textContent = isEn ? "🌧️ Rain radar: waiting for the latest observed frame." : "🌧️ Radar pioggia: in attesa del frame osservato più recente.";
   }
 }
 function updateCdnFallbackLabels() {
@@ -2287,6 +2806,44 @@ const SPOT_DESC_EN = {
   29: "Tourist marina and breakwater cliffs with immediately deep waters; great logistical harbor and stopover."
 };
 
+function toggleCuratorBox() {
+  const btn = document.getElementById("btnCuratorToggle");
+  const panel = document.getElementById("curatorPanel");
+  if (!btn || !panel) return;
+  const willOpen = panel.hidden;
+  panel.hidden = !willOpen;
+  btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+}
+
+function updateCuratorLabels(isEn) {
+  const label = document.getElementById("txtCuratorLabel");
+  const content = document.getElementById("txtCuratorContent");
+  if (label) label.innerHTML = isEn
+    ? '<span class="curator-label-main">With advice from <strong>Andrea Picciau</strong></span><span class="curator-label-sub">Owner of Sea Dream Sardinia</span>'
+    : '<span class="curator-label-main">Con la consulenza di <strong>Andrea Picciau</strong></span><span class="curator-label-sub">Titolare di Sea Dream Sardinia</span>';
+  if (content) content.innerHTML = isEn
+    ? `<p><strong>Andrea Picciau</strong> personally accompanies guests on Sea Dream Sardinia excursions in the Gulf of Cagliari, from itineraries towards the Devil’s Saddle to sunset aperitifs and Family Fishing.</p>
+       <p>His first-hand experience of the sea contributes to the interpretation of conditions and to the Sea Dream Sardinia operational advice in this app.</p>
+       <p>Before turning his passion for the sea into his business, he gained managerial experience in a multinational company: organisation, attention to people and care for detail that he now brings to every outing.</p>
+       <p>His knowledge of the sea also comes from long experience as a competitive angler:</p>
+       <ul>
+         <li>competitive shore angler;</li>
+         <li>national-level competitive spearfisher;</li>
+         <li>competitive boat angler, in light and heavy trolling, vertical fishing, and squid and cuttlefish fishing from boat and shore.</li>
+       </ul>
+       <p>His recent fishing outings and achievements can be seen on the <a href="https://www.youtube.com/@talkingsquidfishingteam" target="_blank" rel="noopener noreferrer">YouTube Talking Squid Fishing Team</a> channel.</p>`
+    : `<p><strong>Andrea Picciau</strong> accompagna personalmente gli ospiti nelle escursioni Sea Dream Sardinia nel Golfo di Cagliari, dagli itinerari verso la Sella del Diavolo all’aperitivo al tramonto e alla Family Fishing.</p>
+       <p>La sua esperienza diretta del mare contribuisce alla lettura delle condizioni e ai consigli operativi Sea Dream Sardinia presenti in questa app.</p>
+       <p>Prima di trasformare la passione per il mare nella sua attività, ha maturato un’esperienza manageriale in una multinazionale: organizzazione, attenzione alle persone e cura del dettaglio che oggi porta in ogni uscita.</p>
+       <p>La sua conoscenza del mare nasce anche da una lunga esperienza agonistica:</p>
+       <ul>
+         <li>agonista di pesca da terra;</li>
+         <li>agonista nazionale di pesca subacquea;</li>
+         <li>agonista di pesca dalla barca, nella traina leggera e pesante, nel vertical e nella pesca a calamaro e seppia da barca e da terra.</li>
+       </ul>
+       <p>Le sue recenti uscite e imprese di pesca si possono vedere sul canale <a href="https://www.youtube.com/@talkingsquidfishingteam" target="_blank" rel="noopener noreferrer">YouTube Talking Squid Fishing Team</a>.</p>`;
+}
+
 function setLanguage(lang) {
   currentLang = (lang === "en") ? "en" : "it";
   try { localStorage.setItem("sds_lang", currentLang); } catch (e) {}
@@ -2300,6 +2857,7 @@ function setLanguage(lang) {
   if (tDark) tDark.textContent = isEn ? "Dark" : "Scuro";
   if (tLight) tLight.textContent = isEn ? "Light" : "Chiaro";
   document.getElementById("txtBadgeRoute").textContent = isEn ? "Marine Weather Monitoring • South-East Coast • Teulada – Porto Corallo" : "Monitoraggio meteo-marino • Costa Sud-Orientale • Teulada – Porto Corallo";
+  updateCuratorLabels(isEn);
 
   const kickerEl = document.querySelector(".hero-comm-kicker");
   if (kickerEl) {
@@ -2333,7 +2891,7 @@ function setLanguage(lang) {
   document.getElementById("optExcursion").textContent = isEn ? "🚤 RIB Boat Tour (Service active in Gulf of Cagliari)" : "🚤 Escursione in Gommone (Servizio attivo nel Golfo di Cagliari)";
   document.getElementById("optFamily").textContent = isEn ? "🎣 Family Fishing Experience (Service active in Gulf of Cagliari)" : "🎣 Family Fishing Experience (Servizio attivo nel Golfo di Cagliari)";
   document.getElementById("optLuxury").textContent = isEn ? "🎬 Custom Boat Tour / Luxury Services & Productions" : "🎬 Escursione Personalizzata / Servizi Luxury & Produzioni";
-  document.getElementById("optShore").textContent = isEn ? "🏖️ Shore Fishing (Weather check only • Service not provided)" : "🏖️ Pesca da Terra (Solo consulta meteo • Servizio non fornito)";
+  document.getElementById("optShore").textContent = isEn ? "🏖️ Shore Fishing (Weather information only • Not a Sea Dream Sardinia activity)" : "🏖️ Pesca da Terra (Solo informazioni meteo • Non è attività Sea Dream Sardinia)";
 
   document.getElementById("txtLblHorizon").textContent = isEn ? "FORECAST HORIZON (OR TAP AN HOUR BELOW)" : "ORIZZONTE PREVISIONE (OPPURE TOCCA UN'ORA SOTTO)";
   document.getElementById("btnH0").textContent = isEn ? "NOW" : "ADESSO";
@@ -2341,29 +2899,21 @@ function setLanguage(lang) {
   document.getElementById("btnH6").textContent = isEn ? "+6 HRS" : "+6 ORE";
   updateTomorrow09ButtonLabel();
 
-  document.getElementById("txtSecBulletin").textContent = isEn ? "⚓ TECHNICAL BULLETIN & OPERATIONAL ADVICE" : "⚓ BOLLETTINO TECNICO & CONSIGLI OPERATIVI";
+  document.getElementById("txtSecBulletin").textContent = isEn ? "⚓ TECHNICAL BULLETIN & SEA DREAM SARDINIA OPERATIONAL ADVICE" : "⚓ BOLLETTINO TECNICO & CONSIGLI OPERATIVI SEA DREAM SARDINIA";
   document.getElementById("txtKpiWindLbl").textContent = isEn ? "Wind & Gusts" : "Vento & Raffiche";
   document.getElementById("txtKpiWaveLbl").textContent = isEn ? "Waves & Comfort" : "Onda & Comfort";
   document.getElementById("txtKpiCurrLbl").textContent = isEn ? "Current / Drift" : "Corrente / Scarroccio";
   document.getElementById("txtKpiRainLbl").textContent = isEn ? "Clouds, Rain & Temp." : "Nuvole, Pioggia & Temp.";
   document.getElementById("txtKpiTideLbl").textContent = isEn ? "Astronomical Tide (South Sardinia)" : "Marea Astronomica (Sud Sardegna)";
 
-  document.getElementById("txtSecMap").textContent = isEn ? "🗺️ WEATHER &amp; NAUTICAL MAP (30 SPOTS) & RADAR" : "🗺️ MAPPA METEO &amp; NAUTICA (30 PUNTI) & RADAR";
-  document.getElementById("btnSeaMark").textContent = isEn ? "⚓ Nautical Charts" : "⚓ Carte Nautiche";
-  document.getElementById("btnRadar").textContent = isEn ? "🌧️ Rain Radar" : "🌧️ Radar Pioggia";
+  updateMapV140Labels();
   updateCdnFallbackLabels();
   updateForecastFreshnessBadge();
-  updateRadarTimestampLabel();
-  updateDragButtonLabel();
-  updateMapThemeButtonLabel();
-
-  const ampBtn = document.getElementById("btnAmpLayer");
-  if (ampBtn) ampBtn.textContent = isEn ? "🛡️ Villasimius MPA" : "🛡️ AMP Villasimius";
   updateAmpPopupContent();
 
   document.getElementById("txtMapLegend").innerHTML = isEn
-    ? `<strong>Interactive Map:</strong> Tap any <strong>coastal buoy</strong> to immediately update the bulletin for that beach • The <strong>dashed area</strong> shows the indicative perimeter of <em>Capo Carbonara MPA</em> • Nautical marks by <em>OpenSeaMap</em>.`
-    : `<strong>Mappa Interattiva:</strong> Tocca qualsiasi <strong>boa luminosa</strong> sulla costa per aggiornare subito il bollettino di quella spiaggia • L'<strong>area tratteggiata</strong> indica il perimetro orientativo dell'<em>AMP Capo Carbonara</em> • Boe nautiche da <em>OpenSeaMap</em>.`;
+    ? `<strong>Interactive Map:</strong> Tap a <strong>weather spot</strong> to update the bulletin • Dashed red area: indicative <em>Capo Carbonara MPA</em> perimeter • Dashed rain areas after NOW are a <strong>statistical simulation</strong>.`
+    : `<strong>Mappa Interattiva:</strong> Tocca un <strong>punto meteo</strong> per aggiornare il bollettino • Area rossa tratteggiata: perimetro orientativo <em>AMP Capo Carbonara</em> • Le aree pioggia tratteggiate dopo ADESSO sono una <strong>simulazione statistica</strong>.`;
 
   document.getElementById("txtSecHourly").textContent = isEn ? "⏱️ HOURLY EVOLUTION (36 HOURS • TODAY & TOMORROW)" : "⏱️ EVOLUZIONE ORARIA (36 ORE • OGGI & DOMANI)";
   document.getElementById("txtChartHint").textContent = isEn ? "💡 Tap an hourly card or a point on the chart to inspect that hour" : "💡 Tocca una scheda oraria oppure un punto sul grafico per ispezionare quell'ora";
@@ -2385,8 +2935,8 @@ function setLanguage(lang) {
   document.getElementById("txtSponsor2Desc").textContent = isEn ? "Wines of Sardinia • Serdiana • Online and in fine wine shops" : "Vini di Sardegna • Serdiana • Sul sito e nelle migliori enoteche";
 
   document.getElementById("txtLegalFooter").innerHTML = isEn
-    ? `<strong>Legal &amp; Marine Safety Disclaimer:</strong> Marine weather data, astronomical tide/moon estimates, operational advice, and regulatory summaries are for informational and guidance purposes only and do not replace official forecasts or the skipper's/user's direct assessment. Before navigating or fishing, always check official <strong>Notices to Mariners</strong>, <strong>Coast Guard (Capitaneria di Porto)</strong> ordinances, local beach regulations, and the <strong>Capo Carbonara MPA</strong> rules.`
-    : `<strong>Avvertenza Legale &amp; Sicurezza in Mare:</strong> I dati meteo-marini, le stime astronomiche di marea/luna, i consigli operativi e i riepiloghi normativi hanno carattere puramente informativo e orientativo e non sostituiscono i bollettini ufficiali né la valutazione diretta dello skipper o dell'utente. Prima di intraprendere la navigazione o qualsiasi attività di pesca, verificare sempre gli <strong>Avvisi ai Naviganti</strong>, le ordinanze della <strong>Capitaneria di Porto</strong>, le ordinanze balneari regionali/comunali e il disciplinare dell'<strong>AMP Capo Carbonara</strong>.`;
+    ? `<strong>Legal &amp; Marine Safety Disclaimer:</strong> Marine weather data, astronomical tide/moon estimates, Sea Dream Sardinia operational advice, and regulatory summaries are for informational and guidance purposes only and do not replace official forecasts or the skipper's/user's direct assessment. Before navigating or fishing, always check official <strong>Notices to Mariners</strong>, <strong>Coast Guard (Capitaneria di Porto)</strong> ordinances, local beach regulations, and the <strong>Capo Carbonara MPA</strong> rules.`
+    : `<strong>Avvertenza Legale &amp; Sicurezza in Mare:</strong> I dati meteo-marini, le stime astronomiche di marea/luna, i consigli operativi Sea Dream Sardinia e i riepiloghi normativi hanno carattere puramente informativo e orientativo e non sostituiscono i bollettini ufficiali né la valutazione diretta dello skipper o dell'utente. Prima di intraprendere la navigazione o qualsiasi attività di pesca, verificare sempre gli <strong>Avvisi ai Naviganti</strong>, le ordinanze della <strong>Capitaneria di Porto</strong>, le ordinanze balneari regionali/comunali e il disciplinare dell'<strong>AMP Capo Carbonara</strong>.`;
 
   document.getElementById("txtBackBtn").textContent = isEn ? "↑ Verdict" : "↑ Verdetto";
 
@@ -2935,13 +3485,107 @@ function isExcursionAfterSunset(activity, h) {
 function getRomeNowParts() {
   const parts = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Europe/Rome",
-    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit"
+    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
   }).formatToParts(new Date());
   const mapParts = {};
   parts.forEach(p => { mapParts[p.type] = p.value; });
   return {
     dateStr: `${mapParts.year}-${mapParts.month}-${mapParts.day}`,
-    isoHour: `${mapParts.year}-${mapParts.month}-${mapParts.day}T${mapParts.hour}:00`
+    isoHour: `${mapParts.year}-${mapParts.month}-${mapParts.day}T${mapParts.hour}:00`,
+    year: Number(mapParts.year), month: Number(mapParts.month), day: Number(mapParts.day),
+    hour: Number(mapParts.hour), minute: Number(mapParts.minute || 0)
+  };
+}
+
+
+function formatLocalizedDecimal(value, lang, decimals) {
+  if (!isFiniteNumber(value)) return "--";
+  const fixed = Number(value).toFixed(decimals);
+  return lang === "en" ? fixed : fixed.replace(".", ",");
+}
+function formatSpeedKt(value, decimals = 1, lang = currentLang, smallKmh = false) {
+  if (!isFiniteNumber(value)) return "-- kt (-- km/h)";
+  const kmhValue = value * 1.852;
+  const kmhDecimals = Math.abs(kmhValue) < 1 ? 1 : 0;
+  const kmhText = `${formatLocalizedDecimal(kmhValue, lang, kmhDecimals)} km/h`;
+  const kmhPart = smallKmh ? `<span class="speed-kmh">(${kmhText})</span>` : `(${kmhText})`;
+  return `${formatLocalizedDecimal(value, lang, decimals)} kt ${kmhPart}`;
+}
+function formatSpeedRangeKt(minValue, maxValue, decimals = 1, lang = currentLang) {
+  const minKmh = minValue * 1.852;
+  const maxKmh = maxValue * 1.852;
+  const kmhDecimals = Math.abs(maxKmh) < 1 ? 1 : 0;
+  return `${formatLocalizedDecimal(minValue, lang, decimals)}–${formatLocalizedDecimal(maxValue, lang, decimals)} kt (${formatLocalizedDecimal(minKmh, lang, kmhDecimals)}–${formatLocalizedDecimal(maxKmh, lang, kmhDecimals)} km/h)`;
+}
+function romePartsToMinutes(parts) {
+  return Math.round(Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour || 0, parts.minute || 0) / 60000);
+}
+function minutesToRomeParts(totalMinutes) {
+  const d = new Date(totalMinutes * 60000);
+  return {
+    year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(),
+    hour: d.getUTCHours(), minute: d.getUTCMinutes()
+  };
+}
+function formatScheduleMinutes(totalMinutes, lang = currentLang) {
+  if (!isFiniteNumber(totalMinutes)) return "";
+  const p = minutesToRomeParts(totalMinutes);
+  const iso = `${p.year}-${String(p.month).padStart(2, "0")}-${String(p.day).padStart(2, "0")}T${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")}`;
+  return `${formatFullDateLabel(iso, lang)} • ${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")}`;
+}
+function getSunsetHourForParts(parts) {
+  const isDst = isRomeDstWall(parts.year, parts.month, parts.day, parts.hour || 12, parts.minute || 0);
+  return getSunTimesLocal(parts.month, parts.day, currentSpot.lat, currentSpot.lon, isDst).sunsetHour;
+}
+function getActivitySchedule(activity, h) {
+  if (!h || !h.time || activity === "shore_fishing") {
+    return { status: "allowed", code: "shoreWeatherOnly", nextUsefulMinutes: null, earliestAdvanceMinutes: null };
+  }
+  const selected = parseRomeIso(h.time);
+  const selectedMinutes = romePartsToMinutes(selected);
+  const nowMinutes = romePartsToMinutes(getRomeNowParts());
+  const earliestAdvanceMinutes = nowMinutes + 48 * 60;
+  const decimalHour = selected.hour + selected.minute / 60;
+  const sunsetHour = getSunsetHourForParts(selected);
+  const dayStartMinutes = romePartsToMinutes({ ...selected, hour: 9, minute: 0 });
+  const nextDayStartMinutes = dayStartMinutes + 24 * 60;
+
+  if (activity === "luxury_services") {
+    if (selectedMinutes >= earliestAdvanceMinutes) {
+      return { status: "allowed", code: "advance48Satisfied", nextUsefulMinutes: selectedMinutes, earliestAdvanceMinutes, sunsetHour };
+    }
+    return { status: "advance48", code: "advance48Required", nextUsefulMinutes: earliestAdvanceMinutes, earliestAdvanceMinutes, sunsetHour };
+  }
+
+  if (activity === "family_fishing") {
+    const latestDaytimeHour = sunsetHour - 2;
+    if (decimalHour >= 9 && decimalHour <= latestDaytimeHour) {
+      return { status: "allowed", code: "familyDaytime", nextUsefulMinutes: selectedMinutes, earliestAdvanceMinutes, sunsetHour, latestHour: latestDaytimeHour };
+    }
+    if (selectedMinutes >= earliestAdvanceMinutes) {
+      return { status: "allowed", code: "familyNightAdvance48", nextUsefulMinutes: selectedMinutes, earliestAdvanceMinutes, sunsetHour, latestHour: latestDaytimeHour };
+    }
+    return {
+      status: "outside", code: decimalHour < 9 ? "beforeOpening" : "familyDaytimeEnded",
+      nextUsefulMinutes: decimalHour < 9 ? dayStartMinutes : nextDayStartMinutes,
+      earliestAdvanceMinutes, sunsetHour, latestHour: latestDaytimeHour
+    };
+  }
+
+  // Escursione standard: stime prudenti per evitare proposte non plausibili.
+  const isFarVillasimius = currentSpot && currentSpot.id === 21;
+  const latestOrdinaryHour = sunsetHour - (isFarVillasimius ? 5 : 2);
+  const latestAperitifHour = sunsetHour - 0.5;
+  if (decimalHour >= 9 && decimalHour <= latestOrdinaryHour) {
+    return { status: "allowed", code: isFarVillasimius ? "farExcursionDaytime" : "excursionDaytime", nextUsefulMinutes: selectedMinutes, earliestAdvanceMinutes, sunsetHour, latestHour: latestOrdinaryHour };
+  }
+  if (!isFarVillasimius && decimalHour > latestOrdinaryHour && decimalHour <= latestAperitifHour) {
+    return { status: "aperitif_only", code: "sunsetAperitifOnly", nextUsefulMinutes: nextDayStartMinutes, earliestAdvanceMinutes, sunsetHour, latestHour: latestAperitifHour };
+  }
+  return {
+    status: "outside", code: decimalHour < 9 ? "beforeOpening" : "excursionEnded",
+    nextUsefulMinutes: decimalHour < 9 ? dayStartMinutes : nextDayStartMinutes,
+    earliestAdvanceMinutes, sunsetHour, latestHour: latestOrdinaryHour
   };
 }
 
@@ -2966,65 +3610,281 @@ function hasCriticalDataIssue(h) {
 // e verdetto usano lo stesso livello finale. Le soglie locali esistenti sono
 // conservate; il livello finale è il peggiore tra soglie semaforo e soglie
 // verdetto, con declassamento per temporale/CAPE e dati critici mancanti.
+// I motivi sono strutturati per spiegare cautela/critico senza cambiare livelli.
+function assessmentCheck(metric, source, rawValue, effectiveValue, safeThreshold, warnThreshold, factor, exposed) {
+  return {
+    metric, source, rawValue, effectiveValue, safeThreshold, warnThreshold,
+    factor: isFiniteNumber(factor) ? factor : 1,
+    exposed: !!exposed,
+    operator: metric === "rainProb" ? ">=" : ">"
+  };
+}
+function checkExceeds(value, threshold, operator) {
+  if (!isFiniteNumber(value)) return true;
+  if (!isFiniteNumber(threshold)) return false;
+  return operator === ">=" ? value >= threshold : value > threshold;
+}
+function levelFromAssessmentChecks(checks) {
+  if (checks.every(c => !checkExceeds(c.effectiveValue, c.safeThreshold, c.operator))) return "safe";
+  if (checks.every(c => !checkExceeds(c.effectiveValue, c.warnThreshold, c.operator))) return "warn";
+  return "danger";
+}
+function thresholdReasonsFromChecks(checks) {
+  const byMetric = new Map();
+  checks.forEach(check => {
+    if (!checkExceeds(check.effectiveValue, check.safeThreshold, check.operator)) return;
+    const severity = checkExceeds(check.effectiveValue, check.warnThreshold, check.operator) ? "danger" : "warn";
+    const threshold = severity === "danger" ? check.warnThreshold : check.safeThreshold;
+    const reason = {
+      type: "threshold",
+      metric: check.metric,
+      source: check.source,
+      severity,
+      value: check.rawValue,
+      effectiveValue: check.effectiveValue,
+      threshold,
+      thresholdKind: severity === "danger" ? "caution" : "green",
+      operator: check.operator,
+      factor: check.factor,
+      exposed: check.exposed
+    };
+    const previous = byMetric.get(check.metric);
+    if (!previous) {
+      byMetric.set(check.metric, reason);
+      return;
+    }
+    const severityDiff = levelRank(reason.severity) - levelRank(previous.severity);
+    const ratio = r => (isFiniteNumber(r.effectiveValue) && isFiniteNumber(r.threshold) && r.threshold > 0)
+      ? r.effectiveValue / r.threshold : Number.POSITIVE_INFINITY;
+    if (severityDiff > 0 || (severityDiff === 0 && ratio(reason) > ratio(previous))) {
+      byMetric.set(check.metric, reason);
+    }
+  });
+  const order = { wind: 0, gust: 1, wave: 2, rainProb: 3 };
+  return Array.from(byMetric.values()).sort((a, b) => (order[a.metric] ?? 99) - (order[b.metric] ?? 99));
+}
+function criticalDataReason(h, extraFields) {
+  const fields = [];
+  const add = key => { if (key && !fields.includes(key)) fields.push(key); };
+  (extraFields || []).forEach(add);
+  if (h && h.quality && Array.isArray(h.quality.criticalMissing)) h.quality.criticalMissing.forEach(add);
+  return fields.length ? { type: "dataQuality", severity: "warn", fields } : null;
+}
 function getHourAssessment(h, activity) {
-  const reasons = [];
   if (!h || !isFiniteNumber(h.wind) || !isFiniteNumber(h.wave)) {
-    return { level: "warn", color: "#f59e0b", reasons: ["dataQuality"] };
+    const extra = [];
+    if (!h || !isFiniteNumber(h.wind)) extra.push("wind");
+    if (!h || !isFiniteNumber(h.wave)) extra.push("wave");
+    const dataReason = criticalDataReason(h, extra) || { type: "dataQuality", severity: "warn", fields: extra };
+    return { level: "warn", color: "#f59e0b", reasons: [dataReason] };
   }
   const exposed = isWindExposed(h.wDir, currentSpot.exposed);
   const gustKt = isFiniteNumber(h.gust) ? h.gust : h.wind;
-  let semaphoreLevel = "danger";
-  let verdictLevel = "danger";
+  let semaphoreChecks = [];
+  let verdictChecks = [];
 
   if (activity === "excursion") {
-    const effWaveSemaphore = exposed ? h.wave : h.wave * 0.68;
-    const effWind = exposed ? h.wind : h.wind * 0.85;
-    const effGust = exposed ? gustKt : gustKt * 0.82;
-    if (effWind <= 14 && effGust <= 20 && effWaveSemaphore <= 0.72 && h.rainProb < 65) semaphoreLevel = "safe";
-    else if (effWind <= 19 && effGust <= 26 && effWaveSemaphore <= 1.15 && h.rainProb < 85) semaphoreLevel = "warn";
-
-    const effWaveVerdict = exposed ? h.wave : h.wave * 0.7;
-    if (h.wind <= 12 && effWaveVerdict <= 0.6 && h.rainProb < 60) verdictLevel = "safe";
-    else if (h.wind <= 16 && effWaveVerdict <= 0.95) verdictLevel = "warn";
+    const windFactor = exposed ? 1 : 0.85;
+    const gustFactor = exposed ? 1 : 0.82;
+    const waveSemaphoreFactor = exposed ? 1 : 0.68;
+    const waveVerdictFactor = exposed ? 1 : 0.7;
+    semaphoreChecks = [
+      assessmentCheck("wind", "semaphore", h.wind, h.wind * windFactor, 14, 19, windFactor, exposed),
+      assessmentCheck("gust", "semaphore", gustKt, gustKt * gustFactor, 20, 26, gustFactor, exposed),
+      assessmentCheck("wave", "semaphore", h.wave, h.wave * waveSemaphoreFactor, 0.72, 1.15, waveSemaphoreFactor, exposed),
+      assessmentCheck("rainProb", "semaphore", h.rainProb, h.rainProb, 65, 85, 1, exposed)
+    ];
+    verdictChecks = [
+      assessmentCheck("wind", "verdict", h.wind, h.wind, 12, 16, 1, exposed),
+      assessmentCheck("wave", "verdict", h.wave, h.wave * waveVerdictFactor, 0.6, 0.95, waveVerdictFactor, exposed),
+      assessmentCheck("rainProb", "verdict", h.rainProb, h.rainProb, 60, Number.POSITIVE_INFINITY, 1, exposed)
+    ];
   } else if (activity === "family_fishing") {
-    const effWave = exposed ? h.wave : h.wave * 0.72;
-    const effWind = exposed ? h.wind : h.wind * 0.85;
-    if (effWind <= 13 && gustKt <= 19 && effWave <= 0.65 && h.rainProb < 60) semaphoreLevel = "safe";
-    else if (effWind <= 17 && gustKt <= 24 && effWave <= 0.95 && h.rainProb < 80) semaphoreLevel = "warn";
-
-    if (h.wind <= 11 && h.wave <= 0.5 && h.rainProb < 55) verdictLevel = "safe";
-    else if (h.wind <= 14 && h.wave <= 0.75) verdictLevel = "warn";
+    const windFactor = exposed ? 1 : 0.85;
+    const waveFactor = exposed ? 1 : 0.72;
+    semaphoreChecks = [
+      assessmentCheck("wind", "semaphore", h.wind, h.wind * windFactor, 13, 17, windFactor, exposed),
+      assessmentCheck("gust", "semaphore", gustKt, gustKt, 19, 24, 1, exposed),
+      assessmentCheck("wave", "semaphore", h.wave, h.wave * waveFactor, 0.65, 0.95, waveFactor, exposed),
+      assessmentCheck("rainProb", "semaphore", h.rainProb, h.rainProb, 60, 80, 1, exposed)
+    ];
+    verdictChecks = [
+      assessmentCheck("wind", "verdict", h.wind, h.wind, 11, 14, 1, exposed),
+      assessmentCheck("wave", "verdict", h.wave, h.wave, 0.5, 0.75, 1, exposed),
+      assessmentCheck("rainProb", "verdict", h.rainProb, h.rainProb, 55, Number.POSITIVE_INFINITY, 1, exposed)
+    ];
   } else if (activity === "luxury_services") {
-    const effWaveSemaphore = exposed ? h.wave : h.wave * 0.62;
-    const effWind = exposed ? h.wind : h.wind * 0.82;
-    const effGust = exposed ? gustKt : gustKt * 0.82;
-    if (effWind <= 12 && effGust <= 17 && effWaveSemaphore <= 0.58 && h.rainProb < 50) semaphoreLevel = "safe";
-    else if (effWind <= 16 && effGust <= 23 && effWaveSemaphore <= 0.90 && h.rainProb < 75) semaphoreLevel = "warn";
-
-    const effWaveVerdict = exposed ? h.wave : h.wave * 0.65;
-    if (h.wind <= 10 && effWaveVerdict <= 0.45 && h.rainProb < 40) verdictLevel = "safe";
-    else if (h.wind <= 14 && effWaveVerdict <= 0.75 && h.rainProb < 65) verdictLevel = "warn";
+    const windFactor = exposed ? 1 : 0.82;
+    const gustFactor = exposed ? 1 : 0.82;
+    const waveSemaphoreFactor = exposed ? 1 : 0.62;
+    const waveVerdictFactor = exposed ? 1 : 0.65;
+    semaphoreChecks = [
+      assessmentCheck("wind", "semaphore", h.wind, h.wind * windFactor, 12, 16, windFactor, exposed),
+      assessmentCheck("gust", "semaphore", gustKt, gustKt * gustFactor, 17, 23, gustFactor, exposed),
+      assessmentCheck("wave", "semaphore", h.wave, h.wave * waveSemaphoreFactor, 0.58, 0.90, waveSemaphoreFactor, exposed),
+      assessmentCheck("rainProb", "semaphore", h.rainProb, h.rainProb, 50, 75, 1, exposed)
+    ];
+    verdictChecks = [
+      assessmentCheck("wind", "verdict", h.wind, h.wind, 10, 14, 1, exposed),
+      assessmentCheck("wave", "verdict", h.wave, h.wave * waveVerdictFactor, 0.45, 0.75, waveVerdictFactor, exposed),
+      assessmentCheck("rainProb", "verdict", h.rainProb, h.rainProb, 40, 65, 1, exposed)
+    ];
   } else {
-    if (h.wave <= 1.35 && h.wind <= 18 && gustKt <= 25 && h.rainProb < 70) semaphoreLevel = "safe";
-    else if (h.wave <= 1.85 && h.wind <= 23 && gustKt <= 31 && h.rainProb < 90) semaphoreLevel = "warn";
-    verdictLevel = semaphoreLevel;
+    semaphoreChecks = [
+      assessmentCheck("wave", "activity", h.wave, h.wave, 1.35, 1.85, 1, exposed),
+      assessmentCheck("wind", "activity", h.wind, h.wind, 18, 23, 1, exposed),
+      assessmentCheck("gust", "activity", gustKt, gustKt, 25, 31, 1, exposed),
+      assessmentCheck("rainProb", "activity", h.rainProb, h.rainProb, 70, 90, 1, exposed)
+    ];
+    verdictChecks = semaphoreChecks;
   }
 
-  if (isExcursionAfterSunset(activity, h)) {
-    return { level: "neutral", color: "#64748b", reasons: ["afterSunsetExcursion"], semaphoreLevel, verdictLevel, thunderLevel: getThunderLevel(h) };
-  }
-  let level = worstLevel(semaphoreLevel, verdictLevel);
+  const semaphoreLevel = levelFromAssessmentChecks(semaphoreChecks);
+  const verdictLevel = levelFromAssessmentChecks(verdictChecks);
   const thunderLevel = getThunderLevel(h);
-  if (levelRank(thunderLevel) > levelRank(level)) reasons.push(thunderLevel === "danger" ? "thunderstorm" : "cape");
-  level = worstLevel(level, thunderLevel);
 
-  if (hasCriticalDataIssue(h)) {
-    if (level === "safe") reasons.push("dataQuality");
-    level = worstLevel(level, "warn");
+  const schedule = getActivitySchedule(activity, h);
+  if (schedule.status === "outside" || schedule.status === "advance48") {
+    return {
+      level: "neutral", color: "#64748b",
+      reasons: [{ type: "schedule", severity: "neutral", schedule }],
+      semaphoreLevel, verdictLevel, thunderLevel, schedule
+    };
   }
+
+  let level = worstLevel(semaphoreLevel, verdictLevel);
+  level = worstLevel(level, thunderLevel);
+  if (hasCriticalDataIssue(h)) level = worstLevel(level, "warn");
+  if (schedule.status === "aperitif_only") level = worstLevel(level, "warn");
+
+  const reasons = thresholdReasonsFromChecks(semaphoreChecks.concat(verdictChecks));
+  if (schedule.status === "aperitif_only") {
+    reasons.unshift({ type: "schedule", severity: "warn", schedule });
+  }
+  const weatherCode = numOrNull(h.weatherCode);
+  const cape = numOrNull(h.cape);
+  if (weatherCode === 95 || weatherCode === 96 || weatherCode === 99) {
+    reasons.push({ type: "thunderstorm", severity: "danger", weatherCode });
+  }
+  if (cape !== null && cape >= 600) {
+    reasons.push({ type: "cape", severity: "warn", value: cape, threshold: 600, operator: ">=" });
+  }
+  const dataReason = criticalDataReason(h);
+  if (dataReason) reasons.push(dataReason);
 
   const color = level === "safe" ? "#10b981" : (level === "warn" ? "#f59e0b" : "#ef4444");
-  return { level, color, reasons, semaphoreLevel, verdictLevel, thunderLevel };
+  return { level, color, reasons: level === "safe" ? [] : reasons, semaphoreLevel, verdictLevel, thunderLevel, schedule };
+}
+function formatAssessmentNumber(value, lang, decimals) {
+  if (!isFiniteNumber(value)) return lang === "en" ? "unavailable" : "non disponibile";
+  const fixed = Number(value).toFixed(decimals);
+  const trimmed = decimals > 0 ? fixed.replace(/\.?0+$/, "") : fixed;
+  return lang === "en" ? trimmed : trimmed.replace(".", ",");
+}
+function formatAssessmentReason(reason, lang) {
+  const isEn = lang === "en";
+  if (!reason || typeof reason === "string") {
+    if (reason === "cape") return isEn ? "possible thunderstorm instability (CAPE at least 600 J/kg)" : "possibile instabilità temporalesca (CAPE pari o superiore a 600 J/kg)";
+    if (reason === "thunderstorm") return isEn ? "thunderstorm forecast for this hour" : "temporale previsto per quest'ora";
+    if (reason === "dataQuality") return isEn ? "incomplete critical data" : "dati critici incompleti";
+    return "";
+  }
+  if (reason.type === "thunderstorm") {
+    return isEn
+      ? `thunderstorm forecast for this hour (WMO code ${reason.weatherCode})`
+      : `temporale previsto per quest'ora (codice WMO ${reason.weatherCode})`;
+  }
+  if (reason.type === "cape") {
+    return isEn
+      ? `possible thunderstorm instability: CAPE ${formatAssessmentNumber(reason.value, lang, 0)} J/kg, at or above the 600 J/kg caution threshold`
+      : `possibile instabilità temporalesca: CAPE ${formatAssessmentNumber(reason.value, lang, 0)} J/kg, pari o sopra la soglia di cautela di 600 J/kg`;
+  }
+  if (reason.type === "dataQuality") {
+    const fields = (reason.fields || []).map(key => qualityFieldLabel(key, lang)).join(", ");
+    return isEn
+      ? `incomplete critical data${fields ? ` (${fields} unavailable or estimated)` : ""}, so the verdict cannot be fully green`
+      : `dati critici incompleti${fields ? ` (${fields} non disponibili o stimati)` : ""}, quindi il verdetto non può essere verde pieno`;
+  }
+  if (reason.type === "schedule") {
+    const schedule = reason.schedule || {};
+    const nextLabel = formatScheduleMinutes(schedule.nextUsefulMinutes, lang);
+    const advanceLabel = formatScheduleMinutes(schedule.earliestAdvanceMinutes, lang);
+    if (schedule.status === "aperitif_only") {
+      return isEn
+        ? "only the sunset aperitif near the departure base remains plausible at this hour, with guests ready to depart at least 30 minutes before sunset"
+        : "a quest’ora resta plausibile soltanto l’aperitivo al tramonto vicino alla base di partenza, con clienti pronti a partire almeno mezz’ora prima del tramonto";
+    }
+    if (schedule.status === "advance48") {
+      return isEn
+        ? `this activity must be arranged at least 48 hours in advance; earliest useful time ${advanceLabel}`
+        : `questa attività va concordata con almeno 48 ore di anticipo; primo orario utile ${advanceLabel}`;
+    }
+    return isEn
+      ? `outside the plausible operating hours; next useful time ${nextLabel}`
+      : `fuori dagli orari operativi plausibili; prossimo orario utile ${nextLabel}`;
+  }
+  if (reason.type !== "threshold") return "";
+
+  const labels = {
+    wind: [isEn ? "wind" : "vento", "kt", 1],
+    gust: [isEn ? "gusts" : "raffiche", "kt", 1],
+    wave: [isEn ? "wave" : "onda", "m", 2],
+    rainProb: [isEn ? "rain probability" : "probabilità di pioggia", "%", 0]
+  };
+  const spec = labels[reason.metric] || [reason.metric, "", 1];
+  const unitSuffix = spec[1] === "%" ? "%" : ` ${spec[1]}`;
+  const isSpeedMetric = reason.metric === "wind" || reason.metric === "gust";
+  const valueText = isFiniteNumber(reason.value)
+    ? (isSpeedMetric ? formatSpeedKt(reason.value, spec[2], lang) : `${formatAssessmentNumber(reason.value, lang, spec[2])}${unitSuffix}`.trim())
+    : (isEn ? "unavailable" : "non disponibile");
+  let effectiveText = "";
+  if (isFiniteNumber(reason.value) && isFiniteNumber(reason.effectiveValue) &&
+      Math.abs(reason.effectiveValue - reason.value) > 0.005 && reason.factor < 1) {
+    effectiveText = isEn
+      ? ` (effective in shelter ${isSpeedMetric ? formatSpeedKt(reason.effectiveValue, spec[2], lang) : `${formatAssessmentNumber(reason.effectiveValue, lang, spec[2])}${unitSuffix}`})`
+      : ` (effettiva in ridosso ${isSpeedMetric ? formatSpeedKt(reason.effectiveValue, spec[2], lang) : `${formatAssessmentNumber(reason.effectiveValue, lang, spec[2])}${unitSuffix}`})`;
+    if (reason.metric === "wind" && !isEn) effectiveText = effectiveText.replace("effettiva", "effettivo");
+    if (reason.metric === "gust" && !isEn) effectiveText = effectiveText.replace("effettiva", "effettive");
+  }
+  const thresholdText = isSpeedMetric
+    ? formatSpeedKt(reason.threshold, spec[2], lang)
+    : `${formatAssessmentNumber(reason.threshold, lang, spec[2])}${unitSuffix}`.trim();
+  const sourceText = reason.source === "semaphore"
+    ? (isEn ? "general" : "generale")
+    : (isEn ? "activity" : "dell’attività");
+  const kindText = reason.thresholdKind === "caution"
+    ? (isEn ? "caution" : "di cautela")
+    : (isEn ? "green" : "verde");
+  const relation = reason.operator === ">="
+    ? (isEn ? "at or above" : "pari o sopra")
+    : (isEn ? "above" : "sopra");
+  return isEn
+    ? `${spec[0]} ${valueText}${effectiveText}, ${relation} the ${sourceText} ${kindText} threshold (${thresholdText})`
+    : `${spec[0]} ${valueText}${effectiveText}, ${relation} la soglia ${kindText} ${sourceText} (${thresholdText})`;
+}
+function formatAssessmentReasons(assessment, lang) {
+  if (!assessment || (assessment.level !== "warn" && assessment.level !== "danger")) return "";
+  const parts = (assessment.reasons || []).map(reason => formatAssessmentReason(reason, lang)).filter(Boolean);
+  if (!parts.length) return "";
+  const prefix = lang === "en"
+    ? (assessment.level === "danger" ? "Why critical: " : "Why caution: ")
+    : (assessment.level === "danger" ? "Perché critico: " : "Perché cautela: ");
+  return prefix + parts.join("; ") + ".";
+}
+function updateVerdictReasons(assessment) {
+  const el = document.getElementById("verdictReasons");
+  if (!el) return;
+  const text = formatAssessmentReasons(assessment, currentLang);
+  el.textContent = text;
+  el.classList.toggle("is-danger", !!(assessment && assessment.level === "danger" && text));
+  el.style.display = text ? "block" : "none";
+}
+function clearVerdictReasons() {
+  const el = document.getElementById("verdictReasons");
+  if (!el) return;
+  el.textContent = "";
+  el.classList.remove("is-danger");
+  el.style.display = "none";
 }
 
 function getGeneralConditionLevel(h, activity) {
@@ -3054,9 +3914,14 @@ function updateGeneralConditionBadges(h) {
     badge.title = currentLang === "en" ? `General marine condition: ${labelText}` : `Condizioni generali: ${labelText}`;
   }
   if (badgeLbl) {
-    badgeLbl.textContent = isExcursionAfterSunset(activity, h)
-      ? (currentLang === "en" ? "Not offered" : "Non proposta")
-      : labelText;
+    const schedule = getActivitySchedule(activity, h);
+    badgeLbl.textContent = schedule.status === "advance48"
+      ? (currentLang === "en" ? "48-hour booking" : "Prenotazione 48 ore")
+      : schedule.status === "outside"
+        ? (currentLang === "en" ? "Not offered" : "Non proposta")
+        : schedule.status === "aperitif_only"
+          ? (currentLang === "en" ? "Sunset aperitif only" : "Solo aperitivo tramonto")
+          : labelText;
   }
 
   const mapDot = document.getElementById("mapConditionDot");
@@ -3355,6 +4220,7 @@ function clearBulletinForDifferentSpot() {
   }
   const verdictDesc = document.getElementById("verdictDesc");
   if (verdictDesc) verdictDesc.textContent = isEn ? "Updating the forecast for the selected spot." : "Aggiornamento della previsione per il punto selezionato.";
+  clearVerdictReasons();
   const verdictCta = document.getElementById("verdictCta");
   if (verdictCta) verdictCta.innerHTML = "";
   const adviceBox = document.getElementById("adviceBox");
@@ -3522,6 +4388,7 @@ async function fetchMarineWeather(lat, lon, options) {
           ? "Check your data connection or network signal and try again."
           : "Verifica la connessione dati o il segnale di rete e riprova.");
     }
+    clearVerdictReasons();
     const verdictCta = document.getElementById("verdictCta");
     if (verdictCta) {
       verdictCta.innerHTML = `<button type="button" class="retry-btn" onclick="fetchMarineWeather(currentSpot.lat, currentSpot.lon)">${isEnErr ? "🔄 Retry now" : "🔄 Riprova adesso"}</button>`;
@@ -3540,7 +4407,7 @@ function maybeRefreshStaleData() {
   if (!activeFetchToken && (!isFiniteNumber(lastForecastUpdatedAtEpoch) || now - lastForecastUpdatedAtEpoch >= FORECAST_REFRESH_MS)) {
     fetchMarineWeather(currentSpot.lat, currentSpot.lon, { preserveSelection: true });
   }
-  if (!isFutureSelection() && radarVisible && !radarLoadInProgress && (!isFiniteNumber(radarLastAttemptEpoch) || now - radarLastAttemptEpoch >= RADAR_REFRESH_MS)) {
+  if (radarVisible && !radarLoadInProgress && (!isFiniteNumber(radarLastAttemptEpoch) || now - radarLastAttemptEpoch >= RADAR_REFRESH_MS)) {
     loadRadar();
   }
   updateForecastFreshnessBadge();
@@ -3597,7 +4464,7 @@ function renderHourlyStrip() {
     div.innerHTML = `<div class="status-bar-top" style="background:${barColor};"></div>
                      <div class="day-tag">${formatFullDateLabel(h.time, currentLang)}</div>
                      <div style="font-size:0.75rem;color:#dce8f5;font-weight:700">${dayIcon} ${hhStr}</div>
-                     <div style="font-size:0.93rem;font-weight:800;margin:2px 0">${Math.round(h.wind)} kt <span style="font-size:0.71rem;color:#a6c6e3">${compass}</span></div>
+                     <div style="font-size:0.93rem;font-weight:800;margin:2px 0">${formatSpeedKt(h.wind, 0, currentLang, true)} <span style="font-size:0.71rem;color:#a6c6e3">${compass}</span></div>
                      <div style="font-size:0.73rem;color:#4ce6ff">${h.quality && h.quality.estimated && h.quality.estimated.includes("wave") ? "~" : ""}${h.wave.toFixed(1)} m</div>
                      <div class="rain-badge ${rainClass}">☁️${Math.round(h.cloud ?? 0)}% ${rainIcon}${Math.round(h.rainProb)}%</div>`;
     strip.appendChild(div);
@@ -3620,6 +4487,80 @@ function getShelteredRecommendation(windDir) {
   }
   if (currentSpot.id === 22) return null;
   return { id: 22, name: "Cala Sinzias (Castiadas)" };
+}
+
+function applyScheduleVerdict(activity, h, assessment, dayLabel, waHref) {
+  const schedule = assessment.schedule || getActivitySchedule(activity, h);
+  if (!schedule || schedule.status === "allowed" || activity === "shore_fishing") return false;
+  const isEn = currentLang === "en";
+  const banner = document.getElementById("verdictBanner");
+  const vTitle = document.getElementById("verdictTitle");
+  const vDesc = document.getElementById("verdictDesc");
+  const vCta = document.getElementById("verdictCta");
+  const adviceBox = document.getElementById("adviceBox");
+  if (!banner || !vTitle || !vDesc || !vCta || !adviceBox) return false;
+  const nextLabel = formatScheduleMinutes(schedule.nextUsefulMinutes, currentLang);
+  const advanceLabel = formatScheduleMinutes(schedule.earliestAdvanceMinutes, currentLang);
+  const windText = formatSpeedKt(h.wind, 1, currentLang);
+  const activityName = isEn
+    ? (activity === "family_fishing" ? "Family Fishing" : activity === "luxury_services" ? "personalized excursions and sea services" : "ordinary RIB excursions")
+    : (activity === "family_fishing" ? "Family Fishing" : activity === "luxury_services" ? "escursioni personalizzate e servizi a mare" : "normali escursioni in gommone");
+  banner.classList.remove("glow-safe");
+  banner.style.borderColor = "#38bdf8";
+  banner.style.background = currentTheme === "light" ? "#e0f2fe" : "rgba(56, 189, 248, 0.16)";
+  vTitle.style.color = currentTheme === "light" ? "#075985" : "#bae6fd";
+
+  if (schedule.status === "aperitif_only") {
+    const weatherDanger = assessment.level === "danger";
+    if (isEn) {
+      vTitle.textContent = weatherDanger
+        ? `🔴 SUNSET APERITIF NOT RECOMMENDED (${dayLabel.toUpperCase()})`
+        : `🌅 SUNSET APERITIF ONLY (${dayLabel.toUpperCase()})`;
+      vDesc.textContent = weatherDanger
+        ? `Conditions (${windText}, wave ${h.wave.toFixed(2)} m) are not suitable. Next useful time for an ordinary excursion: ${nextLabel}.`
+        : `Ordinary excursions are no longer plausible at this hour. Only the sunset aperitif very near the departure base remains possible, with guests ready to depart at least 30 minutes before sunset; return is after sunset. Next useful time for an ordinary excursion: ${nextLabel}.`;
+      vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">💬 ${weatherDanger ? `Ask for ${nextLabel}` : "Ask about the sunset aperitif"} →</a>`;
+      adviceBox.innerHTML = `<strong>🌅 Sea Dream Sardinia advice — plausible hours:</strong> short excursions are estimated with a daylight return; farther excursions need more time. At this hour only the nearby sunset aperitif remains plausible.`;
+    } else {
+      vTitle.textContent = weatherDanger
+        ? `🔴 APERITIVO AL TRAMONTO SCONSIGLIATO (${dayLabel.toUpperCase()})`
+        : `🌅 SOLO APERITIVO AL TRAMONTO (${dayLabel.toUpperCase()})`;
+      vDesc.textContent = weatherDanger
+        ? `Le condizioni (${windText}, onda ${h.wave.toFixed(2)} m) non sono idonee. Prossimo orario utile per una normale escursione: ${nextLabel}.`
+        : `A quest’ora una normale escursione non è più plausibile. Resta possibile soltanto l’aperitivo al tramonto vicinissimo alla base di partenza, con clienti pronti a partire almeno mezz’ora prima del tramonto; il rientro sarà dopo il tramonto. Prossimo orario utile per una normale escursione: ${nextLabel}.`;
+      vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">💬 ${weatherDanger ? `Chiedi per ${nextLabel}` : "Chiedi per l’aperitivo al tramonto"} →</a>`;
+      adviceBox.innerHTML = `<strong>🌅 Consiglio Sea Dream Sardinia — orari plausibili:</strong> le escursioni brevi sono stimate con rientro con la luce; quelle più lontane richiedono più tempo. A quest’ora resta plausibile soltanto l’aperitivo al tramonto vicino alla base.`;
+    }
+    return true;
+  }
+
+  if (schedule.status === "advance48") {
+    if (isEn) {
+      vTitle.textContent = `🗓️ BOOKING AT LEAST 48 HOURS IN ADVANCE (${dayLabel.toUpperCase()})`;
+      vDesc.textContent = `Sea Dream Sardinia advice: ${activityName} must be arranged at least 48 hours in advance. Earliest useful time: ${advanceLabel}. Current forecast wind: ${windText}; wave ${h.wave.toFixed(2)} m.`;
+      vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">💬 Arrange from ${advanceLabel} →</a>`;
+      adviceBox.innerHTML = `<strong>🗓️ Sea Dream Sardinia advice — advance booking:</strong> this activity is not proposed as an immediate departure. It must be arranged at least 48 hours ahead; earliest useful time <strong>${advanceLabel}</strong>.`;
+    } else {
+      vTitle.textContent = `🗓️ PRENOTAZIONE ALMENO 48 ORE PRIMA (${dayLabel.toUpperCase()})`;
+      vDesc.textContent = `Consiglio Sea Dream Sardinia: ${activityName} vanno concordati con almeno 48 ore di anticipo. Primo orario utile: ${advanceLabel}. Vento previsto: ${windText}; onda ${h.wave.toFixed(2)} m.`;
+      vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">💬 Concordare da ${advanceLabel} →</a>`;
+      adviceBox.innerHTML = `<strong>🗓️ Consiglio Sea Dream Sardinia — prenotazione anticipata:</strong> questa attività non viene proposta come partenza immediata. Va concordata con almeno 48 ore di anticipo; primo orario utile <strong>${advanceLabel}</strong>.`;
+    }
+    return true;
+  }
+
+  if (isEn) {
+    vTitle.textContent = `🕘 OUTSIDE PLAUSIBLE OPERATING HOURS (${dayLabel.toUpperCase()})`;
+    vDesc.textContent = `Sea Dream Sardinia advice: ${activityName} are not proposed at this hour, even if marine conditions are good (${windText}, wave ${h.wave.toFixed(2)} m). Next useful time: ${nextLabel}.${activity === "family_fishing" ? ` Night Family Fishing is possible only when arranged at least 48 hours in advance; earliest useful time ${advanceLabel}.` : ""}`;
+    vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">💬 Ask for ${nextLabel} →</a>`;
+    adviceBox.innerHTML = `<strong>🕘 Sea Dream Sardinia advice — plausible hours:</strong> operating times are estimated from duration, distance and daylight return, so the app does not propose implausible departures. Next useful time: <strong>${nextLabel}</strong>.${activity === "family_fishing" ? ` Night Family Fishing requires at least 48 hours’ notice.` : ""}`;
+  } else {
+    vTitle.textContent = `🕘 FUORI DAGLI ORARI OPERATIVI PLAUSIBILI (${dayLabel.toUpperCase()})`;
+    vDesc.textContent = `Consiglio Sea Dream Sardinia: ${activityName} non vengono proposti a quest’ora, anche se le condizioni meteo-marine fossero buone (${windText}, onda ${h.wave.toFixed(2)} m). Prossimo orario utile: ${nextLabel}.${activity === "family_fishing" ? ` Il Family Fishing notturno è possibile soltanto se concordato con almeno 48 ore di anticipo; primo orario utile ${advanceLabel}.` : ""}`;
+    vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">💬 Chiedi per ${nextLabel} →</a>`;
+    adviceBox.innerHTML = `<strong>🕘 Consiglio Sea Dream Sardinia — orari plausibili:</strong> gli orari sono stimati in base a durata, distanza e rientro con la luce, per non proporre partenze non plausibili. Prossimo orario utile: <strong>${nextLabel}</strong>.${activity === "family_fishing" ? ` Il Family Fishing notturno richiede almeno 48 ore di preavviso.` : ""}`;
+  }
+  return true;
 }
 
 function renderCurrentHour() {
@@ -3678,10 +4619,12 @@ function renderCurrentHour() {
 
   const windKmh = Math.round(h.wind * 1.852);
   const gustKmh = Math.round(h.gust * 1.852);
+  const windSpeedText = formatSpeedKt(h.wind, 1, currentLang);
+  const gustSpeedText = formatSpeedKt(h.gust, 1, currentLang);
   const windCoastType = exposed ? "Da mare" : "Di terra / ridosso";
-  document.getElementById("kpiWind").textContent = `${h.wind.toFixed(1)} kt (${windKmh} km/h)`;
+  document.getElementById("kpiWind").innerHTML = formatSpeedKt(h.wind, 1, currentLang, true);
   const estimatedFields = h.quality && Array.isArray(h.quality.estimated) ? h.quality.estimated : [];
-  document.getElementById("kpiWindSub").textContent = `${windBeaufortLabel(h.wind)} • ${getLocalWindName(h.wDir, "it")} (${degToCompass(h.wDir)}, ${windCoastType}) • Raffiche ${gustKmh} km/h${estimatedFields.includes("gust") ? " (stimate)" : ""}`;
+  document.getElementById("kpiWindSub").textContent = `${windBeaufortLabel(h.wind)} • ${getLocalWindName(h.wDir, "it")} (${degToCompass(h.wDir)}, ${windCoastType}) • Raffiche ${gustSpeedText}${estimatedFields.includes("gust") ? " (stimate)" : ""}`;
 
   const wavePeriodStr = `${(h.wavePer || 4.0).toFixed(1)}s`;
   const waveQuality = (h.wavePer || 4.0) >= 6.5 ? "Onda lunga" : "Onda corta";
@@ -3690,7 +4633,7 @@ function renderCurrentHour() {
   document.getElementById("kpiWaveSub").textContent = `${comfortLabel} (${waveQuality}) • Da ${degToCompass(h.waveDir)}${estimatedFields.includes("wave") ? " • Onda stimata" : ""}`;
 
   const driftLabel = h.curr <= 0.55 ? "Scarrocio debole" : h.curr <= 1.0 ? "Scarrocio moderato" : "Corrente sostenuta";
-  document.getElementById("kpiCurrent").textContent = `${h.curr.toFixed(2)} kt`;
+  document.getElementById("kpiCurrent").innerHTML = formatSpeedKt(h.curr, 2, currentLang, true);
   document.getElementById("kpiCurrentSub").textContent = `${driftLabel} • Verso ${degToCompass(h.currDir)}${estimatedFields.includes("current") ? " • Corrente stimata" : ""}`;
 
   const cloudPct = Math.round(h.cloud ?? 0);
@@ -3707,6 +4650,7 @@ function renderCurrentHour() {
   document.getElementById("waveArrowSvg").style.transform = `rotate(${(h.waveDir + 180) % 360}deg)`;
   document.getElementById("currArrowSvg").style.transform = `rotate(${h.currDir % 360}deg)`;
   const assessment = getHourAssessment(h, activity);
+  updateVerdictReasons(assessment);
   updateMapWindIndicator(h);
   updateRadarAvailability();
   updateGeneralConditionBadges(h);
@@ -3731,7 +4675,7 @@ function renderCurrentHour() {
 
   const altSpot = getShelteredRecommendation(h.wDir);
   const altBtnHtml = (exposed && altSpot && activity !== "shore_fishing")
-    ? `<br><button type="button" class="alt-spot-btn" onclick="jumpToSpotById(${altSpot.id})">🧭 Vai al ridosso consigliato: ${altSpot.name} →</button>`
+    ? `<br><button type="button" class="alt-spot-btn" onclick="jumpToSpotById(${altSpot.id})">🧭 Vai al ridosso consigliato da Sea Dream Sardinia: ${altSpot.name} →</button>`
     : "";
 
   const isAmpVillasimius = (currentSpot.id === 21);
@@ -3765,24 +4709,9 @@ function renderCurrentHour() {
     fishingRegulatoryAlert = alerts.join("");
   }
 
-  if (isExcursionAfterSunset(activity, h)) {
-    banner.style.borderColor = "#38bdf8";
-    banner.style.background = currentTheme === "light" ? "#e0f2fe" : "rgba(56, 189, 248, 0.16)";
-    vTitle.style.color = currentTheme === "light" ? "#075985" : "#bae6fd";
-    const nextDaylightIdx = hourlyData.findIndex((hh, ii) => ii > selectedHourIdx && !isAfterSunsetHour(hh) && getHourAssessment(hh, activity).level !== "danger");
-    const nextDaylight = nextDaylightIdx >= 0 ? hourlyData[nextDaylightIdx] : null;
-    const nextLabel = nextDaylight ? `${formatFullDateLabel(nextDaylight.time, currentLang)} • ${parseRomeIso(nextDaylight.time).hhStr}` : "";
-    if (isEn) {
-      vTitle.textContent = `🌙 BOAT EXCURSIONS NOT OFFERED AFTER SUNSET (${dayLabel.toUpperCase()})`;
-      vDesc.textContent = `Marine conditions may be good (${windKmh} km/h, wave ${h.wave.toFixed(2)} m), but ordinary boat excursions are not proposed at this hour. Sunset aperitif remains possible only when departure is before sunset.`;
-      vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">💬 Ask for the next daytime window${nextLabel ? ` (${nextLabel})` : ""} →</a>`;
-      adviceBox.innerHTML = `<strong>🌙 After-sunset rule:</strong> advice and booking prompts after sunset are limited to Family Fishing, shore fishing and sea services (personalized/Luxury/production). For an ordinary excursion, choose a daytime hour${nextLabel ? `; next suitable daylight hour: <strong>${nextLabel}</strong>` : ""}.`;
-    } else {
-      vTitle.textContent = `🌙 ESCURSIONI IN GOMMONE NON PROPOSTE DOPO IL TRAMONTO (${dayLabel.toUpperCase()})`;
-      vDesc.textContent = `Le condizioni meteo-marine possono anche essere buone (${windKmh} km/h, onda ${h.wave.toFixed(2)} m), ma le normali escursioni in gommone non vengono proposte a quest'ora. L'aperitivo al tramonto resta possibile solo con partenza prima del tramonto.`;
-      vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">💬 Chiedi la prossima finestra diurna${nextLabel ? ` (${nextLabel})` : ""} →</a>`;
-      adviceBox.innerHTML = `<strong>🌙 Regola dopo il tramonto:</strong> consigli e inviti a uscire dopo il tramonto sono limitati a Family Fishing, pesca da terra e servizi a mare (personalizzati/Luxury/produzioni). Per una normale escursione scegli un'ora diurna${nextLabel ? `; prossima ora diurna idonea: <strong>${nextLabel}</strong>` : ""}.`;
-    }
+  const scheduleApplied = applyScheduleVerdict(activity, h, assessment, dayLabel, waHref);
+  if (scheduleApplied) {
+    // Verdetto orari plausibili già applicato.
   } else if (activity === "excursion") {
     const effWave = exposed ? h.wave : h.wave * 0.7;
     const wTemp = (typeof h.waterTemp === "number" && !isNaN(h.waterTemp)) ? h.waterTemp : getSeasonalSeaTempFallback(month, h.temp);
@@ -3818,20 +4747,20 @@ function renderCurrentHour() {
       } else {
         vTitle.textContent = `🟢 MARE IDEALE PER ESCURSIONE (${dayLabel.toUpperCase()})`;
       }
-      vDesc.textContent = `Navigazione molto confortevole (${windKmh} km/h da ${degToCompass(h.wDir)}, onda ${h.wave.toFixed(2)}m).${bathNote}`;
+      vDesc.textContent = `Navigazione molto confortevole (${windSpeedText} da ${degToCompass(h.wDir)}, onda ${h.wave.toFixed(2)}m).${bathNote}`;
       vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">💬 Chiedi disponibilità nel Golfo di Cagliari (${dayLabel}) →</a>`;
     } else if (assessment.level === "warn") {
       banner.style.borderColor = "#f59e0b";
       banner.style.background = "rgba(245, 158, 11, 0.16)";
       vTitle.style.color = "#fde68a";
       vTitle.textContent = `🟡 ESCURSIONE CON ITINERARIO RIDOSSATO (${dayLabel.toUpperCase()})`;
-      vDesc.textContent = `Brezza tesa (${windKmh} km/h) e onda di ${h.wave.toFixed(2)}m.${rainAlert} Consigliata navigazione sottocosta nei versanti protetti dal vento.${bathNote}`;
+      vDesc.textContent = `Brezza tesa (${windSpeedText}) e onda di ${h.wave.toFixed(2)}m.${rainAlert} Consigliata navigazione sottocosta nei versanti protetti dal vento.${bathNote}`;
     } else {
       banner.style.borderColor = "#ef4444";
       banner.style.background = "rgba(239, 68, 68, 0.16)";
       vTitle.style.color = "#fca5a5";
       vTitle.textContent = `🔴 USCITA IN GOMMONE SCONSIGLIATA (${dayLabel.toUpperCase()})`;
-      vDesc.textContent = `Vento forte (${windKmh} km/h) o mare formato (${h.wave.toFixed(2)}m).${rainAlert} Valutare riprogrammazione o spostamento su versante ridossato.`;
+      vDesc.textContent = `Vento forte (${windSpeedText}) o mare formato (${h.wave.toFixed(2)}m).${rainAlert} Valutare riprogrammazione o spostamento su versante ridossato.`;
     }
 
     let capoCarbonaraTip = "";
@@ -3852,7 +4781,7 @@ function renderCurrentHour() {
       seasonTimingTip = `Aria ${aTemp.toFixed(1)}°C e acqua ${wTemp.toFixed(1)}°C: condizioni termiche favorevoli anche alla sosta bagno.`;
     }
 
-    adviceBox.innerHTML = `<strong>🚤 Suggerimento Escursione (${dayLabel} • ${dayTime ? "Fascia Diurna" : "Fascia Notturna"}):</strong> ` +
+    adviceBox.innerHTML = `<strong>🚤 Consiglio Sea Dream Sardinia — Suggerimento Escursione (${dayLabel} • ${dayTime ? "Fascia Diurna" : "Fascia Notturna"}):</strong> ` +
       seasonTimingTip +
       (dayTime
         ? (exposed
@@ -3867,20 +4796,20 @@ function renderCurrentHour() {
       banner.classList.add("glow-safe");
       vTitle.style.color = "#86f7ca";
       vTitle.textContent = `🟢 OTTIMO PER FAMILY FISHING (${dayLabel.toUpperCase()})`;
-      vDesc.textContent = `Mare calmo (${h.wave.toFixed(2)}m) e vento leggero (${windKmh} km/h): comfort elevato a bordo per bambini e principianti; il mal di mare resta comunque possibile.`;
+      vDesc.textContent = `Mare calmo (${h.wave.toFixed(2)}m) e vento leggero (${windSpeedText}): comfort elevato a bordo per bambini e principianti; il mal di mare resta comunque possibile.`;
       vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">🎣 Prenota Family Fishing nel Golfo di Cagliari (${dayLabel}) →</a>`;
     } else if (assessment.level === "warn") {
       banner.style.borderColor = "#f59e0b";
       banner.style.background = "rgba(245, 158, 11, 0.16)";
       vTitle.style.color = "#fde68a";
       vTitle.textContent = `🟡 PESCA IN BARCA CON PRUDENZA (${dayLabel.toUpperCase()})`;
-      vDesc.textContent = `Leggero moto ondoso (${h.wave.toFixed(2)}m) e vento a ${windKmh} km/h.${rainAlert} Consigliato pescare all'ancora su fondali ridossati sottocosta.`;
+      vDesc.textContent = `Leggero moto ondoso (${h.wave.toFixed(2)}m) e vento a ${windSpeedText}.${rainAlert} Consigliato pescare all'ancora su fondali ridossati sottocosta.`;
     } else {
       banner.style.borderColor = "#ef4444";
       banner.style.background = "rgba(239, 68, 68, 0.16)";
       vTitle.style.color = "#fca5a5";
       vTitle.textContent = `🔴 SCONSIGLIATO PER BAMBINI (${dayLabel.toUpperCase()})`;
-      vDesc.textContent = `Condizioni scomode per pesca didattica in barca (vento ${windKmh} km/h, onda ${h.wave.toFixed(2)}m).${rainAlert}`;
+      vDesc.textContent = `Condizioni scomode per pesca didattica in barca (vento ${windSpeedText}, onda ${h.wave.toFixed(2)}m).${rainAlert}`;
     }
 
     let fishingTech = "";
@@ -3889,30 +4818,30 @@ function renderCurrentHour() {
     </div>`;
     if (dayTime) {
       if (h.curr <= 0.55 && h.wind <= 11) {
-        fishingTech = `<strong>🎣 Tecniche consigliate dal mare — Fascia Diurna (${dayLabel}):</strong>
+        fishingTech = `<strong>🎣 Tecniche consigliate da Sea Dream Sardinia — Fascia Diurna (${dayLabel}):</strong>
           <ul style="margin:6px 0 2px 18px;line-height:1.55;">
             <li><strong>1. Bolentino costiero leggero &amp; Sabiki:</strong> su fondali misti (12–35 m) con esche naturali o piumette — ideale per bambini e principianti.</li>
-            <li><strong>2. Traina tradizionale col vivo (entro le 6 miglia):</strong> traina lenta (1,2–2,2 kt) con piombo guardiano su secche e cigliate costiere con esca viva (sugarello, boga o calamaro) per dentici, ricciole e lecce.</li>
-            <li><strong>3. Vertical (Slow Pitch / Inchiku / Kabura):</strong> scarroccio lento (${h.curr.toFixed(2)} kt) ideale per mantenere la verticale su 25–55 m senza appesantire eccessivamente i jig.</li>
+            <li><strong>2. Traina tradizionale col vivo (entro le 6 miglia):</strong> traina lenta (${formatSpeedRangeKt(1.2, 2.2, 1, "it")}) con piombo guardiano su secche e cigliate costiere con esca viva (sugarello, boga o calamaro) per dentici, ricciole e lecce.</li>
+            <li><strong>3. Vertical (Slow Pitch / Inchiku / Kabura):</strong> scarroccio lento (${formatSpeedKt(h.curr, 2, currentLang)}) ideale per mantenere la verticale su 25–55 m senza appesantire eccessivamente i jig.</li>
           </ul>${rangeNoticeIt}${altBtnHtml}`;
       } else {
-        fishingTech = `<strong>🎣 Tecniche consigliate dal mare — Con scarroccio di ${h.curr.toFixed(2)} kt (${dayLabel}):</strong>
+        fishingTech = `<strong>🎣 Tecniche consigliate da Sea Dream Sardinia — Con scarroccio di ${formatSpeedKt(h.curr, 2, currentLang)} (${dayLabel}):</strong>
           <ul style="margin:6px 0 2px 18px;line-height:1.55;">
             <li><strong>1. Traina tradizionale col vivo sottovento (entro le 6 miglia):</strong> ottimo momento con corrente attiva; impostare la rotta a favore o di traverso allo scarroccio con piombo guardiano adeguato per far lavorare l'esca viva vicino al fondo.</li>
-            <li><strong>2. Vertical con assistenza motore:</strong> scarroccio sostenuto (${h.curr.toFixed(2)} kt): usare jig compatti/idrodinamici più pesanti o correggere la deriva col motore per mantenere la lenza verticale sulle marcature.</li>
+            <li><strong>2. Vertical con assistenza motore:</strong> scarroccio sostenuto (${formatSpeedKt(h.curr, 2, currentLang)}): usare jig compatti/idrodinamici più pesanti o correggere la deriva col motore per mantenere la lenza verticale sulle marcature.</li>
             <li><strong>3. Bolentino costiero all'ancora:</strong> posizionamento fermo sottovento su fondali ridossati per una pesca semplice e confortevole per tutta la famiglia.</li>
           </ul>${rangeNoticeIt}${altBtnHtml}`;
       }
     } else {
       if (isSquidSeason) {
-        fishingTech = `<strong>🌙 3 Tecniche consigliate dal mare — Fascia Notturna (${dayLabel} • Stagione Cefalopodi):</strong>
+        fishingTech = `<strong>🌙 3 Tecniche consigliate da Sea Dream Sardinia — Fascia Notturna (${dayLabel} • Stagione Cefalopodi):</strong>
           <ul style="margin:6px 0 2px 18px;line-height:1.55;">
             <li><strong>1. Tataki / Eging dalla barca ai Calamari:</strong> a scarroccio lento su fondali misti (12–28 m) con totanare e oppai luminosi.</li>
             <li><strong>2. Pesca ai Totani all'ancora o in deriva:</strong> con totanare piombate e luce di richiamo sulle batimetriche esterne.</li>
             <li><strong>3. Bolentino costiero notturno all'ancora:</strong> su sabbia e posidonia con travi sensibili ed esche naturali.</li>
           </ul>`;
       } else {
-        fishingTech = `<strong>🌙 3 Tecniche consigliate dal mare — Fascia Notturna (${dayLabel}):</strong>
+        fishingTech = `<strong>🌙 3 Tecniche consigliate da Sea Dream Sardinia — Fascia Notturna (${dayLabel}):</strong>
           <ul style="margin:6px 0 2px 18px;line-height:1.55;">
             <li><strong>1. Bolentino costiero notturno all'ancora:</strong> su fondali sabbiosi e misti per mormore, saraghi e pagelli.</li>
             <li><strong>2. Pesca a fondo leggera (Ledgering dalla barca):</strong> all'ancora in rada ridossata con piombi scorrevoli e terminali fini.</li>
@@ -3930,28 +4859,28 @@ function renderCurrentHour() {
       banner.classList.add("glow-safe");
       vTitle.style.color = "#86f7ca";
       vTitle.textContent = `🟢 CONDIZIONI OTTIMALI PER PRODUZIONI & SERVIZI LUXURY (${dayLabel.toUpperCase()})`;
-      vDesc.textContent = `Piattaforma stabile e asciutta (${windKmh} km/h da ${degToCompass(h.wDir)}, onda ${h.wave.toFixed(2)}m, navigazione asciutta e confortevole). Ideale per riprese foto/video, droni, campionamenti scientifici e trasferimenti riservati.`;
+      vDesc.textContent = `Piattaforma stabile e asciutta (${windSpeedText} da ${degToCompass(h.wDir)}, onda ${h.wave.toFixed(2)}m, navigazione asciutta e confortevole). Ideale per riprese foto/video, droni, campionamenti scientifici e trasferimenti riservati.`;
       vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">🎬 Richiedi preventivo / disponibilità per ${dayLabel} →</a>`;
     } else if (assessment.level === "warn") {
       banner.style.borderColor = "#f59e0b";
       banner.style.background = "rgba(245, 158, 11, 0.16)";
       vTitle.style.color = "#fde68a";
       vTitle.textContent = `🟡 OPERATIVITÀ SU VERSANTE RIDOSSATO (${dayLabel.toUpperCase()})`;
-      vDesc.textContent = `Brezza a ${windKmh} km/h e onda di ${h.wave.toFixed(2)}m.${rainAlert} Possibile operare mantenendo il gommone sottovento per proteggere ottiche e strumentazione.`;
-      vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">🎬 Pianifica uscita tecnica con lo Skipper →</a>`;
+      vDesc.textContent = `Brezza a ${windSpeedText} e onda di ${h.wave.toFixed(2)}m.${rainAlert} Possibile operare mantenendo il gommone sottovento per proteggere ottiche e strumentazione.`;
+      vCta.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">🎬 Pianifica l’uscita tecnica →</a>`;
     } else {
       banner.style.borderColor = "#ef4444";
       banner.style.background = "rgba(239, 68, 68, 0.16)";
       vTitle.style.color = "#fca5a5";
       vTitle.textContent = `🔴 SCONSIGLIATO PER ATTREZZATURE SENSIBILI (${dayLabel.toUpperCase()})`;
-      vDesc.textContent = `Vento sostenuto (${windKmh} km/h), onda di ${h.wave.toFixed(2)}m e rischio spruzzi/rollio.${rainAlert} Consigliato rinvio o spostamento in ridosso portuale.`;
+      vDesc.textContent = `Vento sostenuto (${windSpeedText}), onda di ${h.wave.toFixed(2)}m e rischio spruzzi/rollio.${rainAlert} Consigliato rinvio o spostamento in ridosso portuale.`;
     }
 
     const stabilityNote = h.curr <= 0.5
-      ? `scarroccio minimo (${h.curr.toFixed(2)} kt) per mantenere inquadrature ferme o stazioni di rilievo senza continuo uso del motore.`
-      : `scarroccio di ${h.curr.toFixed(2)} kt verso ${degToCompass(h.currDir)}: consigliato ancoraggio di precisione o posizionamento dinamico sottovento.`;
+      ? `scarroccio minimo (${formatSpeedKt(h.curr, 2, currentLang)}) per mantenere inquadrature ferme o stazioni di rilievo senza continuo uso del motore.`
+      : `scarroccio di ${formatSpeedKt(h.curr, 2, currentLang)} verso ${degToCompass(h.currDir)}: consigliato ancoraggio di precisione o posizionamento dinamico sottovento.`;
 
-    adviceBox.innerHTML = `<strong>🎬 Note Logistiche Luxury, Ricerca & Produzioni (${dayLabel}):</strong> ` +
+    adviceBox.innerHTML = `<strong>🎬 Consiglio Sea Dream Sardinia — Note Logistiche Luxury, Ricerca & Produzioni (${dayLabel}):</strong> ` +
       (exposed
         ? `Tratto esposto al vento da ${degToCompass(h.wDir)}: per riprese stabili, decollo/atterraggio droni o rilievi scientifici conviene operare nelle cale ridossate sottovento, con ${stabilityNote}${altBtnHtml}`
         : `Versante ridossato e ben protetto (${degToCompass(h.wDir)}): ottima visibilità dell'acqua, navigazione silenziosa e ${stabilityNote}`);
@@ -3965,32 +4894,32 @@ function renderCurrentHour() {
       vTitle.style.color = "#86f7ca";
       vTitle.textContent = `🟢 CONDIZIONI OTTIME PER PESCA DA TERRA (${dayLabel.toUpperCase()})`;
       vDesc.textContent = h.wave < 0.4
-        ? `Mare calmo e gestibile (${h.wave.toFixed(2)}m, vento ${windKmh} km/h da ${degToCompass(h.wDir)}): ottima opportunità per pesca di finesse, esche naturali o scogliere/porti.`
-        : `Movimento d'acqua ideale (${h.wave.toFixed(2)}m, vento ${windKmh} km/h da ${degToCompass(h.wDir)}) per smuovere il fondale e attivare i predatori sottocosta.`;
+        ? `Mare calmo e gestibile (${h.wave.toFixed(2)}m, vento ${windSpeedText} da ${degToCompass(h.wDir)}): ottima opportunità per pesca di finesse, esche naturali o scogliere/porti.`
+        : `Movimento d'acqua ideale (${h.wave.toFixed(2)}m, vento ${windSpeedText} da ${degToCompass(h.wDir)}) per smuovere il fondale e attivare i predatori sottocosta.`;
     } else if (assessment.level === "warn") {
       banner.style.borderColor = "#f59e0b";
       banner.style.background = "rgba(245, 158, 11, 0.16)";
       vTitle.style.color = "#fde68a";
       vTitle.textContent = `🟡 PESCA DA TERRA CON CAUTELA (${dayLabel.toUpperCase()})`;
-      vDesc.textContent = `Condizioni da valutare sul posto (${h.wave.toFixed(2)}m, vento ${windKmh} km/h, raffiche ${gustKtCur} kt).${rainAlert} Scegliere punti riparati e sicuri.`;
+      vDesc.textContent = `Condizioni da valutare sul posto (${h.wave.toFixed(2)}m, vento ${windSpeedText}, raffiche ${formatSpeedKt(gustKtCur, 1, "it")}).${rainAlert} Scegliere punti riparati e sicuri.`;
     } else {
       banner.style.borderColor = "#ef4444";
       banner.style.background = "rgba(239, 68, 68, 0.16)";
       vTitle.style.color = "#fca5a5";
       vTitle.textContent = `🔴 MARE MOLTO MOSSO • ATTENZIONE (${dayLabel.toUpperCase()})`;
-      vDesc.textContent = `Onda alta (${h.wave.toFixed(2)}m) e raffiche fino a ${gustKmh} km/h.${rainAlert} Evitare scogliere esposte; operare solo in aree portuali riparate.`;
+      vDesc.textContent = `Onda alta (${h.wave.toFixed(2)}m) e raffiche fino a ${gustSpeedText}.${rainAlert} Evitare scogliere esposte; operare solo in aree portuali riparate.`;
     }
 
     let shoreTech = "";
     if (dayTime) {
       shoreTech = h.wave >= 0.45
-        ? `<strong>🏖️ 3 Tecniche consigliate da terra — Fascia Diurna (${dayLabel}):</strong>
+        ? `<strong>🏖️ 3 Tecniche generiche di pesca da terra — Fascia Diurna (${dayLabel}):</strong>
           <ul style="margin:6px 0 2px 18px;line-height:1.55;">
             <li><strong>1. Surfcasting / Beach Ledgering in scaduta:</strong> sulle spiagge sabbiose sfruttando la schiuma per spigole, saraghi e orate.</li>
             <li><strong>2. Spinning costiero:</strong> da punte rocciose e foci con minnow, siliconici o ondulanti tra le onde frangenti.</li>
             <li><strong>3. Pesca alla Bolognese:</strong> da moli e scogliere ridossate con pasturazione costante a bigattino o sarda.</li>
           </ul>`
-        : `<strong>🏖️ 3 Tecniche consigliate da terra — Fascia Diurna (${dayLabel}):</strong>
+        : `<strong>🏖️ 3 Tecniche generiche di pesca da terra — Fascia Diurna (${dayLabel}):</strong>
           <ul style="margin:6px 0 2px 18px;line-height:1.55;">
             <li><strong>1. Pesca alla Bolognese di finesse:</strong> da scogliere e imboccature portuali con finali sottili (0.10–0.14 mm) in acqua limpida.</li>
             <li><strong>2. Beach Ledgering / Feeder leggero:</strong> dalla spiaggia su fondali misti sabbia e posidonia con arenicola o koreano.</li>
@@ -3998,26 +4927,26 @@ function renderCurrentHour() {
           </ul>`;
     } else {
       shoreTech = isSquidSeason
-        ? `<strong>🌙 3 Tecniche consigliate da terra — Fascia Notturna (${dayLabel}):</strong>
+        ? `<strong>🌙 3 Tecniche generiche di pesca da terra — Fascia Notturna (${dayLabel}):</strong>
           <ul style="margin:6px 0 2px 18px;line-height:1.55;">
             <li><strong>1. Eging da moli e scogliere illuminati:</strong> ricerca di calamari e seppie con totanare (egi) sui 2.5–3.5.</li>
             <li><strong>2. Surfcasting & Beach Ledgering notturno:</strong> dalla spiaggia nelle ore buie per mormore, orate e spigole.</li>
             <li><strong>3. Bolognese o Light Rock Fishing portuale:</strong> in acque riparate con galleggiante starlight o micro-esche siliconiche.</li>
           </ul>`
-        : `<strong>🌙 3 Tecniche consigliate da terra — Fascia Notturna (${dayLabel}):</strong>
+        : `<strong>🌙 3 Tecniche generiche di pesca da terra — Fascia Notturna (${dayLabel}):</strong>
           <ul style="margin:6px 0 2px 18px;line-height:1.55;">
             <li><strong>1. Surfcasting & Beach Ledgering notturno:</strong> dalla spiaggia sabbiosa per mormore, ombrine e orate.</li>
             <li><strong>2. Pesca alla Bolognese con starlight:</strong> da moli e scogliere riparate su saraghi e occhiate.</li>
             <li><strong>3. Light Rock Fishing (LRF):</strong> in area portuale illuminata con testine piombate leggere e gomme fluorescenti.</li>
           </ul>`;
     }
-    adviceBox.innerHTML = shoreTech + fishingRegulatoryAlert + `<div class="shore-disclaimer-note" style="font-size:0.74rem;color:#a6c6e3;margin-top:6px;">ℹ️ <em>Strumento informativo gratuito per gli appassionati: Sea Dream Sardinia effettua esclusivamente uscite e servizi in barca.</em></div>`;
+    adviceBox.innerHTML = shoreTech + fishingRegulatoryAlert + `<div class="shore-disclaimer-note" style="font-size:0.74rem;color:#a6c6e3;margin-top:6px;">ℹ️ <em>Informazioni meteo generali per chi pesca autonomamente: la pesca da terra non è un’attività curata, servita od organizzata da Sea Dream Sardinia.</em></div>`;
   }
 
   if (isEn) {
     const wTempEn = (typeof h.waterTemp === "number" && !isNaN(h.waterTemp)) ? h.waterTemp : getSeasonalSeaTempFallback(month, h.temp);
     const windCoastTypeEn = exposed ? "Onshore" : "Offshore / leeward";
-    document.getElementById("kpiWindSub").textContent = `${windBeaufortLabel(h.wind)} • ${getLocalWindName(h.wDir, "en")} (${degToCompass(h.wDir)}, ${windCoastTypeEn}) • Gusts ${gustKmh} km/h${estimatedFields.includes("gust") ? " (estimated)" : ""}`;
+    document.getElementById("kpiWindSub").textContent = `${windBeaufortLabel(h.wind)} • ${getLocalWindName(h.wDir, "en")} (${degToCompass(h.wDir)}, ${windCoastTypeEn}) • Gusts ${gustSpeedText}${estimatedFields.includes("gust") ? " (estimated)" : ""}`;
     const waveQualityEn = (h.wavePer || 4.0) >= 6.5 ? "Long swell" : "Short chop";
     const comfortEn = h.wave <= 0.45 ? "Excellent Comfort" : h.wave <= 0.85 ? "Fair / Light roll" : "Choppy / Rough sea";
     document.getElementById("kpiWaveSub").textContent = `${comfortEn} (${waveQualityEn}) • From ${degToCompass(h.waveDir)}${estimatedFields.includes("wave") ? " • Estimated wave" : ""}`;
@@ -4038,7 +4967,7 @@ function renderCurrentHour() {
     document.getElementById("waDynamicBtn").href = waHrefEn;
 
     const altBtnEn = (exposed && altSpot && activity !== "shore_fishing")
-      ? `<br><button type="button" class="alt-spot-btn" onclick="jumpToSpotById(${altSpot.id})">🧭 Go to recommended shelter: ${altSpot.name} →</button>`
+      ? `<br><button type="button" class="alt-spot-btn" onclick="jumpToSpotById(${altSpot.id})">🧭 Go to the shelter recommended by Sea Dream Sardinia: ${altSpot.name} →</button>`
       : "";
     const rainAlertEn = h.rainProb >= 60 ? ` Rain probability at ${Math.round(h.rainProb)}%.` : "";
 
@@ -4083,14 +5012,14 @@ function renderCurrentHour() {
           : isCoolOrNight
             ? `🟢 IDEAL SEA FOR COASTAL BOAT TOUR (${dayLabel.toUpperCase()})`
             : `🟢 IDEAL SEA FOR BOAT EXCURSION (${dayLabel.toUpperCase()})`;
-        vDesc.textContent = `Very comfortable navigation (${windKmh} km/h from ${degToCompass(h.wDir)}, wave ${h.wave.toFixed(2)}m).${bathEn}`;
+        vDesc.textContent = `Very comfortable navigation (${windSpeedText} from ${degToCompass(h.wDir)}, wave ${h.wave.toFixed(2)}m).${bathEn}`;
         vCta.innerHTML = `<a href="${waHrefEn}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">💬 Check availability in Gulf of Cagliari (${dayLabel}) →</a>`;
       } else if (assessment.level === "warn") {
         vTitle.textContent = `🟡 SHELTERED COASTAL ROUTE RECOMMENDED (${dayLabel.toUpperCase()})`;
-        vDesc.textContent = `Moderate breeze (${windKmh} km/h) and ${h.wave.toFixed(2)}m waves.${rainAlertEn} Stay close to leeward sheltered coves.${bathEn}`;
+        vDesc.textContent = `Moderate breeze (${windSpeedText}) and ${h.wave.toFixed(2)}m waves.${rainAlertEn} Stay close to leeward sheltered coves.${bathEn}`;
       } else {
         vTitle.textContent = `🔴 BOAT EXCURSION NOT RECOMMENDED (${dayLabel.toUpperCase()})`;
-        vDesc.textContent = `Strong wind (${windKmh} km/h) or rough sea (${h.wave.toFixed(2)}m).${rainAlertEn} Consider rescheduling or moving to a sheltered bay.`;
+        vDesc.textContent = `Strong wind (${windSpeedText}) or rough sea (${h.wave.toFixed(2)}m).${rainAlertEn} Consider rescheduling or moving to a sheltered bay.`;
       }
 
       const seasonTipEn = !dayTime
@@ -4101,27 +5030,27 @@ function renderCurrentHour() {
             ? `Air ${h.temp.toFixed(1)}°C and water ${wTempEn.toFixed(1)}°C: great weather for coastal sightseeing, with swimming suited only to warmer midday moments.`
             : `Air ${h.temp.toFixed(1)}°C and water ${wTempEn.toFixed(1)}°C: warm thermal conditions ideal for swimming stops.`;
 
-      adviceBox.innerHTML = `<strong>🚤 Excursion Advice (${dayLabel} • ${dayTime ? "Daytime" : "Nighttime"}):</strong> ` +
+      adviceBox.innerHTML = `<strong>🚤 Sea Dream Sardinia Excursion Advice (${dayLabel} • ${dayTime ? "Daytime" : "Nighttime"}):</strong> ` +
         seasonTipEn + (dayTime ? (exposed ? ` Onshore wind: head to leeward coves.${altBtnEn}` : ` Leeward sheltered coast (${degToCompass(h.wDir)}): smooth coastal cruising.`) : "");
     } else if (activity === "family_fishing") {
       if (assessment.level === "safe") {
         vTitle.textContent = `🟢 EXCELLENT FOR FAMILY FISHING (${dayLabel.toUpperCase()})`;
-        vDesc.textContent = `Calm sea (${h.wave.toFixed(2)}m) and light wind (${windKmh} km/h): high comfort on board for kids and beginners; seasickness remains possible.`;
+        vDesc.textContent = `Calm sea (${h.wave.toFixed(2)}m) and light wind (${windSpeedText}): high comfort on board for kids and beginners; seasickness remains possible.`;
         vCta.innerHTML = `<a href="${waHrefEn}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">🎣 Book Family Fishing in Gulf of Cagliari (${dayLabel}) →</a>`;
       } else if (assessment.level === "warn") {
         vTitle.textContent = `🟡 BOAT FISHING WITH CAUTION (${dayLabel.toUpperCase()})`;
-        vDesc.textContent = `Light swell (${h.wave.toFixed(2)}m) and ${windKmh} km/h wind.${rainAlertEn} Anchor in sheltered nearshore waters.`;
+        vDesc.textContent = `Light swell (${h.wave.toFixed(2)}m) and ${windSpeedText} wind.${rainAlertEn} Anchor in sheltered nearshore waters.`;
       } else {
         vTitle.textContent = `🔴 NOT RECOMMENDED FOR KIDS (${dayLabel.toUpperCase()})`;
-        vDesc.textContent = `Uncomfortable sea conditions for educational boat fishing (wind ${windKmh} km/h, waves ${h.wave.toFixed(2)}m).${rainAlertEn}`;
+        vDesc.textContent = `Uncomfortable sea conditions for educational boat fishing (wind ${windSpeedText}, waves ${h.wave.toFixed(2)}m).${rainAlertEn}`;
       }
       const driftVerticalEn = h.curr <= 0.55
-        ? `slow drift (${h.curr.toFixed(2)} kt) ideal for keeping a clean vertical presentation with lighter jigs/inchiku on 25–55 m reefs.`
-        : `brisk drift (${h.curr.toFixed(2)} kt): use heavier streamlined jigs or light engine-assisted drift control to stay vertical over fish marks.`;
-      adviceBox.innerHTML = `<strong>🎣 Recommended Boat Fishing Techniques (${dayLabel}):</strong>
+        ? `slow drift (${formatSpeedKt(h.curr, 2, currentLang)}) ideal for keeping a clean vertical presentation with lighter jigs/inchiku on 25–55 m reefs.`
+        : `brisk drift (${formatSpeedKt(h.curr, 2, currentLang)}): use heavier streamlined jigs or light engine-assisted drift control to stay vertical over fish marks.`;
+      adviceBox.innerHTML = `<strong>🎣 Boat Fishing Techniques Recommended by Sea Dream Sardinia (${dayLabel}):</strong>
         <ul style="margin:6px 0 2px 18px;line-height:1.55;">
           <li><strong>1. Light Coastal Bottom Fishing &amp; Sabiki:</strong> over mixed seabed (12–35 m) with natural baits — ideal for kids and beginners.</li>
-          <li><strong>2. Traditional Live-Bait Trolling (within 6 NM):</strong> slow trolling (1.2–2.2 kt) with downrigger/guardian sinker along coastal reefs using live horse mackerel, bogue, or squid for dentex and amberjack.</li>
+          <li><strong>2. Traditional Live-Bait Trolling (within 6 NM):</strong> slow trolling (${formatSpeedRangeKt(1.2, 2.2, 1, "en")}) with downrigger/guardian sinker along coastal reefs using live horse mackerel, bogue, or squid for dentex and amberjack.</li>
           <li><strong>3. Vertical Jigging / Slow Pitch / Inchiku:</strong> ${driftVerticalEn}</li>
         </ul>
         <div style="margin-top:6px;padding:6px 9px;border-radius:8px;background:rgba(0,200,235,0.1);border:1px solid rgba(0,200,235,0.28);font-size:0.75rem;">
@@ -4131,41 +5060,57 @@ function renderCurrentHour() {
       const effWave = exposed ? h.wave : h.wave * 0.65;
       if (assessment.level === "safe") {
         vTitle.textContent = `🟢 OPTIMAL FOR PRODUCTIONS & LUXURY SERVICES (${dayLabel.toUpperCase()})`;
-        vDesc.textContent = `Stable, dry platform (${windKmh} km/h from ${degToCompass(h.wDir)}, wave ${h.wave.toFixed(2)}m, dry, comfortable cruising). Ideal for photo/video shoots, drones, scientific research, and VIP transfers.`;
+        vDesc.textContent = `Stable, dry platform (${windSpeedText} from ${degToCompass(h.wDir)}, wave ${h.wave.toFixed(2)}m, dry, comfortable cruising). Ideal for photo/video shoots, drones, scientific research, and VIP transfers.`;
         vCta.innerHTML = `<a href="${waHrefEn}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">🎬 Request quote / availability for ${dayLabel} →</a>`;
       } else if (assessment.level === "warn") {
         vTitle.textContent = `🟡 OPERATIONAL ON SHELTERED SIDE (${dayLabel.toUpperCase()})`;
-        vDesc.textContent = `Breeze at ${windKmh} km/h and ${h.wave.toFixed(2)}m waves.${rainAlertEn} Operate leeward to protect lenses and equipment.`;
-        vCta.innerHTML = `<a href="${waHrefEn}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">🎬 Plan technical charter with Skipper →</a>`;
+        vDesc.textContent = `Breeze at ${windSpeedText} and ${h.wave.toFixed(2)}m waves.${rainAlertEn} Operate leeward to protect lenses and equipment.`;
+        vCta.innerHTML = `<a href="${waHrefEn}" target="_blank" rel="noopener noreferrer" class="book-cta-btn">🎬 Plan the technical charter →</a>`;
       } else {
         vTitle.textContent = `🔴 NOT ADVISED FOR SENSITIVE EQUIPMENT (${dayLabel.toUpperCase()})`;
-        vDesc.textContent = `Fresh wind (${windKmh} km/h), ${h.wave.toFixed(2)}m waves, and spray/roll risk.${rainAlertEn}`;
+        vDesc.textContent = `Fresh wind (${windSpeedText}), ${h.wave.toFixed(2)}m waves, and spray/roll risk.${rainAlertEn}`;
       }
-      adviceBox.innerHTML = `<strong>🎬 Logistics Notes for Luxury, Research &amp; Productions (${dayLabel}):</strong> ` +
+      adviceBox.innerHTML = `<strong>🎬 Sea Dream Sardinia Advice — Logistics Notes for Luxury, Research &amp; Productions (${dayLabel}):</strong> ` +
         (exposed
           ? `Exposed to wind from ${degToCompass(h.wDir)}: use leeward coves for stable filming, drone launch/landing, and marine surveys.${altBtnEn}`
-          : `Sheltered leeward coast (${degToCompass(h.wDir)}): high water clarity and steady station-keeping (${h.curr.toFixed(2)} kt drift).`);
+          : `Sheltered leeward coast (${degToCompass(h.wDir)}): high water clarity and steady station-keeping (${formatSpeedKt(h.curr, 2, currentLang)} drift).`);
     } else {
       const gustKtCurEn = (typeof h.gust === "number" && !isNaN(h.gust)) ? h.gust : h.wind;
       if (assessment.level === "safe") {
         vTitle.textContent = `🟢 GREAT CONDITIONS FOR SHORE FISHING (${dayLabel.toUpperCase()})`;
         vDesc.textContent = h.wave < 0.4
-          ? `Calm, manageable sea (${h.wave.toFixed(2)}m, wind ${windKmh} km/h from ${degToCompass(h.wDir)}): great conditions for finesse fishing, natural baits, or harbor/rock spots.`
-          : `Ideal water movement (${h.wave.toFixed(2)}m, wind ${windKmh} km/h from ${degToCompass(h.wDir)}) stirring the seabed and activating coastal predators.`;
+          ? `Calm, manageable sea (${h.wave.toFixed(2)}m, wind ${windSpeedText} from ${degToCompass(h.wDir)}): great conditions for finesse fishing, natural baits, or harbor/rock spots.`
+          : `Ideal water movement (${h.wave.toFixed(2)}m, wind ${windSpeedText} from ${degToCompass(h.wDir)}) stirring the seabed and activating coastal predators.`;
       } else if (assessment.level === "warn") {
         vTitle.textContent = `🟡 SHORE FISHING WITH CAUTION (${dayLabel.toUpperCase()})`;
-        vDesc.textContent = `Conditions to assess on site (${h.wave.toFixed(2)}m, wind ${windKmh} km/h, gusts ${gustKtCurEn} kt).${rainAlertEn} Choose safe, sheltered spots.`;
+        vDesc.textContent = `Conditions to assess on site (${h.wave.toFixed(2)}m, wind ${windSpeedText}, gusts ${formatSpeedKt(gustKtCurEn, 1, "en")}).${rainAlertEn} Choose safe, sheltered spots.`;
       } else {
         vTitle.textContent = `🔴 ROUGH SEA • EXERCISE CAUTION (${dayLabel.toUpperCase()})`;
-        vDesc.textContent = `High waves (${h.wave.toFixed(2)}m) and gusts up to ${gustKmh} km/h.${rainAlertEn} Avoid exposed cliffs; stay in sheltered harbors.`;
+        vDesc.textContent = `High waves (${h.wave.toFixed(2)}m) and gusts up to ${gustSpeedText}.${rainAlertEn} Avoid exposed cliffs; stay in sheltered harbors.`;
       }
-      adviceBox.innerHTML = `<strong>🏖️ Recommended Shore Fishing Techniques (${dayLabel}):</strong>
+      adviceBox.innerHTML = `<strong>🏖️ General Shore Fishing Techniques (${dayLabel}):</strong>
         <ul style="margin:6px 0 2px 18px;line-height:1.55;">
           <li><strong>1. Surfcasting / Beach Ledgering:</strong> on sandy beaches targeting seabass, seabream, and striped seabream.</li>
           <li><strong>2. Coastal Spinning:</strong> from rocky points and river mouths with minnows and soft lures.</li>
           <li><strong>3. Bolognese Float Fishing / Eging:</strong> from sheltered piers and breakwaters.</li>
-        </ul>` + regAlertEn + `<div class="shore-disclaimer-note" style="font-size:0.74rem;color:#a6c6e3;margin-top:6px;">ℹ️ <em>Free informational tool for anglers: Sea Dream Sardinia exclusively operates boat tours and marine services.</em></div>`;
+        </ul>` + regAlertEn + `<div class="shore-disclaimer-note" style="font-size:0.74rem;color:#a6c6e3;margin-top:6px;">ℹ️ <em>General weather information for independent anglers: shore fishing is not curated, provided or organized by Sea Dream Sardinia.</em></div>`;
     }
+  }
+
+  if (isEn) {
+    const actLabelEnForSchedule = activity === "excursion"
+      ? "a RIB boat tour"
+      : activity === "family_fishing"
+        ? "a Family Fishing Experience"
+        : activity === "luxury_services"
+          ? "a custom boat tour or bespoke marine service"
+          : "your RIB boat tours";
+    const waHrefEnForSchedule = `https://wa.me/393925776397?text=${encodeURIComponent(`Hi Sea Dream Sardinia! I checked the forecast for Cagliari and would like info about ${actLabelEnForSchedule}.`)}`;
+    applyScheduleVerdict(activity, h, assessment, dayLabel, waHrefEnForSchedule);
+  }
+
+  if (activity !== "shore_fishing" && vDesc && vDesc.textContent && !vDesc.textContent.includes("Sea Dream Sardinia")) {
+    vDesc.textContent = (isEn ? "Sea Dream Sardinia advice: " : "Consiglio Sea Dream Sardinia: ") + vDesc.textContent;
   }
 }
 
@@ -4204,7 +5149,7 @@ function renderChart() {
       labels,
       datasets: [
         {
-          label: currentLang === "en" ? "Wind (kt)" : "Vento (kt)",
+          label: currentLang === "en" ? "Wind (kt / km/h)" : "Vento (kt / km/h)",
           data: hourlyData.map(h => h.wind),
           borderColor: "#00d4ff",
           backgroundColor: "rgba(0, 212, 255, 0.12)",
@@ -4286,7 +5231,12 @@ function renderChart() {
           borderColor: "#2e5b87",
           borderWidth: 1,
           titleColor: "#f8fbff",
-          bodyColor: "#e2e8f0"
+          bodyColor: "#e2e8f0",
+          callbacks: {
+            label: (context) => context.datasetIndex === 0
+              ? `${currentLang === "en" ? "Wind" : "Vento"}: ${formatSpeedKt(context.parsed.y, 1, currentLang)}`
+              : `${context.dataset.label}: ${context.parsed.y}`
+          }
         }
       },
       scales: {
@@ -4334,14 +5284,9 @@ function toggleMapTheme(forceDark) {
 }
 
 function updateMapThemeButtonLabel() {
-  const btn = document.getElementById("btnMapTheme");
-  if (!btn) return;
-  if (currentLang === "en") {
-    btn.textContent = mapDarkTheme ? "🌙 Map: Dark" : "☀️ Map: Light";
-  } else {
-    btn.textContent = mapDarkTheme ? "🌙 Mappa: Scuro" : "☀️ Mappa: Chiaro";
-  }
-  btn.classList.toggle("active", !mapDarkTheme);
+  const label = document.getElementById("txtOptMapTheme");
+  if (label) label.textContent = currentLang === "en" ? "Light map" : "Mappa chiara";
+  syncMapOptionSwitches();
 }
 
 function initMap() {
@@ -4357,8 +5302,29 @@ function initMap() {
   if (mapFallback) mapFallback.style.display = "none";
   try {
   map = L.map("map", {
-    dragging: mapDraggingEnabled
+    dragging: mapDraggingEnabled,
+    zoomControl: false
   }).setView([currentSpot.lat, currentSpot.lon], 12);
+  L.control.zoom({ position: "bottomleft" }).addTo(map);
+  simulationLayerGroup = L.layerGroup().addTo(map);
+  map.on("moveend zoomend", () => { updateCenterSpotButton(); updateSpotPinSizes(); });
+  document.addEventListener("fullscreenchange", () => {
+    const btn = document.getElementById("btnMapFullscreen");
+    const active = !!document.fullscreenElement;
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(active));
+      btn.setAttribute("aria-label", active
+        ? (currentLang === "en" ? "Exit full-screen map" : "Esci dalla mappa a schermo intero")
+        : (currentLang === "en" ? "Open map full screen" : "Apri la mappa a schermo intero"));
+    }
+    setTimeout(() => { if (map) map.invalidateSize(); updateCenterSpotButton(); }, 250);
+  });
+  document.addEventListener("click", event => {
+    const menu = document.getElementById("mapOptionsMenu");
+    const btn = document.getElementById("btnMapOptions");
+    if (menu && menu.classList.contains("open") && !menu.contains(event.target) && event.target !== btn && !btn.contains(event.target)) closeMapOptions();
+  });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeMapOptions(); });
 
   updateDragButtonLabel();
 
@@ -4380,7 +5346,7 @@ function initMap() {
   COASTAL_AREAS.forEach(area => {
     area.spots.forEach(spot => {
       const circle = L.circleMarker([spot.lat, spot.lon], {
-        radius: 7,
+        radius: 6,
         fillColor: "#0284c7",
         color: "#040d17",
         weight: 2,
@@ -4398,6 +5364,9 @@ function initMap() {
 
   activeMarker = L.marker([currentSpot.lat, currentSpot.lon]).addTo(map).bindPopup(currentSpot.name);
   highlightActivePin(currentSpot.id);
+  updateSpotPinSizes();
+  updateCenterSpotButton();
+  rebuildTimeline(false);
 
   map.eachLayer(layer => {
     if (layer && typeof layer.on === "function") {
@@ -4423,6 +5392,19 @@ function initMap() {
   }
 }
 
+function spotPinRadius(active) {
+  const zoom = map ? map.getZoom() : 12;
+  const base = zoom <= 10 ? 4 : (zoom === 11 ? 5 : (zoom === 12 ? 6 : 7));
+  return active ? base + 3 : base;
+}
+function updateSpotPinSizes() {
+  if (!map) return;
+  Object.keys(spotPinLayers).forEach(idStr => {
+    const idNum = parseInt(idStr, 10);
+    const layer = spotPinLayers[idNum];
+    if (layer) layer.setStyle({ radius: spotPinRadius(currentSpot && idNum === currentSpot.id) });
+  });
+}
 function highlightActivePin(activeId) {
   if (!map) return;
   Object.keys(spotPinLayers).forEach(idStr => {
@@ -4430,11 +5412,12 @@ function highlightActivePin(activeId) {
     const layer = spotPinLayers[idNum];
     if (!layer) return;
     if (idNum === activeId) {
-      layer.setStyle({ radius: 10, fillColor: "#10b981", color: "#040d17", weight: 2.5 });
+      layer.setStyle({ radius: spotPinRadius(true), fillColor: "#10b981", color: "#040d17", weight: 2.5 });
     } else {
-      layer.setStyle({ radius: 7, fillColor: "#0284c7", color: "#040d17", weight: 2 });
+      layer.setStyle({ radius: spotPinRadius(false), fillColor: "#0284c7", color: "#040d17", weight: 2 });
     }
   });
+  updateCenterSpotButton();
 }
 
 function toggleMapDrag() {
@@ -4447,16 +5430,18 @@ function toggleMapDrag() {
 function updateDragButtonLabel() {
   const btn = document.getElementById("btnDragToggle");
   if (!btn) return;
-  if (currentLang === "en") {
-    btn.textContent = mapDraggingEnabled ? "🔓 Map Unlocked" : "🔒 Map Locked (Scroll Page)";
-  } else {
-    btn.textContent = mapDraggingEnabled ? "🔓 Mappa Libera" : "🔒 Mappa Bloccata (Scorri Pagina)";
-  }
+  btn.textContent = mapDraggingEnabled ? "🔓" : "🔒";
   btn.classList.toggle("active", mapDraggingEnabled);
+  btn.setAttribute("aria-pressed", String(mapDraggingEnabled));
+  const label = currentLang === "en"
+    ? (mapDraggingEnabled ? "Map unlocked: drag to move. Tap to lock" : "Map locked: scroll page. Tap to unlock")
+    : (mapDraggingEnabled ? "Mappa libera: trascina per spostarla. Tocca per bloccare" : "Mappa bloccata: scorri pagina. Tocca per sbloccare");
+  btn.setAttribute("aria-label", label);
+  btn.title = label;
 }
 
 async function loadRadar() {
-  if (radarLoadInProgress || isFutureSelection()) { updateRadarAvailability(); return; }
+  if (radarLoadInProgress) { updateRadarAvailability(); return; }
   radarLastAttemptEpoch = Date.now();
   if (!map || typeof L === "undefined" || !L || typeof L.tileLayer !== "function") {
     updateRadarTimestampLabel(true);
@@ -4488,12 +5473,11 @@ async function loadRadar() {
       attribution: "RainViewer"
     }));
     radarLayer = radarLayers[radarLayers.length - 1];
-    const slider = document.getElementById("radarSlider");
-    if (slider) slider.max = String(radarFrames.length - 1);
+    rebuildTimeline(false);
     updateRadarAvailability();
-    showRadarFrame(radarFrames.length - 1);
+    showTimelineFrame(timelineNowIdx);
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (radarVisible && !isFutureSelection() && !reduceMotion) playRadarAnimation();
+    if (radarVisible && !reduceMotion) playRadarAnimation();
     updateRadarTimestampLabel(false);
   } catch (e) {
     updateRadarTimestampLabel(true);
@@ -4526,39 +5510,30 @@ function createWindArrowMarker(endLat, endLon, flowDeg, color) {
 }
 
 function updateMapWindIndicator(h) {
-  const hudText = document.getElementById("mapWindHudText");
-  const arrowWrap = document.getElementById("mapWindArrowWrap");
   if (!h) return;
   const dirLabel = degToCompass(h.wDir);
   const ktRound = Math.round(h.wind);
   const gustKtRound = Math.round(h.gust ?? h.wind);
-  const flowDirLabel = degToCompass((h.wDir + 180) % 360);
-  const waveStr = (typeof h.wave === "number" ? h.wave : 0).toFixed(2);
+  const waveStr = (typeof h.wave === "number" ? h.wave : 0).toFixed(2).replace(".", currentLang === "en" ? "." : ",");
   const waveDirLabel = degToCompass(h.waveDir ?? 180);
-  const currStr = (typeof h.curr === "number" ? h.curr : 0).toFixed(2);
+  const currStr = (typeof h.curr === "number" ? h.curr : 0).toFixed(2).replace(".", currentLang === "en" ? "." : ",");
   const currDirLabel = degToCompass(h.currDir ?? 90);
-  if (hudText) {
-    const windHourLabel = h.time ? parseRomeIso(h.time).hhStr : "";
-    if (currentLang === "en") {
-      hudText.innerHTML = `<div>Wind: ${getLocalWindName(h.wDir, "en")} from ${dirLabel} (${Math.round(h.wDir)}°) • ${ktRound} kt, gusts ${gustKtRound} kt</div>` +
-        `<div style="font-size:0.67rem;font-weight:700;color:#bae6fd;margin-top:1px;">Arrow towards ${flowDirLabel}${windHourLabel ? ` • forecast ${windHourLabel}` : ""}</div>` +
-        `<div style="font-size:0.67rem;font-weight:700;color:#bae6fd;margin-top:1px;">🌊 Wave ${waveStr} m from ${waveDirLabel} • 🧭 Drift ${currStr} kt towards ${currDirLabel}</div>`;
-    } else {
-      hudText.innerHTML = `<div>Vento: ${getLocalWindName(h.wDir, "it")} da ${dirLabel} (${Math.round(h.wDir)}°) • ${ktRound} kt, raffiche ${gustKtRound} kt</div>` +
-        `<div style="font-size:0.67rem;font-weight:700;color:#bae6fd;margin-top:1px;">Freccia verso ${flowDirLabel}${windHourLabel ? ` • previsione ore ${windHourLabel}` : ""}</div>` +
-        `<div style="font-size:0.67rem;font-weight:700;color:#bae6fd;margin-top:1px;">🌊 Onda ${waveStr} m da ${waveDirLabel} • 🧭 Scarroccio ${currStr} kt verso ${currDirLabel}</div>`;
-    }
-  }
+  const windHourLabel = h.time ? parseRomeIso(h.time).hhStr : "";
+  const line1 = document.getElementById("mapWindHudLine1");
+  const line2 = document.getElementById("mapWindHudLine2");
+  const details = document.getElementById("mapWindHudDetails");
+  if (line1) line1.innerHTML = `${getLocalWindName(h.wDir, currentLang)} ${dirLabel} · ${formatSpeedKt(h.wind, 0, currentLang, true)}`;
+  if (line2) line2.innerHTML = currentLang === "en"
+    ? `gusts ${formatSpeedKt(h.gust ?? h.wind, 0, "en", true)}${windHourLabel ? ` · ${windHourLabel}` : ""}`
+    : `raff. ${formatSpeedKt(h.gust ?? h.wind, 0, "it", true)}${windHourLabel ? ` · ${windHourLabel}` : ""}`;
+  if (details) details.innerHTML = currentLang === "en"
+    ? `Wave ${waveStr} m from ${waveDirLabel} • Drift ${formatSpeedKt(h.curr ?? 0, 2, "en", true)} towards ${currDirLabel}`
+    : `Onda ${waveStr} m da ${waveDirLabel} • Scarroccio ${formatSpeedKt(h.curr ?? 0, 2, "it", true)} verso ${currDirLabel}`;
+  const hud = document.getElementById("mapWindHud");
+  if (hud) hud.setAttribute("aria-label", currentLang === "en"
+    ? `${line1 ? line1.textContent : "Wind"}, ${line2 ? line2.textContent : ""}. Tap for wave and drift`
+    : `${line1 ? line1.textContent : "Vento"}, ${line2 ? line2.textContent : ""}. Tocca per onda e scarroccio`);
   const windColor = h.wind < 11 ? "#4ade80" : (h.wind < 17 ? "#facc15" : (h.wind < 22 ? "#fb923c" : "#f87171"));
-  if (arrowWrap) {
-    // La freccia indica la direzione verso cui spira il vento (flusso);
-    // dimensione e colore codificano l'intensità.
-    const arrowScale = Math.min(1.9, Math.max(1, 0.9 + h.wind / 18));
-    arrowWrap.style.transform = `rotate(${(h.wDir + 180) % 360}deg) scale(${arrowScale.toFixed(2)})`;
-    const arrowPath = document.getElementById("mapWindArrowPath");
-    if (arrowPath) arrowPath.setAttribute("fill", windColor);
-  }
-
   if (map && currentSpot) {
     if (windVectorLine) {
       map.removeLayer(windVectorLine);
@@ -4570,13 +5545,13 @@ function updateMapWindIndicator(h) {
     }
     const flowDegNum = (h.wDir + 180) % 360;
     const flowRad = flowDegNum * (Math.PI / 180);
-    const distDeg = Math.min(0.045, Math.max(0.014, (h.wind / 25) * 0.04));
+    const distDeg = Math.min(0.032, Math.max(0.011, (h.wind / 25) * 0.032));
     const endLat = currentSpot.lat + distDeg * Math.cos(flowRad);
     const endLon = currentSpot.lon + (distDeg * Math.sin(flowRad)) / Math.cos(currentSpot.lat * Math.PI / 180);
 
     windVectorLine = L.polyline([[currentSpot.lat, currentSpot.lon], [endLat, endLon]], {
       color: windColor,
-      weight: h.wind < 11 ? 3.5 : (h.wind < 17 ? 5 : 7),
+      weight: h.wind < 11 ? 3 : (h.wind < 17 ? 4 : 5.5),
       opacity: 0.92,
       dashArray: "5 4"
     }).addTo(map);
@@ -4593,6 +5568,7 @@ function updateMapLocation(lat, lon, label) {
     toggleAmpZone(true);
   }
   highlightActivePin(currentSpot.id);
+  updateCenterSpotButton();
   if (hourlyData && hourlyData[selectedHourIdx]) {
     updateMapWindIndicator(hourlyData[selectedHourIdx]);
   }
@@ -4600,21 +5576,19 @@ function updateMapLocation(lat, lon, label) {
 
 function toggleSeamark() {
   seamarkVisible = !seamarkVisible;
-  document.getElementById("btnSeaMark").classList.toggle("active", seamarkVisible);
+  syncMapOptionSwitches();
   if (!map || !seamarkLayer) return;
   if (seamarkVisible) seamarkLayer.addTo(map); else map.removeLayer(seamarkLayer);
 }
 
 function toggleRadar() {
-  if (isFutureSelection()) { updateRadarAvailability(); return; }
   radarVisible = !radarVisible;
-  document.getElementById("btnRadar").classList.toggle("active", radarVisible);
   if (!radarVisible) {
     stopRadarAnimation();
-    if (map) radarLayers.forEach(layer => { if (layer && map.hasLayer(layer)) map.removeLayer(layer); });
+    radarLayers.forEach(layer => { if (layer && typeof layer.setOpacity === "function") layer.setOpacity(0); });
+    if (simulationLayerGroup) simulationLayerGroup.clearLayers();
   } else if (map && radarLayers.length) {
     radarLayers.forEach(layer => { if (layer && !map.hasLayer(layer)) layer.addTo(map); });
-    showRadarFrame(radarFrameIdx);
     if (!isFiniteNumber(radarLastAttemptEpoch) || Date.now() - radarLastAttemptEpoch >= RADAR_REFRESH_MS) loadRadar();
   } else if (radarVisible) {
     loadRadar();
@@ -4677,8 +5651,7 @@ function initAmpCapoCarbonaraLayer() {
 
 function toggleAmpZone(forceState) {
   ampVisible = (typeof forceState === "boolean") ? forceState : !ampVisible;
-  const btn = document.getElementById("btnAmpLayer");
-  if (btn) btn.classList.toggle("active", ampVisible);
+  syncMapOptionSwitches();
   if (!map || !ampPolygonLayer) return;
   if (ampVisible) {
     if (!map.hasLayer(ampPolygonLayer)) ampPolygonLayer.addTo(map);
@@ -4861,7 +5834,7 @@ function renderFishActivityModule() {
   const legMedEl = document.getElementById("txtFishLegMed");
   const legLowEl = document.getElementById("txtFishLegLow");
 
-  if (titleEl) titleEl.textContent = isEn ? "BEST TIMES & FISH ACTIVITY" : "ORARI MIGLIORI & ATTIVITÀ PESCI";
+  if (titleEl) titleEl.textContent = isEn ? "BEST TIMES & FISH ACTIVITY • SEA DREAM SARDINIA" : "ORARI MIGLIORI & ATTIVITÀ PESCI • SEA DREAM SARDINIA";
   if (subEl) subEl.textContent = isEn ? "24h Curve (tap a bar to select the hour)" : "Curva 24h (tocca una barra per selezionare l'ora)";
   if (badgeEl) {
     const fullDtUpper = formatFullDateLabel(curH.time, currentLang).toUpperCase();
@@ -5006,8 +5979,8 @@ function renderFishActivityModule() {
   if (sumEl && curSlot) {
     const currStr = curH.curr.toFixed(2);
     sumEl.innerHTML = isEn
-      ? `<strong>Selected hour (${curParsed.hhStr}):</strong> Activity index <strong>${curSlot.pct}%</strong> (Current ${currStr} kt) &bull; Current: <strong>${currStr} kt</strong>.`
-      : `<strong>Ora selezionata (${curParsed.hhStr}):</strong> Indice attività <strong>${curSlot.pct}%</strong> (Corrente ${currStr} kt) &bull; Corrente: <strong>${currStr} kt</strong>.`;
+      ? `<strong>Selected hour (${curParsed.hhStr}):</strong> Activity index <strong>${curSlot.pct}%</strong> (Current ${formatSpeedKt(curH.curr, 2, "en", true)}) &bull; Current: <strong>${formatSpeedKt(curH.curr, 2, "en", true)}</strong>.`
+      : `<strong>Ora selezionata (${curParsed.hhStr}):</strong> Indice attività <strong>${curSlot.pct}%</strong> (Corrente ${formatSpeedKt(curH.curr, 2, "it", true)}) &bull; Corrente: <strong>${formatSpeedKt(curH.curr, 2, "it", true)}</strong>.`;
   }
 }
 
@@ -5062,7 +6035,8 @@ function updateBestWindowBanner() {
   hourlyData.forEach((h, idx) => {
     const { year, month, day, hour, minute } = parseRomeIso(h.time);
     const isDay = isDaylightRome(year, month, day, hour, minute);
-    if (activity === "excursion" && !isDay) return; // Dopo il tramonto niente consigli per normali escursioni; Family Fishing, pesca da terra e servizi a mare restano ammessi
+    const schedule = getActivitySchedule(activity, h);
+    if (schedule.status !== "allowed") return; // Solo orari operativi plausibili; pesca da terra solo consultazione meteo
     const statusCol = getHourStatusColor(h, activity);
     let score = statusCol === "#10b981" ? 100 : (statusCol === "#f59e0b" ? 40 : -50);
     if (activity === "shore_fishing") {
@@ -5091,13 +6065,13 @@ function updateBestWindowBanner() {
   const bestLevel = getHourAssessment(bestH, activity).level;
   if (currentLang === "en") {
     txt.innerHTML = bestLevel === "danger"
-      ? `⚠️ <strong>Least unfavourable hour:</strong> ${dayWordEn} ${hhStr} (Wind ${Math.round(bestH.wind)} kt, Wave ${bestH.wave.toFixed(2)} m) — still not recommended`
-      : `✨ <strong>Best window:</strong> ${dayWordEn} ${hhStr} (Wind ${Math.round(bestH.wind)} kt, Wave ${bestH.wave.toFixed(2)} m)`;
+      ? `⚠️ <strong>${activity === "shore_fishing" ? "Weather information" : "Sea Dream Sardinia advice"} — least unfavourable hour:</strong> ${dayWordEn} ${hhStr} (Wind ${formatSpeedKt(bestH.wind, 0, "en", true)}, Wave ${bestH.wave.toFixed(2)} m) — still not recommended`
+      : `✨ <strong>${activity === "shore_fishing" ? "Weather information" : "Sea Dream Sardinia advice"} — best window:</strong> ${dayWordEn} ${hhStr} (Wind ${formatSpeedKt(bestH.wind, 0, "en", true)}, Wave ${bestH.wave.toFixed(2)} m)`;
     btn.textContent = "Go →";
   } else {
     txt.innerHTML = bestLevel === "danger"
-      ? `⚠️ <strong>Ora meno sfavorevole:</strong> ${dayWordIt} ${hhStr} (Vento ${Math.round(bestH.wind)} kt, Onda ${bestH.wave.toFixed(2)} m) — resta sconsigliata`
-      : `✨ <strong>Ora migliore:</strong> ${dayWordIt} ${hhStr} (Vento ${Math.round(bestH.wind)} kt, Onda ${bestH.wave.toFixed(2)} m)`;
+      ? `⚠️ <strong>${activity === "shore_fishing" ? "Informazione meteo" : "Consiglio Sea Dream Sardinia"} — ora meno sfavorevole:</strong> ${dayWordIt} ${hhStr} (Vento ${formatSpeedKt(bestH.wind, 0, "it", true)}, Onda ${bestH.wave.toFixed(2)} m) — resta sconsigliata`
+      : `✨ <strong>${activity === "shore_fishing" ? "Informazione meteo" : "Consiglio Sea Dream Sardinia"} — ora migliore:</strong> ${dayWordIt} ${hhStr} (Vento ${formatSpeedKt(bestH.wind, 0, "it", true)}, Onda ${bestH.wave.toFixed(2)} m)`;
     btn.textContent = "Vai →";
   }
   bar.style.display = "flex";
@@ -5120,12 +6094,14 @@ function shareCurrentBulletin() {
   const titleText = document.getElementById("verdictTitle").textContent;
   const shareUrl = window.location.href.startsWith("http") ? window.location.href : "https://www.seadreamsardinia.it";
   const spotLabel = isEn ? currentSpot.name.replace(/^\d+\.\s*/, "") : currentSpot.name;
+  const shareActivityEl = document.getElementById("activitySelect");
+  const shareActivity = shareActivityEl ? shareActivityEl.value : "excursion";
   const msg = isEn
     ? `⚓ Sea Dream Sardinia Meteo
 📍 ${spotLabel}
 🕒 ${dayWord} ${hhStr}
-${titleText}
-💨 Wind: ${h.wind.toFixed(1)} kt (${windKmh} km/h) from ${degToCompass(h.wDir)}
+💡 ${shareActivity === "shore_fishing" ? "General weather information (shore fishing is not a Sea Dream Sardinia activity)" : "Sea Dream Sardinia advice"}: ${titleText}
+💨 Wind: ${formatSpeedKt(h.wind, 1, "en")} from ${degToCompass(h.wDir)}
 🌊 Wave: ${h.wave.toFixed(2)} m
 🌐 Website: seadreamsardinia.it
 📞 Phone: +393925776397
@@ -5133,17 +6109,16 @@ ${titleText}
     : `⚓ Sea Dream Sardinia Meteo
 📍 ${spotLabel}
 🕒 ${dayWord} ${hhStr}
-${titleText}
-💨 Vento: ${h.wind.toFixed(1)} kt (${windKmh} km/h) da ${degToCompass(h.wDir)}
+💡 ${shareActivity === "shore_fishing" ? "Informazioni meteo generali (la pesca da terra non è attività Sea Dream Sardinia)" : "Consiglio Sea Dream Sardinia"}: ${titleText}
+💨 Vento: ${formatSpeedKt(h.wind, 1, "it")} da ${degToCompass(h.wDir)}
 🌊 Onda: ${h.wave.toFixed(2)} m
 🌐 Sito web: seadreamsardinia.it
 📞 Telefono: +393925776397
 🔗 ${shareUrl}`;
 
-  const shareQualityNote = hasCriticalDataIssue(h)
-    ? (isEn ? "\n⚠️ Incomplete critical data: verdict capped at caution." : "\n⚠️ Dati critici incompleti: verdetto limitato a cautela.")
-    : "";
-  const msgWithQuality = msg + shareQualityNote;
+  const shareAssessment = getHourAssessment(h, shareActivityEl ? shareActivityEl.value : "excursion");
+  const shareReasonText = formatAssessmentReasons(shareAssessment, currentLang);
+  const msgWithQuality = shareReasonText ? `${msg}\n⚠️ ${shareReasonText}` : msg;
 
   if (navigator.share) {
     navigator.share({
@@ -5245,6 +6220,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (mapFallback) mapFallback.style.display = "flex";
     updateRadarTimestampLabel(true);
   }
+  updateMapV140Labels();
   moonLiveTimer = setInterval(() => {
     if (selectedHourIdx === 0) updateMoonDisplay();
   }, 60000);
@@ -5305,8 +6281,8 @@ function updateLightningAlert(h) {
     if (banner) banner.classList.add("visible");
     if (txt) {
       txt.innerHTML = isEn
-        ? `<strong>THUNDERSTORM &amp; LIGHTNING WARNING</strong>Thunderstorm forecast (WMO ${wc}). <strong>Carbon fishing rods conduct electricity:</strong> lower and stow them immediately, avoid open beaches/exposed rocks, and head to shelter.`
-        : `<strong>ALLERTA TEMPORALE &amp; FULMINI</strong>Temporale previsto (codice WMO ${wc}). <strong>Le canne in carbonio conducono elettricità:</strong> abbassarle e riporle subito, allontanarsi da spiagge aperte o scogliere esposte e rientrare in sicurezza.`;
+        ? `<strong>THUNDERSTORM &amp; LIGHTNING WARNING</strong>Thunderstorm forecast (WMO ${wc}). <strong>Carbon fishing rods conduct electricity.</strong> <strong>Sea Dream Sardinia safety advice:</strong> lower and stow them immediately, avoid open beaches/exposed rocks, and head to shelter.`
+        : `<strong>ALLERTA TEMPORALE &amp; FULMINI</strong>Temporale previsto (codice WMO ${wc}). <strong>Le canne in carbonio conducono elettricità.</strong> <strong>Consiglio di sicurezza Sea Dream Sardinia:</strong> abbassarle e riporle subito, allontanarsi da spiagge aperte o scogliere esposte e rientrare in sicurezza.`;
     }
     setStrip("alert", isEn
       ? `⚡ THUNDERSTORM ALERT (WMO ${wc}${cape !== null ? ` • CAPE ${Math.round(cape)} J/kg` : ""})`
@@ -5315,8 +6291,8 @@ function updateLightningAlert(h) {
     if (banner) banner.classList.add("visible");
     if (txt) {
       txt.innerHTML = isEn
-        ? `<strong>POSSIBLE THUNDERSTORM INSTABILITY</strong>High convective energy (CAPE ${Math.round(cape)} J/kg), without a thunderstorm code for this hour. Conditions are downgraded to caution: monitor the sky and official warnings, and keep carbon rods lowered if thunder develops.`
-        : `<strong>POSSIBILE INSTABILITÀ TEMPORALESCA</strong>Energia convettiva elevata (CAPE ${Math.round(cape)} J/kg), senza codice temporale per quest'ora. Le condizioni sono declassate a cautela: monitorare cielo e avvisi ufficiali e abbassare le canne in carbonio se si sviluppa un temporale.`;
+        ? `<strong>POSSIBLE THUNDERSTORM INSTABILITY</strong>High convective energy (CAPE ${Math.round(cape)} J/kg), without a thunderstorm code for this hour. Conditions are downgraded to caution. <strong>Sea Dream Sardinia safety advice:</strong> monitor the sky and official warnings, and keep carbon rods lowered if thunder develops.`
+        : `<strong>POSSIBILE INSTABILITÀ TEMPORALESCA</strong>Energia convettiva elevata (CAPE ${Math.round(cape)} J/kg), senza codice temporale per quest'ora. Le condizioni sono declassate a cautela. <strong>Consiglio di sicurezza Sea Dream Sardinia:</strong> monitorare cielo e avvisi ufficiali e abbassare le canne in carbonio se si sviluppa un temporale.`;
     }
     setStrip("warn", isEn
       ? `⚡ Possible instability (CAPE ${Math.round(cape)} J/kg) — caution`
@@ -5349,7 +6325,7 @@ function updateCompassDisplay(headingDeg) {
   const dirEl = document.getElementById("compassWindDir");
 
   if (nameEl) nameEl.textContent = getLocalWindName(wDir, currentLang);
-  if (speedEl) speedEl.textContent = `${windKt.toFixed(1)} kt (${windKmh} km/h)`;
+  if (speedEl) speedEl.innerHTML = formatSpeedKt(windKt, 1, currentLang, true);
   if (dirEl) dirEl.textContent = `${degToCompass(wDir)} • ${Math.round(wDir)}°`;
   if (ring) {
     const relDeg = (wDir - headingDeg + 360) % 360;
@@ -5358,7 +6334,7 @@ function updateCompassDisplay(headingDeg) {
 }
 
 function handleDeviceOrientation(e) {
-  if (!compassActive) return;
+  if (!compassActive && !mapCompassActive) return;
   let heading = null;
   if (typeof e.webkitCompassHeading === "number" && !isNaN(e.webkitCompassHeading)) {
     heading = e.webkitCompassHeading;
@@ -5367,7 +6343,8 @@ function handleDeviceOrientation(e) {
   }
   if (heading !== null) {
     lastHeadingDeg = heading;
-    updateCompassDisplay(heading);
+    if (mapCompassActive) updateMapCompassHeading(heading);
+    if (compassActive) updateCompassDisplay(heading);
     const st = document.getElementById("compassSensorStatus");
     if (st) st.textContent = (currentLang === "en" ? `Heading: ${Math.round(heading)}° • Live` : `Direzione telefono: ${Math.round(heading)}° • Live`);
   }
@@ -5414,8 +6391,11 @@ function openWindCompass() {
 
 function closeWindCompass() {
   compassActive = false;
-  window.removeEventListener("deviceorientation", handleDeviceOrientation, true);
-  window.removeEventListener("deviceorientationabsolute", handleDeviceOrientation, true);
+  if (!mapCompassActive) {
+    window.removeEventListener("deviceorientation", handleDeviceOrientation, true);
+    window.removeEventListener("deviceorientationabsolute", handleDeviceOrientation, true);
+    mapCompassListenerAdded = false;
+  }
   const modal = document.getElementById("compassModalBackdrop");
   if (modal) modal.classList.remove("open");
 }
