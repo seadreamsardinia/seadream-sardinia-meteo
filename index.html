@@ -1483,7 +1483,7 @@
     body.light-theme .radar-future-notice { color:#92400e; background:#fef3c7; }
     .map-wind-arrow { display:inline-flex; align-items:center; justify-content:center; transition:transform .4s ease; }
 
-    /* === v1.4.0: mappa compatta, bussola e timeline radar/simulazione === */
+    /* === v1.4.1: mappa compatta, bussola, radar +60 minuti e distanza celle === */
     .map-title-row { text-transform:none; letter-spacing:.2px; display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
     .map-title-points { font-size:.72rem; font-weight:800; color:var(--text-muted); white-space:nowrap; }
     .map-controls { position:relative; z-index:1200; flex-wrap:nowrap; }
@@ -1554,7 +1554,14 @@
     #map .leaflet-control-zoom { margin-left:9px; margin-bottom:34px; border:0; box-shadow:0 2px 10px rgba(0,0,0,.28); }
     #map .leaflet-control-zoom a { width:36px; height:36px; line-height:36px; }
     #map .leaflet-control-attribution { font-size:.58rem; }
-    .radar-kind-badge.simulation { background:#14532d; color:#bbf7d0; border:1px dashed #4ade80; }
+    .radar-kind-badge.forecast { background:#713f12; color:#fde68a; border:1px dashed #f59e0b; }
+    .storm-cell-panel { margin-top:8px; padding:10px 11px; border:1px solid rgba(248,113,113,.55); border-radius:12px; background:rgba(69,10,10,.42); color:#fee2e2; font-size:.84rem; line-height:1.45; }
+    body.light-theme .storm-cell-panel { background:#fff7ed; border-color:#fdba74; color:#7c2d12; }
+    .storm-cell-panel strong { display:block; font-size:.92rem; margin-bottom:3px; }
+    .storm-cell-row { margin-top:5px; }
+    .storm-cell-note { margin-top:7px; font-size:.72rem; opacity:.86; }
+    .storm-distance-label { background:rgba(2,6,23,.92); color:#fff; border:1px solid rgba(255,255,255,.8); border-radius:999px; padding:3px 7px; font-size:.72rem; font-weight:900; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.35); }
+    .storm-cell-label { background:#7f1d1d; color:#fff; border:1px solid rgba(255,255,255,.85); border-radius:999px; padding:3px 7px; font-size:.7rem; font-weight:900; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.35); }
     .radar-kind-badge.now { background:#713f12; color:#fde68a; }
     .radar-back-now { display:none; }
     .radar-back-now.visible { display:inline-block; }
@@ -1837,7 +1844,7 @@
       <button type="button" class="btn-layer active" id="btnRadar" onclick="toggleRadar()" aria-pressed="true">🌧️ Radar</button>
       <button type="button" class="btn-layer" id="btnMapOptions" onclick="toggleMapOptions(event)" aria-haspopup="true" aria-expanded="false" aria-controls="mapOptionsMenu">⚙️ Opzioni mappa</button>
       <div id="mapOptionsMenu" class="map-options-menu" role="menu" aria-label="Opzioni mappa">
-        <button type="button" class="map-option-row" id="btnRadarOption" role="switch" aria-checked="true" onclick="toggleRadar()"><span id="txtOptRadar">Radar e simulazione</span><span class="map-switch" aria-hidden="true"></span></button>
+        <button type="button" class="map-option-row" id="btnRadarOption" role="switch" aria-checked="true" onclick="toggleRadar()"><span id="txtOptRadar">Radar e previsione 1 ora</span><span class="map-switch" aria-hidden="true"></span></button>
         <button type="button" class="map-option-row" id="btnSeaMark" role="switch" aria-checked="false" onclick="toggleSeamark()"><span id="txtOptSeaMark">Carte nautiche</span><span class="map-switch" aria-hidden="true"></span></button>
         <button type="button" class="map-option-row" id="btnAmpLayer" role="switch" aria-checked="true" onclick="toggleAmpZone()"><span id="txtOptAmp">AMP Villasimius</span><span class="map-switch" aria-hidden="true"></span></button>
         <button type="button" class="map-option-row" id="btnSpotLayer" role="switch" aria-checked="true" onclick="toggleSpotLayer()"><span id="txtOptSpots">30 punti meteo</span><span class="map-switch" aria-hidden="true"></span></button>
@@ -1870,7 +1877,8 @@
       <div id="mapFallback" class="cdn-fallback map-fallback" role="status">Mappa non disponibile: la libreria cartografica non si è caricata. Il bollettino resta consultabile dai selettori.</div>
     </div>
     <div id="radarTimestamp" class="radar-timestamp" role="status" aria-live="polite">Radar pioggia: in attesa del frame più recente.</div>
-    <div id="radarControls" class="radar-controls" aria-label="Controlli timeline radar e simulazione">
+    <div id="stormCellPanel" class="storm-cell-panel" role="status" aria-live="polite"><strong>Celle di pioggia intensa adesso</strong>Verifica in corso dal radar…</div>
+    <div id="radarControls" class="radar-controls" aria-label="Controlli timeline radar e previsione pioggia a 60 minuti">
       <div class="radar-controls-row">
         <button type="button" id="radarPlayBtn" class="radar-control-btn" onclick="toggleRadarAnimation()" disabled>▶ Avvia</button>
         <span id="radarFrameLabel" class="radar-frame-label">Caricamento timeline…</span>
@@ -1878,11 +1886,11 @@
         <button type="button" id="radarBackNowBtn" class="radar-control-btn radar-back-now" onclick="backToTimelineNow()">Torna ad adesso</button>
         <button type="button" id="radarSpeedBtn" class="radar-control-btn" onclick="cycleRadarSpeed()">Velocità 1×</button>
       </div>
-      <input id="radarSlider" type="range" min="0" max="0" step="1" value="0" aria-label="Scegli il momento: radar osservato, adesso o simulazione statistica" oninput="onRadarSliderInput(this.value)" disabled>
-      <div class="radar-timeline-scale" aria-hidden="true"><span id="txtTimelinePast">−2 h osservato</span><span class="now-mark" id="txtTimelineNow">ADESSO</span><span id="txtTimelineFuture">+6 h simulazione</span></div>
+      <input id="radarSlider" type="range" min="0" max="0" step="1" value="0" aria-label="Scegli il momento: radar osservato, adesso o previsione pioggia fino a 60 minuti" oninput="onRadarSliderInput(this.value)" disabled>
+      <div class="radar-timeline-scale" aria-hidden="true"><span id="txtTimelinePast">−2 h osservato</span><span class="now-mark" id="txtTimelineNow">ADESSO</span><span id="txtTimelineFuture">+60 min previsione</span></div>
       <div class="rain-legend" id="rainLegend">
         <span id="txtRainWeak">debole</span><span class="rain-legend-bar" aria-hidden="true"></span><span id="txtRainModerate">moderata</span><span id="txtRainStrong">forte</span>
-        <span class="rain-legend-note" id="txtRainLegendNote">Nella simulazione l'area si allarga e la probabilità diminuisce con l'orario.</span>
+        <span class="rain-legend-note" id="txtRainLegendNote">Dopo ADESSO: previsione radar breve fino a +60 minuti, non pioggia già osservata.</span>
       </div>
       <div id="radarFutureNotice" class="radar-future-notice" role="status"></div>
     </div>
@@ -2011,7 +2019,7 @@
     <div style="font-weight:700;color:#ffffff;">
       <a href="https://www.seadreamsardinia.it" target="_blank" rel="noopener noreferrer" style="color:#4ce6ff;text-decoration:none;">Sea Dream Sardinia</a> • P.I. 04227640929
     </div>
-    <div style="margin-top:4px;color:#a6c6e3;">Meteo Reale Open-Meteo &amp; Cartografia OSM / OpenSeaMap • © 2026 Sea Dream Sardinia • v1.4.0 – Tutti i diritti riservati.</div>
+    <div style="margin-top:4px;color:#a6c6e3;">Meteo Reale Open-Meteo &amp; Cartografia OSM / OpenSeaMap • © 2026 Sea Dream Sardinia • v1.4.1 – Tutti i diritti riservati.</div>
   </div>
 
   <div id="txtLegalFooter" class="footer" style="line-height:1.55;">
@@ -2254,15 +2262,21 @@ function updateForecastFreshnessBadge() {
   badge.style.color = lastForecastSource === "cache" ? (currentTheme === "light" ? "#92400e" : "#fde68a") : (currentTheme === "light" ? "#047857" : "#86f7ca");
 }
 
-// === v1.4.0: timeline radar osservato + simulazione statistica ===
+// === v1.4.1: timeline radar osservato + previsione 60 minuti + distanza celle ===
 let timelineItems = [];
 let timelineIdx = 0;
 let timelineNowIdx = 0;
-let simulationLayerGroup = null;
+let stormLayerGroup = null;
 let spotsVisible = true;
 let mapCompassActive = false;
 let mapCompassListenerAdded = false;
 let mapHudExpanded = false;
+let radarSource = null; // "librewxr" | "rainviewer"
+let stormCells = [];
+let stormCellsState = "loading"; // loading | ready | unavailable | stale
+let stormCellsGeneratedAt = null;
+let stormCellsSpotId = null;
+let stormCellsRequestSeq = 0;
 
 function timelineAnchorEpoch() {
   const past = radarFrames.filter(f => f.kind === "past");
@@ -2271,7 +2285,7 @@ function timelineAnchorEpoch() {
 }
 function timelineItemKey(item) {
   if (!item) return "";
-  return item.type + ":" + (item.type === "simulation" ? item.offsetMin : item.epoch);
+  return item.type + ":" + item.epoch;
 }
 function rebuildTimeline(preserveSelection) {
   const previousKey = preserveSelection && timelineItems[timelineIdx] ? timelineItemKey(timelineItems[timelineIdx]) : "";
@@ -2282,17 +2296,12 @@ function rebuildTimeline(preserveSelection) {
   });
   timelineNowIdx = items.length;
   items.push({ type: "now", epoch: anchor, radarIndex: items.length ? items[items.length - 1].radarIndex : null });
-  let firstSimulationOffset = 30;
   radarFrames.forEach((frame, radarIndex) => {
-    if (frame.kind === "nowcast") {
-      const epoch = frame.time * 1000;
+    const epoch = frame.time * 1000;
+    if (frame.kind === "nowcast" && epoch > anchor && epoch <= anchor + 65 * 60000) {
       items.push({ type: "nowcast", epoch, radarIndex });
-      firstSimulationOffset = Math.max(firstSimulationOffset, Math.ceil((epoch - anchor) / 1800000) * 30);
     }
   });
-  for (let offset = firstSimulationOffset; offset <= 360; offset += 30) {
-    items.push({ type: "simulation", epoch: anchor + offset * 60000, offsetMin: offset, radarIndex: null });
-  }
   timelineItems = items;
   const preservedIdx = previousKey ? timelineItems.findIndex(item => timelineItemKey(item) === previousKey) : -1;
   timelineIdx = preservedIdx >= 0 ? preservedIdx : timelineNowIdx;
@@ -2303,90 +2312,270 @@ function rebuildTimeline(preserveSelection) {
   }
   return timelineItems;
 }
-function simulationHourAtOffset(offsetMin) {
-  if (!hourlyData.length) return null;
-  const pos = Math.max(0, Math.min(hourlyData.length - 1, offsetMin / 60));
-  const lo = Math.floor(pos), hi = Math.min(hourlyData.length - 1, lo + 1), t = pos - lo;
-  const a = hourlyData[lo], b = hourlyData[hi];
-  const mix = (x, y) => (isFiniteNumber(x) && isFiniteNumber(y)) ? x + (y - x) * t : null;
-  const missing = h => !h || !h.quality || !Array.isArray(h.quality.estimated) ||
-    h.quality.estimated.includes("rainProbability") || h.quality.estimated.includes("rainMm");
+function hasRadarNowcast() {
+  return timelineItems.some(item => item.type === "nowcast");
+}
+function compass16Label(deg, lang) {
+  const it = ["nord","nord-nord-est","nord-est","est-nord-est","est","est-sud-est","sud-est","sud-sud-est","sud","sud-sud-ovest","sud-ovest","ovest-sud-ovest","ovest","ovest-nord-ovest","nord-ovest","nord-nord-ovest"];
+  const en = ["north","north-northeast","northeast","east-northeast","east","east-southeast","southeast","south-southeast","south","south-southwest","southwest","west-southwest","west","west-northwest","northwest","north-northwest"];
+  const abbrIt = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"];
+  const abbrEn = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+  const idx = Math.floor((((deg % 360) + 360) % 360) / 22.5 + 0.5) % 16;
+  return lang === "en" ? `${en[idx]} (${abbrEn[idx]})` : `${it[idx]} (${abbrIt[idx]})`;
+}
+function escapeHtmlText(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+}
+// STORM_CELL_MATH_START
+function analyzeStormCell(raw, spot) {
+  if (!raw || !spot || !isFiniteNumber(raw.lat) || !isFiniteNumber(raw.lon)) return null;
+  const lat1 = spot.lat * Math.PI / 180;
+  const lat2 = raw.lat * Math.PI / 180;
+  const dLat = (raw.lat - spot.lat) * Math.PI / 180;
+  const dLon = (raw.lon - spot.lon) * Math.PI / 180;
+  const hav = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+  const centerKm = 6371 * 2 * Math.atan2(Math.sqrt(hav), Math.sqrt(Math.max(0, 1 - hav)));
+  const y = Math.sin(dLon) * Math.cos(lat2);
+  const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+  const bearingDeg = ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
+  const areaKm2 = isFiniteNumber(raw.area_km2) && raw.area_km2 > 0 ? raw.area_km2 : null;
+  const radiusKm = areaKm2 ? Math.sqrt(areaKm2 / Math.PI) : 0;
+  const edgeKm = Math.max(0, centerKm - radiusKm);
+  const speedKmh = isFiniteNumber(raw.motion_speed_kmh) && raw.motion_speed_kmh >= 0 ? raw.motion_speed_kmh : null;
+  const headingDeg = isFiniteNumber(raw.motion_heading_deg) ? ((raw.motion_heading_deg % 360) + 360) % 360 : null;
+  let etaMin = null;
+  let closestKm = edgeKm;
+  let closestMin = null;
+  let movingAway = false;
+  if (speedKmh !== null && headingDeg !== null && speedKmh > 0.5) {
+    const eastKm = centerKm * Math.sin(bearingDeg * Math.PI / 180);
+    const northKm = centerKm * Math.cos(bearingDeg * Math.PI / 180);
+    const vx = speedKmh * Math.sin(headingDeg * Math.PI / 180);
+    const vy = speedKmh * Math.cos(headingDeg * Math.PI / 180);
+    const dot = eastKm * vx + northKm * vy;
+    movingAway = dot >= 0;
+    const a = vx * vx + vy * vy;
+    const b = 2 * dot;
+    const c = centerKm * centerKm - radiusKm * radiusKm;
+    if (c <= 0) {
+      etaMin = 0;
+      closestKm = 0;
+      closestMin = 0;
+    } else {
+      const disc = b * b - 4 * a * c;
+      if (disc >= 0) {
+        const t = (-b - Math.sqrt(disc)) / (2 * a);
+        if (t >= 0) etaMin = t * 60;
+      }
+      const tClosest = Math.max(0, -dot / a);
+      closestMin = tClosest * 60;
+      const cx = eastKm + vx * tClosest;
+      const cy = northKm + vy * tClosest;
+      closestKm = Math.max(0, Math.sqrt(cx * cx + cy * cy) - radiusKm);
+    }
+  } else if (edgeKm === 0) {
+    etaMin = 0;
+    closestKm = 0;
+    closestMin = 0;
+  }
   return {
-    rainProb: mix(a.rainProb, b.rainProb),
-    rainMm: mix(a.rainMm, b.rainMm),
-    wind: mix(a.wind, b.wind),
-    wDir: a.wDir,
-    available: !missing(a) && !missing(b)
+    lat: raw.lat,
+    lon: raw.lon,
+    areaKm2,
+    radiusKm,
+    maxDbz: isFiniteNumber(raw.max_dbz) ? raw.max_dbz : null,
+    centerKm,
+    edgeKm,
+    bearingDeg,
+    speedKmh,
+    headingDeg,
+    etaMin,
+    closestKm,
+    closestMin,
+    movingAway
   };
 }
-function computeRainSimulationFrame(offsetMin, spot) {
-  const h = simulationHourAtOffset(offsetMin);
-  if (!h || !h.available || !isFiniteNumber(h.rainProb) || !isFiniteNumber(h.rainMm) || !spot) {
-    return { available: false, intensity: 0, level: "unavailable", blobs: [] };
+// STORM_CELL_MATH_END
+function stormCellEtaText(cell, isEn) {
+  if (!isFiniteNumber(cell.etaMin)) {
+    if (cell.movingAway) return isEn ? "moving away from the selected spot" : "si allontana dal punto selezionato";
+    if (isFiniteNumber(cell.closestMin) && cell.closestMin > 1) {
+      return isEn
+        ? `closest approach about ${Math.round(cell.closestKm)} km in ${Math.round(cell.closestMin)} min`
+        : `passaggio più vicino a circa ${Math.round(cell.closestKm)} km tra ${Math.round(cell.closestMin)} min`;
+    }
+    return isEn ? "not heading for the selected spot" : "non in rotta verso il punto selezionato";
   }
-  const probability = Math.max(0, Math.min(100, h.rainProb));
-  const rainMm = Math.max(0, h.rainMm);
-  const intensity = Math.max(0, Math.min(1, (probability / 100) * 0.68 + Math.min(rainMm / 4, 1) * 0.32));
-  if (probability < 15 && rainMm < 0.1) {
-    return { available: true, intensity, level: "none", probability, rainMm, blobs: [] };
+  if (cell.etaMin <= 1) return isEn ? "already over the selected spot" : "già sul punto selezionato";
+  const low = Math.max(1, Math.round(cell.etaMin * 0.8));
+  const high = Math.max(low + 1, Math.round(cell.etaMin * 1.2));
+  return isEn ? `estimated arrival ${low}–${high} min` : `arrivo stimato ${low}–${high} min`;
+}
+function renderStormCellPanel() {
+  const panel = document.getElementById("stormCellPanel");
+  if (!panel) return;
+  const isEn = currentLang === "en";
+  const spotName = currentSpot ? currentSpot.name.replace(/^\d+[a-z]?\.\s*/i, "") : "";
+  if (!radarVisible) {
+    panel.innerHTML = isEn
+      ? "<strong>Intense rain cells now</strong>Radar is switched off."
+      : "<strong>Celle di pioggia intensa adesso</strong>Il radar è spento.";
+    return;
   }
-  const level = intensity >= 0.72 || rainMm >= 2.5 ? "strong" : (intensity >= 0.42 || rainMm >= 0.8 ? "moderate" : "weak");
-  const hours = offsetMin / 60;
-  const flowDeg = ((h.wDir || 0) + 180) % 360;
-  const flowRad = flowDeg * Math.PI / 180;
-  const steeringKmh = Math.min(28, Math.max(2, (h.wind || 0) * 1.852 * 0.55));
-  const alongKm = Math.max(-34, Math.min(46, (hours - 0.75) * steeringKmh));
-  const uncertainty = 1 + hours * 0.16;
-  const baseRadiusM = (6500 + intensity * 8500) * uncertainty;
-  const fade = Math.max(0.28, 1 - hours * 0.105);
-  const offsets = [
-    { along: 0, side: 0, scale: 1, alpha: 1 },
-    { along: -0.42, side: 0.48, scale: 0.72, alpha: 0.72 },
-    { along: 0.38, side: -0.44, scale: 0.66, alpha: 0.66 }
-  ];
-  const blobs = offsets.map(o => {
-    const along = alongKm + o.along * baseRadiusM / 1000;
-    const side = o.side * baseRadiusM / 1000;
-    const northKm = along * Math.cos(flowRad) - side * Math.sin(flowRad);
-    const eastKm = along * Math.sin(flowRad) + side * Math.cos(flowRad);
-    return {
-      lat: spot.lat + northKm / 111.32,
-      lon: spot.lon + eastKm / (111.32 * Math.cos(spot.lat * Math.PI / 180)),
-      radiusM: baseRadiusM * o.scale,
-      opacity: (0.16 + intensity * 0.34) * fade * o.alpha
-    };
-  });
-  return { available: true, intensity, level, probability, rainMm, blobs };
+  if (stormCellsState === "loading") {
+    panel.innerHTML = isEn
+      ? "<strong>Intense rain cells now</strong>Checking the radar…"
+      : "<strong>Celle di pioggia intensa adesso</strong>Verifica in corso dal radar…";
+    return;
+  }
+  if (stormCellsState === "unavailable" || stormCellsState === "stale") {
+    panel.innerHTML = isEn
+      ? `<strong>Intense rain cells now</strong>Cell distance is unavailable${stormCellsState === "stale" ? " because the latest cell data are too old" : ""}. Use the observed radar and the +60-minute forecast; do not treat missing data as no rain.`
+      : `<strong>Celle di pioggia intensa adesso</strong>Distanza delle celle non disponibile${stormCellsState === "stale" ? " perché i dati più recenti sono troppo vecchi" : ""}. Usa radar osservato e previsione a +60 minuti; l'assenza del dato non significa assenza di pioggia.`;
+    return;
+  }
+  if (!stormCells.length) {
+    panel.innerHTML = isEn
+      ? `<strong>Intense rain cells now</strong>No intense rain cell detected within 120 km of ${escapeHtmlText(spotName)}. New cells can still form quickly: keep watching the radar.`
+      : `<strong>Celle di pioggia intensa adesso</strong>Nessuna cella di pioggia intensa rilevata entro 120 km da ${escapeHtmlText(spotName)}. Nuove celle possono formarsi rapidamente: continua a osservare il radar.`;
+    return;
+  }
+  const rows = stormCells.map((cell, idx) => {
+    const distance = Math.round(cell.edgeKm);
+    const position = compass16Label(cell.bearingDeg, currentLang);
+    const motion = cell.speedKmh !== null && cell.headingDeg !== null
+      ? (isEn
+        ? `towards ${compass16Label(cell.headingDeg, "en")} at ${formatSpeedKt(cell.speedKmh / 1.852, 0, "en")}`
+        : `verso ${compass16Label(cell.headingDeg, "it")} a ${formatSpeedKt(cell.speedKmh / 1.852, 0, "it")}`)
+      : (isEn ? "movement unavailable" : "spostamento non disponibile");
+    return `<div class="storm-cell-row"><strong style="display:inline;font-size:inherit">${isEn ? "Cell" : "Cella"} ${idx + 1}: ${distance} km</strong> ${isEn ? "to the" : "a"} ${position} ${isEn ? "of" : "di"} ${escapeHtmlText(spotName)} · ${motion} · ${stormCellEtaText(cell, isEn)}.</div>`;
+  }).join("");
+  const when = isFiniteNumber(stormCellsGeneratedAt) ? formatEpochRome(stormCellsGeneratedAt, currentLang) : "";
+  panel.innerHTML = `<strong>${isEn ? "Intense rain cells now" : "Celle di pioggia intensa adesso"}${when ? " · " + when : ""}</strong>${rows}<div class="storm-cell-note">${isEn
+    ? "Distance is from the selected spot to the estimated nearest edge of each cell. Radar shows intense rain, not guaranteed lightning. Data: LibreWXR (CC BY 4.0); Italian radar DPC (CC BY-SA 4.0)."
+    : "La distanza è dal punto selezionato al bordo più vicino stimato di ogni cella. Il radar mostra pioggia intensa, non fulmini garantiti. Dati: LibreWXR (CC BY 4.0); radar italiano DPC (CC BY-SA 4.0)."}</div>`;
 }
-function simulationColor(level) {
-  return level === "strong" ? "#ef4444" : (level === "moderate" ? "#facc15" : "#38bdf8");
+function destinationPoint(lat, lon, bearingDeg, distanceKm) {
+  const angular = distanceKm / 6371;
+  const brg = bearingDeg * Math.PI / 180;
+  const lat1 = lat * Math.PI / 180;
+  const lon1 = lon * Math.PI / 180;
+  const lat2 = Math.asin(Math.sin(lat1) * Math.cos(angular) + Math.cos(lat1) * Math.sin(angular) * Math.cos(brg));
+  const lon2 = lon1 + Math.atan2(Math.sin(brg) * Math.sin(angular) * Math.cos(lat1), Math.cos(angular) - Math.sin(lat1) * Math.sin(lat2));
+  return [lat2 * 180 / Math.PI, ((lon2 * 180 / Math.PI + 540) % 360) - 180];
 }
-function renderSimulationFrame(item) {
-  if (!simulationLayerGroup || typeof L === "undefined") return null;
-  simulationLayerGroup.clearLayers();
-  if (!item || item.type !== "simulation" || !radarVisible) return null;
-  const sim = computeRainSimulationFrame(item.offsetMin, currentSpot);
-  const color = simulationColor(sim.level);
-  sim.blobs.forEach(blob => {
-    L.circle([blob.lat, blob.lon], {
-      radius: blob.radiusM,
-      color,
-      weight: 1.6,
-      dashArray: "7 6",
-      opacity: Math.min(0.9, blob.opacity + 0.28),
-      fillColor: color,
-      fillOpacity: blob.opacity,
+function renderStormCellOverlay(item) {
+  if (!stormLayerGroup || typeof L === "undefined") return;
+  stormLayerGroup.clearLayers();
+  if (!radarVisible || !item || item.type !== "now" || stormCellsState !== "ready" || !currentSpot) return;
+  const isEn = currentLang === "en";
+  stormCells.forEach((cell, idx) => {
+    const edge = destinationPoint(cell.lat, cell.lon, (cell.bearingDeg + 180) % 360, Math.min(cell.radiusKm, cell.centerKm));
+    const midpoint = [(currentSpot.lat + edge[0]) / 2, (currentSpot.lon + edge[1]) / 2];
+    if (cell.radiusKm > 0) {
+      L.circle([cell.lat, cell.lon], {
+        radius: cell.radiusKm * 1000,
+        color: "#dc2626",
+        weight: 2,
+        dashArray: "6 5",
+        fillColor: "#dc2626",
+        fillOpacity: 0.05,
+        interactive: false
+      }).addTo(stormLayerGroup);
+    }
+    L.polyline([[currentSpot.lat, currentSpot.lon], edge], {
+      color: "#ffffff",
+      weight: 2.5,
+      dashArray: "6 5",
+      opacity: 0.95,
       interactive: false
-    }).addTo(simulationLayerGroup);
+    }).addTo(stormLayerGroup);
+    L.marker(midpoint, {
+      icon: L.divIcon({ className: "", html: `<div class="storm-distance-label">${Math.round(cell.edgeKm)} km</div>`, iconSize: [58, 24], iconAnchor: [29, 12] }),
+      interactive: false,
+      keyboard: false,
+      zIndexOffset: 700
+    }).addTo(stormLayerGroup);
+    L.marker([cell.lat, cell.lon], {
+      icon: L.divIcon({ className: "", html: `<div class="storm-cell-label">${isEn ? "Cell" : "Cella"} ${idx + 1}</div>`, iconSize: [58, 24], iconAnchor: [29, 30] }),
+      interactive: false,
+      keyboard: false,
+      zIndexOffset: 701
+    }).addTo(stormLayerGroup);
+    if (cell.speedKmh !== null && cell.headingDeg !== null && cell.speedKmh > 0.5) {
+      const arrowEnd = destinationPoint(cell.lat, cell.lon, cell.headingDeg, Math.max(5, Math.min(18, cell.speedKmh * 0.35)));
+      L.polyline([[cell.lat, cell.lon], arrowEnd], {
+        color: "#7f1d1d",
+        weight: 3,
+        opacity: 0.95,
+        interactive: false
+      }).addTo(stormLayerGroup);
+      createWindArrowMarker(arrowEnd[0], arrowEnd[1], cell.headingDeg, "#dc2626").addTo(stormLayerGroup);
+    }
   });
-  return sim;
+}
+async function fetchJsonWithTimeout(url, timeoutMs) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs || 10000);
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+async function loadStormCells() {
+  if (!currentSpot) return;
+  const spotSnapshot = currentSpot;
+  const seq = ++stormCellsRequestSeq;
+  stormCellsSpotId = spotSnapshot.id;
+  if (radarSource !== "librewxr") {
+    stormCells = [];
+    stormCellsState = radarSource ? "unavailable" : "loading";
+    stormCellsGeneratedAt = null;
+    renderStormCellPanel();
+    renderStormCellOverlay(timelineItems[timelineIdx]);
+    return;
+  }
+  stormCellsState = "loading";
+  renderStormCellPanel();
+  try {
+    const url = `https://api.librewxr.net/v2/storm-cells?lat=${encodeURIComponent(spotSnapshot.lat)}&lon=${encodeURIComponent(spotSnapshot.lon)}&radius_km=120&format=json`;
+    const data = await fetchJsonWithTimeout(url, 10000);
+    if (seq !== stormCellsRequestSeq || !currentSpot || currentSpot.id !== spotSnapshot.id) return;
+    const generatedAt = isFiniteNumber(data && data.generated_at) ? data.generated_at * 1000 : null;
+    stormCellsGeneratedAt = generatedAt;
+    if (!data || !Array.isArray(data.cells)) throw new Error("Invalid storm-cell payload");
+    if (generatedAt && Date.now() - generatedAt > 30 * 60 * 1000) {
+      stormCells = [];
+      stormCellsState = "stale";
+    } else {
+      stormCells = data.cells
+        .map(raw => analyzeStormCell(raw, spotSnapshot))
+        .filter(cell => cell && cell.edgeKm <= 120)
+        .sort((a, b) => {
+          const etaA = isFiniteNumber(a.etaMin) ? a.etaMin : 9999;
+          const etaB = isFiniteNumber(b.etaMin) ? b.etaMin : 9999;
+          return etaA - etaB || a.edgeKm - b.edgeKm;
+        })
+        .slice(0, 3);
+      stormCellsState = "ready";
+    }
+  } catch (e) {
+    if (seq !== stormCellsRequestSeq) return;
+    stormCells = [];
+    stormCellsState = "unavailable";
+    stormCellsGeneratedAt = null;
+  }
+  renderStormCellPanel();
+  renderStormCellOverlay(timelineItems[timelineIdx]);
 }
 function timelineBadgeText(item) {
   const isEn = currentLang === "en";
   if (!item) return isEn ? "NOW" : "ADESSO";
   if (item.type === "observed") return isEn ? "observed" : "osservato";
-  if (item.type === "nowcast") return isEn ? "short forecast" : "previsione breve";
-  if (item.type === "simulation") return isEn ? "statistical simulation" : "simulazione statistica";
+  if (item.type === "nowcast") return isEn ? "next-hour forecast" : "previsione prossima ora";
   return isEn ? "NOW" : "ADESSO";
 }
 function showTimelineFrame(idx) {
@@ -2398,27 +2587,26 @@ function showTimelineFrame(idx) {
       layer.setOpacity(radarVisible && item.radarIndex === j ? 0.62 : 0);
     }
   });
-  const sim = renderSimulationFrame(item);
   if (item.radarIndex !== null && radarFrames[item.radarIndex]) {
     radarFrameIdx = item.radarIndex;
     radarFrameEpoch = radarFrames[item.radarIndex].time * 1000;
   }
+  renderStormCellOverlay(item);
   const slider = document.getElementById("radarSlider");
   if (slider) slider.value = String(timelineIdx);
   const label = document.getElementById("radarFrameLabel");
   if (label) {
     let suffix = "";
-    if (item.type === "simulation" && sim) {
-      if (!sim.available) suffix = currentLang === "en" ? " · rain data unavailable" : " · dati pioggia non disponibili";
-      else if (sim.level === "none") suffix = currentLang === "en" ? " · no significant rain simulated" : " · nessuna pioggia significativa simulata";
-      else suffix = currentLang === "en" ? ` · rain probability ${Math.round(sim.probability)}%` : ` · probabilità pioggia ${Math.round(sim.probability)}%`;
+    if (item.type === "nowcast") {
+      const minutes = Math.max(0, Math.round((item.epoch - timelineAnchorEpoch()) / 60000));
+      suffix = currentLang === "en" ? ` · +${minutes} min` : ` · +${minutes} min`;
     }
     label.textContent = `${formatEpochRome(item.epoch, currentLang)}${suffix}`;
   }
   const badge = document.getElementById("radarKindBadge");
   if (badge) {
     badge.textContent = timelineBadgeText(item);
-    badge.className = "radar-kind-badge" + (item.type === "simulation" ? " simulation" : (item.type === "now" ? " now" : (item.type === "nowcast" ? " forecast" : "")));
+    badge.className = "radar-kind-badge" + (item.type === "now" ? " now" : (item.type === "nowcast" ? " forecast" : ""));
   }
   const backBtn = document.getElementById("radarBackNowBtn");
   if (backBtn) backBtn.classList.toggle("visible", timelineIdx !== timelineNowIdx);
@@ -2573,27 +2761,28 @@ function updateMapV140Labels() {
   setText("txtMapPoints", "30 punti", "30 spots");
   setText("btnRadar", "🌧️ Radar", "🌧️ Radar");
   setText("btnMapOptions", "⚙️ Opzioni mappa", "⚙️ Map options");
-  setText("txtOptRadar", "Radar e simulazione", "Radar and simulation");
+  setText("txtOptRadar", "Radar e previsione 1 ora", "Radar and 1-hour forecast");
   setText("txtOptSeaMark", "Carte nautiche", "Nautical charts");
   setText("txtOptAmp", "AMP Villasimius", "Villasimius MPA");
   setText("txtOptSpots", "30 punti meteo", "30 weather spots");
   setText("txtTimelinePast", "−2 h osservato", "−2 h observed");
   setText("txtTimelineNow", "ADESSO", "NOW");
-  setText("txtTimelineFuture", "+6 h simulazione", "+6 h simulation");
+  setText("txtTimelineFuture", "+60 min previsione", "+60 min forecast");
   setText("txtRainWeak", "debole", "weak");
   setText("txtRainModerate", "moderata", "moderate");
   setText("txtRainStrong", "forte", "strong");
-  setText("txtRainLegendNote", "Nella simulazione l'area si allarga e la probabilità diminuisce con l'orario.", "In the simulation the area widens and probability decreases with time.");
+  setText("txtRainLegendNote", "Dopo ADESSO: previsione radar breve fino a +60 minuti, non pioggia già osservata.", "After NOW: short radar forecast up to +60 minutes, not rain already observed.");
   setText("radarBackNowBtn", "Torna ad adesso", "Back to now");
   const west = document.getElementById("compassWestLabel");
   if (west) west.textContent = isEn ? "W" : "O";
   const controls = document.getElementById("radarControls");
-  if (controls) controls.setAttribute("aria-label", isEn ? "Radar and simulation timeline controls" : "Controlli timeline radar e simulazione");
+  if (controls) controls.setAttribute("aria-label", isEn ? "Radar and 60-minute rain forecast timeline controls" : "Controlli timeline radar e previsione pioggia a 60 minuti");
   const slider = document.getElementById("radarSlider");
-  if (slider) slider.setAttribute("aria-label", isEn ? "Choose time: observed radar, now, or statistical simulation" : "Scegli il momento: radar osservato, adesso o simulazione statistica");
+  if (slider) slider.setAttribute("aria-label", isEn ? "Choose time: observed radar, now, or rain forecast up to 60 minutes" : "Scegli il momento: radar osservato, adesso o previsione pioggia fino a 60 minuti");
   syncMapOptionSwitches();
   updateDragButtonLabel();
   updateMapThemeButtonLabel();
+  renderStormCellPanel();
   if (timelineItems.length) showTimelineFrame(timelineIdx);
 }
 
@@ -2659,9 +2848,9 @@ function updateRadarAvailability() {
       if (radarVisible && !map.hasLayer(layer)) layer.addTo(map);
       if (!radarVisible && map.hasLayer(layer)) map.removeLayer(layer);
     });
-    if (simulationLayerGroup) {
-      if (radarVisible && !map.hasLayer(simulationLayerGroup)) simulationLayerGroup.addTo(map);
-      if (!radarVisible && map.hasLayer(simulationLayerGroup)) map.removeLayer(simulationLayerGroup);
+    if (stormLayerGroup) {
+      if (radarVisible && !map.hasLayer(stormLayerGroup)) stormLayerGroup.addTo(map);
+      if (!radarVisible && map.hasLayer(stormLayerGroup)) map.removeLayer(stormLayerGroup);
     }
   }
   if (notice) {
@@ -2669,14 +2858,15 @@ function updateRadarAvailability() {
       const selectedTime = parseRomeIso(hourlyData[selectedHourIdx].time).hhStr;
       notice.style.display = "block";
       notice.textContent = isEn
-        ? `Bulletin forecast: ${selectedTime}. The timeline stays anchored to now: past is observed radar, future is a labelled statistical simulation, not observed rain.`
-        : `Previsione bollettino: ore ${selectedTime}. La timeline resta ancorata ad adesso: il passato è radar osservato, il futuro è una simulazione statistica etichettata, non pioggia osservata.`;
+        ? `Bulletin forecast: ${selectedTime}. The radar timeline stays anchored to now and reaches only +60 minutes; it is not the bulletin hour.`
+        : `Previsione bollettino: ore ${selectedTime}. La timeline radar resta ancorata ad adesso e arriva solo a +60 minuti; non è l'ora del bollettino.`;
     } else {
       notice.style.display = "none";
       notice.textContent = "";
     }
   }
   syncMapOptionSwitches();
+  renderStormCellPanel();
   showTimelineFrame(timelineIdx);
 }
 function updateRadarTimestampLabel(error) {
@@ -2686,22 +2876,22 @@ function updateRadarTimestampLabel(error) {
   if (!el) return;
   const isEn = currentLang === "en";
   const item = timelineItems[timelineIdx];
-  if (item && item.type === "simulation") {
+  if (item && item.type === "nowcast") {
+    const minutes = Math.max(0, Math.round((item.epoch - timelineAnchorEpoch()) / 60000));
     el.textContent = isEn
-      ? "🌧️ Statistical rain simulation around the selected spot: indicative area, not radar and not used for the verdict."
-      : "🌧️ Simulazione statistica pioggia intorno al punto selezionato: area indicativa, non è radar e non modifica il verdetto.";
-  } else if (item && item.type === "nowcast") {
-    el.textContent = isEn
-      ? `🌧️ Short radar forecast: ${formatEpochRome(item.epoch, currentLang)}`
-      : `🌧️ Previsione radar breve: ${formatEpochRome(item.epoch, currentLang)}`;
+      ? `🌧️ Next-hour rain forecast (+${minutes} min): ${formatEpochRome(item.epoch, currentLang)} • short radar forecast, not observed rain`
+      : `🌧️ Previsione pioggia prossima ora (+${minutes} min): ${formatEpochRome(item.epoch, currentLang)} • previsione radar breve, non pioggia osservata`;
   } else if (isFiniteNumber(radarFrameEpoch)) {
     const when = formatEpochRome(radarFrameEpoch, currentLang);
     const age = formatAge(radarFrameEpoch, currentLang);
+    const forecastNote = hasRadarNowcast()
+      ? (isEn ? " • +60-minute forecast available" : " • previsione a +60 minuti disponibile")
+      : (isEn ? " • +60-minute forecast unavailable" : " • previsione a +60 minuti non disponibile");
     el.textContent = isEn
-      ? `🌧️ Observed rain radar frame: ${when} (${age})${error ? " • refresh failed, showing last frame" : ""}`
-      : `🌧️ Frame radar pioggia osservata: ${when} (${age})${error ? " • aggiornamento non riuscito, mostro l'ultimo frame" : ""}`;
+      ? `🌧️ Observed rain radar frame: ${when} (${age})${forecastNote}${error ? " • refresh failed, showing last frame" : ""}`
+      : `🌧️ Frame radar pioggia osservata: ${when} (${age})${forecastNote}${error ? " • aggiornamento non riuscito, mostro l'ultimo frame" : ""}`;
   } else if (error) {
-    el.textContent = isEn ? "🌧️ Observed rain radar unavailable; statistical simulation remains available." : "🌧️ Radar pioggia osservata non disponibile; resta la simulazione statistica.";
+    el.textContent = isEn ? "🌧️ Rain radar and next-hour forecast unavailable." : "🌧️ Radar pioggia e previsione prossima ora non disponibili.";
   } else {
     el.textContent = isEn ? "🌧️ Rain radar: waiting for the latest observed frame." : "🌧️ Radar pioggia: in attesa del frame osservato più recente.";
   }
@@ -2912,8 +3102,8 @@ function setLanguage(lang) {
   updateAmpPopupContent();
 
   document.getElementById("txtMapLegend").innerHTML = isEn
-    ? `<strong>Interactive Map:</strong> Tap a <strong>weather spot</strong> to update the bulletin • Dashed red area: indicative <em>Capo Carbonara MPA</em> perimeter • Dashed rain areas after NOW are a <strong>statistical simulation</strong>.`
-    : `<strong>Mappa Interattiva:</strong> Tocca un <strong>punto meteo</strong> per aggiornare il bollettino • Area rossa tratteggiata: perimetro orientativo <em>AMP Capo Carbonara</em> • Le aree pioggia tratteggiate dopo ADESSO sono una <strong>simulazione statistica</strong>.`;
+    ? `<strong>Interactive Map:</strong> Tap a <strong>weather spot</strong> to update the bulletin • Dashed red area: indicative <em>Capo Carbonara MPA</em> perimeter • After NOW the radar shows a <strong>short forecast up to +60 minutes</strong>; at NOW, white dashed lines show the estimated distance to intense rain cells.`
+    : `<strong>Mappa Interattiva:</strong> Tocca un <strong>punto meteo</strong> per aggiornare il bollettino • Area rossa tratteggiata: perimetro orientativo <em>AMP Capo Carbonara</em> • Dopo ADESSO il radar mostra una <strong>previsione breve fino a +60 minuti</strong>; ad ADESSO le linee bianche tratteggiate indicano la distanza stimata dalle celle di pioggia intensa.`;
 
   document.getElementById("txtSecHourly").textContent = isEn ? "⏱️ HOURLY EVOLUTION (36 HOURS • TODAY & TOMORROW)" : "⏱️ EVOLUZIONE ORARIA (36 ORE • OGGI & DOMANI)";
   document.getElementById("txtChartHint").textContent = isEn ? "💡 Tap an hourly card or a point on the chart to inspect that hour" : "💡 Tocca una scheda oraria oppure un punto sul grafico per ispezionare quell'ora";
@@ -3002,6 +3192,7 @@ function onSpotChange() {
   const spotIdx = parseInt(document.getElementById("spotSelect").value, 10) || 0;
   currentSpot = COASTAL_AREAS[safeAreaIdx].spots[spotIdx];
   updateMapLocation(currentSpot.lat, currentSpot.lon, currentSpot.name);
+  if (radarSource) loadStormCells();
   fetchMarineWeather(currentSpot.lat, currentSpot.lon);
 }
 
@@ -5306,7 +5497,7 @@ function initMap() {
     zoomControl: false
   }).setView([currentSpot.lat, currentSpot.lon], 12);
   L.control.zoom({ position: "bottomleft" }).addTo(map);
-  simulationLayerGroup = L.layerGroup().addTo(map);
+  stormLayerGroup = L.layerGroup().addTo(map);
   map.on("moveend zoomend", () => { updateCenterSpotButton(); updateSpotPinSizes(); });
   document.addEventListener("fullscreenchange", () => {
     const btn = document.getElementById("btnMapFullscreen");
@@ -5440,53 +5631,72 @@ function updateDragButtonLabel() {
   btn.title = label;
 }
 
+function parseRadarPayload(data, source) {
+  const past = data && data.radar && Array.isArray(data.radar.past) ? data.radar.past : [];
+  const nowcast = data && data.radar && Array.isArray(data.radar.nowcast) ? data.radar.nowcast : [];
+  const frames = past.filter(f => f && typeof f.path === "string" && isFiniteNumber(f.time))
+    .map(f => ({ time: f.time, path: f.path, kind: "past" }))
+    .concat(nowcast.filter(f => f && typeof f.path === "string" && isFiniteNumber(f.time))
+      .map(f => ({ time: f.time, path: f.path, kind: "nowcast" })))
+    .sort((a, b) => a.time - b.time);
+  const expectedHost = source === "librewxr" ? "https://api.librewxr.net" : "https://tilecache.rainviewer.com";
+  if (!data || data.host !== expectedHost || !frames.some(f => f.kind === "past")) {
+    throw new Error("Invalid radar payload");
+  }
+  return { host: data.host, frames };
+}
 async function loadRadar() {
   if (radarLoadInProgress) { updateRadarAvailability(); return; }
   radarLastAttemptEpoch = Date.now();
   if (!map || typeof L === "undefined" || !L || typeof L.tileLayer !== "function") {
+    stormCellsState = "unavailable";
+    renderStormCellPanel();
     updateRadarTimestampLabel(true);
     return;
   }
   radarLoadInProgress = true;
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 10000);
   try {
-    const res = await fetch("https://api.rainviewer.com/public/weather-maps.json", { signal: controller.signal });
-    if (!res.ok) throw new Error("RainViewer HTTP error");
-    const data = await res.json();
-    const past = data && data.radar && Array.isArray(data.radar.past) ? data.radar.past : [];
-    const nowcast = data && data.radar && Array.isArray(data.radar.nowcast) ? data.radar.nowcast : [];
-    const frames = past.filter(f => f && typeof f.path === "string" && isFiniteNumber(f.time))
-      .map(f => ({ time: f.time, path: f.path, kind: "past" }))
-      .concat(nowcast.filter(f => f && typeof f.path === "string" && isFiniteNumber(f.time))
-        .map(f => ({ time: f.time, path: f.path, kind: "nowcast" })));
-    if (!data || typeof data.host !== "string" || !/^https:\/\//.test(data.host) || !frames.length) {
-      throw new Error("Invalid RainViewer payload");
+    let parsed = null;
+    let source = null;
+    try {
+      const data = await fetchJsonWithTimeout("https://api.librewxr.net/public/weather-maps.json", 10000);
+      parsed = parseRadarPayload(data, "librewxr");
+      source = "librewxr";
+    } catch (libreError) {
+      const data = await fetchJsonWithTimeout("https://api.rainviewer.com/public/weather-maps.json", 10000);
+      parsed = parseRadarPayload(data, "rainviewer");
+      source = "rainviewer";
     }
     stopRadarAnimation();
     radarLayers.forEach(layer => { if (layer && map.hasLayer(layer)) map.removeLayer(layer); });
-    radarFrames = frames;
-    radarLayers = frames.map(frame => L.tileLayer(`${data.host}${frame.path}/256/{z}/{x}/{y}/2/1_1.png`, {
+    radarSource = source;
+    radarFrames = parsed.frames;
+    radarLayers = parsed.frames.map(frame => L.tileLayer(`${parsed.host}${frame.path}/256/{z}/{x}/{y}/2/1_1.png`, {
       opacity: 0,
-      maxNativeZoom: 7,
+      maxNativeZoom: source === "librewxr" ? 12 : 7,
       maxZoom: 18,
-      attribution: "RainViewer"
+      attribution: source === "librewxr" ? "LibreWXR (CC BY 4.0) • Radar-DPC (CC BY-SA 4.0)" : "RainViewer"
     }));
     radarLayer = radarLayers[radarLayers.length - 1];
     rebuildTimeline(false);
     updateRadarAvailability();
     showTimelineFrame(timelineNowIdx);
+    await loadStormCells();
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (radarVisible && !reduceMotion) playRadarAnimation();
     updateRadarTimestampLabel(false);
   } catch (e) {
+    if (!radarFrames.length) {
+      radarSource = null;
+      stormCells = [];
+      stormCellsState = "unavailable";
+      renderStormCellPanel();
+    }
     updateRadarTimestampLabel(true);
   } finally {
-    clearTimeout(timeoutId);
     radarLoadInProgress = false;
   }
 }
-
 let windVectorLine = null;
 let windVectorHead = null;
 
@@ -5586,7 +5796,7 @@ function toggleRadar() {
   if (!radarVisible) {
     stopRadarAnimation();
     radarLayers.forEach(layer => { if (layer && typeof layer.setOpacity === "function") layer.setOpacity(0); });
-    if (simulationLayerGroup) simulationLayerGroup.clearLayers();
+    if (stormLayerGroup) stormLayerGroup.clearLayers();
   } else if (map && radarLayers.length) {
     radarLayers.forEach(layer => { if (layer && !map.hasLayer(layer)) layer.addTo(map); });
     if (!isFiniteNumber(radarLastAttemptEpoch) || Date.now() - radarLastAttemptEpoch >= RADAR_REFRESH_MS) loadRadar();
